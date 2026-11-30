@@ -1,0 +1,573 @@
+{
+  "metadata": {
+    "generated_at": "2026-11-30T09:24:55.775893+00:00",
+    "window_days": 7,
+    "operator_window_days": 30,
+    "providers_sampled": 8,
+    "claims_per_provider": 12
+  },
+  "aggregates": {
+    "window_days": 7,
+    "providers_sampled": 8,
+    "providers_requested": 8,
+    "providers_failed": [],
+    "api_errors": 0,
+    "operator_window_days": 30,
+    "total_function_calls_observed": 733,
+    "overall_function_distribution": {
+      "reDelegateRewards": {
+        "count": 337,
+        "share_pct": 45.98
+      },
+      "claimRewards": {
+        "count": 226,
+        "share_pct": 30.83
+      },
+      "delegate": {
+        "count": 72,
+        "share_pct": 9.82
+      },
+      "unDelegate": {
+        "count": 36,
+        "share_pct": 4.91
+      },
+      "reward": {
+        "count": 32,
+        "share_pct": 4.37
+      },
+      "withdraw": {
+        "count": 30,
+        "share_pct": 4.09
+      }
+    },
+    "compound_vs_claim_at_function_level": {
+      "redelegate_count": 337,
+      "claim_count": 226,
+      "compound_pct_of_reward_decisions": 59.86
+    },
+    "delegator_fates_by_tier": {
+      "mid_tier": {
+        "by_count": {
+          "held_or_other": 8,
+          "held": 23,
+          "rotated_provider": 2
+        },
+        "by_value_egld": {
+          "held_or_other": 53.36,
+          "held": 81.71,
+          "rotated_provider": 7.94
+        },
+        "total_events": 33,
+        "total_value_egld": 143.01
+      },
+      "retail": {
+        "by_count": {
+          "held_or_other": 6,
+          "held": 44,
+          "rotated_provider": 5,
+          "defi_deposit": 4
+        },
+        "by_value_egld": {
+          "held_or_other": 1.97,
+          "held": 9.92,
+          "rotated_provider": 1.6,
+          "defi_deposit": 1.53
+        },
+        "total_events": 59,
+        "total_value_egld": 15.02
+      },
+      "institutional": {
+        "by_count": {
+          "sold": 3,
+          "held": 1
+        },
+        "by_value_egld": {
+          "sold": 292.58,
+          "held": 363.1
+        },
+        "total_events": 4,
+        "total_value_egld": 655.68
+      }
+    }
+  },
+  "per_provider": [
+    {
+      "identity": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlhllllsr0pd0j",
+      "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlhllllsr0pd0j",
+      "locked_egld": 769322.6496216143,
+      "users": 351,
+      "apr_pct": 6.44,
+      "fee_pct": 12.0,
+      "owner_address": "erd1q3r6dphmmaly7wg5h0lh2dp7tvc2us46xt606qjr2glwyuggr4tquvex2h",
+      "func_counts_7d": {
+        "delegate": 20,
+        "reward": 7,
+        "reDelegateRewards": 6,
+        "claimRewards": 13,
+        "unDelegate": 2,
+        "withdraw": 4
+      },
+      "claim_redelegate_ratio": 2.1666666666666665,
+      "compound_pct": 11.538461538461538,
+      "sampled_claim_fates_by_count": {
+        "held_or_other": 8,
+        "sold": 3,
+        "held": 1
+      },
+      "sampled_claim_fates_by_value_egld": {
+        "held_or_other": 47.82,
+        "sold": 292.58,
+        "held": 363.1
+      },
+      "operator": {
+        "owner_address": "erd1q3r6dphmmaly7wg5h0lh2dp7tvc2us46xt606qjr2glwyuggr4tquvex2h",
+        "owner_label": "Unknown",
+        "owner_balance_egld": 0.88595663,
+        "outbound_count_30d": 0,
+        "fates_by_count": {},
+        "fates_by_value_egld": {}
+      }
+    },
+    {
+      "identity": "stakingagency",
+      "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqhllllsajxzat",
+      "locked_egld": 426600.59725876304,
+      "users": 9871,
+      "apr_pct": 8.16,
+      "fee_pct": 12.0,
+      "owner_address": "erd1yj4jlay9rrzahran7jxk89gsg9frxw6l5qyca9dqhp8c4f5e0vdsytwkvl",
+      "func_counts_7d": {
+        "delegate": 8,
+        "reDelegateRewards": 55,
+        "claimRewards": 24,
+        "withdraw": 6,
+        "unDelegate": 6,
+        "reward": 1
+      },
+      "claim_redelegate_ratio": 0.43636363636363634,
+      "compound_pct": 55.0,
+      "sampled_claim_fates_by_count": {
+        "held": 11,
+        "rotated_provider": 1
+      },
+      "sampled_claim_fates_by_value_egld": {
+        "held": 29.81,
+        "rotated_provider": 0.24
+      },
+      "operator": {
+        "owner_address": "erd1yj4jlay9rrzahran7jxk89gsg9frxw6l5qyca9dqhp8c4f5e0vdsytwkvl",
+        "owner_label": "stakingagency operator",
+        "owner_balance_egld": 0.09996821498887616,
+        "outbound_count_30d": 14,
+        "fates_by_count": {
+          "defi_deposit": 14
+        },
+        "fates_by_value_egld": {
+          "defi_deposit": 439.84
+        }
+      }
+    },
+    {
+      "identity": "truststaking",
+      "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqzhllllsp9wvyl",
+      "locked_egld": 382226.32180583803,
+      "users": 7113,
+      "apr_pct": 8.18,
+      "fee_pct": 12.0,
+      "owner_address": "erd1x45vnu7shhecfz0v03qqfmy8srndch50cdx7m763p743tzlwah0sgzewlm",
+      "func_counts_7d": {
+        "reDelegateRewards": 44,
+        "delegate": 12,
+        "claimRewards": 31,
+        "unDelegate": 8,
+        "reward": 2,
+        "withdraw": 3
+      },
+      "claim_redelegate_ratio": 0.7045454545454546,
+      "compound_pct": 44.0,
+      "sampled_claim_fates_by_count": {
+        "held": 11,
+        "rotated_provider": 1
+      },
+      "sampled_claim_fates_by_value_egld": {
+        "held": 8.14,
+        "rotated_provider": 0.3
+      },
+      "operator": {
+        "owner_address": "erd1x45vnu7shhecfz0v03qqfmy8srndch50cdx7m763p743tzlwah0sgzewlm",
+        "owner_label": "XOXNO: Deployer Wallet",
+        "owner_balance_egld": 1153.319681832366,
+        "outbound_count_30d": 0,
+        "fates_by_count": {},
+        "fates_by_value_egld": {}
+      }
+    },
+    {
+      "identity": "meria",
+      "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqq8hlllls7a6h85",
+      "locked_egld": 288679.950071077,
+      "users": 10727,
+      "apr_pct": 8.28,
+      "fee_pct": 12.0,
+      "owner_address": "erd1fx5t2nwq4fh9jws5xqfl85hr0l8tuqks9sr7ut9wrpkp7dugzxnqyksfyg",
+      "func_counts_7d": {
+        "reDelegateRewards": 40,
+        "claimRewards": 38,
+        "withdraw": 9,
+        "unDelegate": 8,
+        "delegate": 3,
+        "reward": 2
+      },
+      "claim_redelegate_ratio": 0.95,
+      "compound_pct": 40.0,
+      "sampled_claim_fates_by_count": {
+        "held": 8,
+        "rotated_provider": 1,
+        "held_or_other": 2,
+        "defi_deposit": 1
+      },
+      "sampled_claim_fates_by_value_egld": {
+        "held": 14.65,
+        "rotated_provider": 0.02,
+        "held_or_other": 1.02,
+        "defi_deposit": 0.0
+      },
+      "operator": {
+        "owner_address": "erd1fx5t2nwq4fh9jws5xqfl85hr0l8tuqks9sr7ut9wrpkp7dugzxnqyksfyg",
+        "owner_label": "meria operator",
+        "owner_balance_egld": 0.2085890719813521,
+        "outbound_count_30d": 1,
+        "fates_by_count": {
+          "held_or_other": 1
+        },
+        "fates_by_value_egld": {
+          "held_or_other": 313.0
+        }
+      }
+    },
+    {
+      "identity": "istariv",
+      "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqrhlllls062tu4",
+      "locked_egld": 277319.4521283436,
+      "users": 4034,
+      "apr_pct": 8.39,
+      "fee_pct": 12.0,
+      "owner_address": "erd1qkfnucxmuxgevllj9j234j9cqqktcnwqtff8ps9vg0fzupzf0zvstpgrkv",
+      "func_counts_7d": {
+        "claimRewards": 28,
+        "reDelegateRewards": 52,
+        "delegate": 7,
+        "reward": 6,
+        "withdraw": 3,
+        "unDelegate": 4
+      },
+      "claim_redelegate_ratio": 0.5384615384615384,
+      "compound_pct": 52.0,
+      "sampled_claim_fates_by_count": {
+        "held": 10,
+        "held_or_other": 1,
+        "defi_deposit": 1
+      },
+      "sampled_claim_fates_by_value_egld": {
+        "held": 7.76,
+        "held_or_other": 4.1,
+        "defi_deposit": 0.35
+      },
+      "operator": {
+        "owner_address": "erd1qkfnucxmuxgevllj9j234j9cqqktcnwqtff8ps9vg0fzupzf0zvstpgrkv",
+        "owner_label": "istariv operator",
+        "owner_balance_egld": 0.14502478491826426,
+        "outbound_count_30d": 1,
+        "fates_by_count": {
+          "held_or_other": 1
+        },
+        "fates_by_value_egld": {
+          "held_or_other": 627.0
+        }
+      }
+    },
+    {
+      "identity": "thepalmtreenw",
+      "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqy8lllls62y8s5",
+      "locked_egld": 262084.7768174756,
+      "users": 3638,
+      "apr_pct": 8.54,
+      "fee_pct": 12.0,
+      "owner_address": "erd1kz2kumr0clug4ht2ek0l4l9drvq3rne9lmkwrjf3qv2luyuuaj2szjwv0f",
+      "func_counts_7d": {
+        "claimRewards": 14,
+        "delegate": 4,
+        "reDelegateRewards": 54,
+        "reward": 7,
+        "withdraw": 1,
+        "unDelegate": 1
+      },
+      "claim_redelegate_ratio": 0.25925925925925924,
+      "compound_pct": 66.66666666666667,
+      "sampled_claim_fates_by_count": {
+        "held": 9,
+        "held_or_other": 1,
+        "rotated_provider": 1,
+        "defi_deposit": 1
+      },
+      "sampled_claim_fates_by_value_egld": {
+        "held": 13.42,
+        "held_or_other": 0.78,
+        "rotated_provider": 0.93,
+        "defi_deposit": 0.73
+      },
+      "operator": {
+        "owner_address": "erd1kz2kumr0clug4ht2ek0l4l9drvq3rne9lmkwrjf3qv2luyuuaj2szjwv0f",
+        "owner_label": "thepalmtreenw operator",
+        "owner_balance_egld": 9.415677297463748,
+        "outbound_count_30d": 2,
+        "fates_by_count": {
+          "defi_deposit": 1,
+          "held_or_other": 1
+        },
+        "fates_by_value_egld": {
+          "defi_deposit": 110.0,
+          "held_or_other": 102.0
+        }
+      }
+    },
+    {
+      "identity": "validblocks",
+      "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqq90llllslwfcr3",
+      "locked_egld": 239643.61996260035,
+      "users": 4282,
+      "apr_pct": 8.23,
+      "fee_pct": 7.000000000000001,
+      "owner_address": "erd1mdpdlqyulvf05n87ze8a75fwvg4anz2y4jh8vcd2a67edmarqjlqxfyzzq",
+      "func_counts_7d": {
+        "reDelegateRewards": 52,
+        "claimRewards": 34,
+        "reward": 5,
+        "unDelegate": 3,
+        "delegate": 4,
+        "withdraw": 2
+      },
+      "claim_redelegate_ratio": 0.6538461538461539,
+      "compound_pct": 52.0,
+      "sampled_claim_fates_by_count": {
+        "held": 7,
+        "rotated_provider": 3,
+        "held_or_other": 2
+      },
+      "sampled_claim_fates_by_value_egld": {
+        "held": 4.47,
+        "rotated_provider": 8.04,
+        "held_or_other": 1.61
+      },
+      "operator": {
+        "owner_address": "erd1mdpdlqyulvf05n87ze8a75fwvg4anz2y4jh8vcd2a67edmarqjlqxfyzzq",
+        "owner_label": "validblocks operator",
+        "owner_balance_egld": 6.531076508424849,
+        "outbound_count_30d": 0,
+        "fates_by_count": {},
+        "fates_by_value_egld": {}
+      }
+    },
+    {
+      "identity": "oxsyai",
+      "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqp8lllls9jsunl",
+      "locked_egld": 228731.7636933492,
+      "users": 1188,
+      "apr_pct": 8.33,
+      "fee_pct": 6.9,
+      "owner_address": "erd1eg8syhxp8e0535zh8vny9z47f2esft2tm0m0a5wlhdgee8wx380s9kje85",
+      "func_counts_7d": {
+        "reDelegateRewards": 34,
+        "delegate": 14,
+        "claimRewards": 44,
+        "withdraw": 2,
+        "unDelegate": 4,
+        "reward": 2
+      },
+      "claim_redelegate_ratio": 1.2941176470588236,
+      "compound_pct": 34.0,
+      "sampled_claim_fates_by_count": {
+        "held": 11,
+        "defi_deposit": 1
+      },
+      "sampled_claim_fates_by_value_egld": {
+        "held": 13.38,
+        "defi_deposit": 0.44
+      },
+      "operator": {
+        "owner_address": "erd1eg8syhxp8e0535zh8vny9z47f2esft2tm0m0a5wlhdgee8wx380s9kje85",
+        "owner_label": "Unknown",
+        "owner_balance_egld": 158.973545995333,
+        "outbound_count_30d": 1,
+        "fates_by_count": {
+          "held_or_other": 1
+        },
+        "fates_by_value_egld": {
+          "held_or_other": 10.0
+        }
+      }
+    }
+  ],
+  "sample_claims": [
+    {
+      "provider": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlhllllsr0pd0j",
+      "claimant": "erd16gyzmcl3rzeefczd\u2026",
+      "claim_value_egld": 13.6294,
+      "fate": "held_or_other",
+      "destination": "erd1v3undjd5mr\u2026",
+      "tier": "mid_tier"
+    },
+    {
+      "provider": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlhllllsr0pd0j",
+      "claimant": "erd1s9nvc2pvczk5yqql\u2026",
+      "claim_value_egld": 6.6799,
+      "fate": "held_or_other",
+      "destination": "erd1gwux8p0lkm\u2026",
+      "tier": "mid_tier"
+    },
+    {
+      "provider": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlhllllsr0pd0j",
+      "claimant": "erd1uskf6lu8x23mrxfm\u2026",
+      "claim_value_egld": 124.1942,
+      "fate": "sold",
+      "destination": "Crypto.com",
+      "tier": "institutional"
+    },
+    {
+      "provider": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlhllllsr0pd0j",
+      "claimant": "erd16gyzmcl3rzeefczd\u2026",
+      "claim_value_egld": 9.307,
+      "fate": "held_or_other",
+      "destination": "erd1v3undjd5mr\u2026",
+      "tier": "mid_tier"
+    },
+    {
+      "provider": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlhllllsr0pd0j",
+      "claimant": "erd1s9nvc2pvczk5yqql\u2026",
+      "claim_value_egld": 4.5785,
+      "fate": "held_or_other",
+      "destination": "erd1gwux8p0lkm\u2026",
+      "tier": "mid_tier"
+    },
+    {
+      "provider": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlhllllsr0pd0j",
+      "claimant": "erd1uskf6lu8x23mrxfm\u2026",
+      "claim_value_egld": 85.0535,
+      "fate": "sold",
+      "destination": "Crypto.com",
+      "tier": "institutional"
+    },
+    {
+      "provider": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlhllllsr0pd0j",
+      "claimant": "erd1mv3w8v3x2ydn2daw\u2026",
+      "claim_value_egld": 363.1002,
+      "fate": "held",
+      "destination": "(no follow-up)",
+      "tier": "institutional"
+    },
+    {
+      "provider": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlhllllsr0pd0j",
+      "claimant": "erd16gyzmcl3rzeefczd\u2026",
+      "claim_value_egld": 9.0908,
+      "fate": "held_or_other",
+      "destination": "erd1v3undjd5mr\u2026",
+      "tier": "mid_tier"
+    },
+    {
+      "provider": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlhllllsr0pd0j",
+      "claimant": "erd1uskf6lu8x23mrxfm\u2026",
+      "claim_value_egld": 83.3327,
+      "fate": "sold",
+      "destination": "Crypto.com",
+      "tier": "institutional"
+    },
+    {
+      "provider": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlhllllsr0pd0j",
+      "claimant": "erd1s9nvc2pvczk5yqql\u2026",
+      "claim_value_egld": 4.4939,
+      "fate": "held_or_other",
+      "destination": "erd1gwux8p0lkm\u2026",
+      "tier": "mid_tier"
+    },
+    {
+      "provider": "stakingagency",
+      "claimant": "erd1ka3gltvkf4cnj0w5\u2026",
+      "claim_value_egld": 3.5666,
+      "fate": "held",
+      "destination": "(no follow-up)",
+      "tier": "mid_tier"
+    },
+    {
+      "provider": "stakingagency",
+      "claimant": "erd1fx96futtpum3a8q5\u2026",
+      "claim_value_egld": 13.2231,
+      "fate": "held",
+      "destination": "(no follow-up)",
+      "tier": "mid_tier"
+    },
+    {
+      "provider": "stakingagency",
+      "claimant": "erd1x6hc3uap4xp4fkc4\u2026",
+      "claim_value_egld": 1.0927,
+      "fate": "held",
+      "destination": "(no follow-up)",
+      "tier": "mid_tier"
+    },
+    {
+      "provider": "stakingagency",
+      "claimant": "erd1z4ztsx06uh6vfzck\u2026",
+      "claim_value_egld": 9.6844,
+      "fate": "held",
+      "destination": "(no follow-up)",
+      "tier": "mid_tier"
+    },
+    {
+      "provider": "stakingagency",
+      "claimant": "erd15eshp7wtnjvsmvxl\u2026",
+      "claim_value_egld": 0.7855,
+      "fate": "held",
+      "destination": "(no follow-up)",
+      "tier": "retail"
+    },
+    {
+      "provider": "stakingagency",
+      "claimant": "erd19uqnpcyj8kemva9p\u2026",
+      "claim_value_egld": 0.9668,
+      "fate": "held",
+      "destination": "(no follow-up)",
+      "tier": "retail"
+    },
+    {
+      "provider": "truststaking",
+      "claimant": "erd19r3vatfm0lz5gd7a\u2026",
+      "claim_value_egld": 6.519,
+      "fate": "held",
+      "destination": "(no follow-up)",
+      "tier": "mid_tier"
+    },
+    {
+      "provider": "truststaking",
+      "claimant": "erd1v3zghtyjwmnkr9y5\u2026",
+      "claim_value_egld": 0.5436,
+      "fate": "held",
+      "destination": "(no follow-up)",
+      "tier": "retail"
+    },
+    {
+      "provider": "meria",
+      "claimant": "erd1jtj4fp0esgjcusq3\u2026",
+      "claim_value_egld": 1.1111,
+      "fate": "held",
+      "destination": "(no follow-up)",
+      "tier": "mid_tier"
+    },
+    {
+      "provider": "meria",
+      "claimant": "erd1efs7ld84fdrgcwmy\u2026",
+      "claim_value_egld": 2.2711,
+      "fate": "held",
+      "destination": "(no follow-up)",
+      "tier": "mid_tier"
+    }
+  ]
+}

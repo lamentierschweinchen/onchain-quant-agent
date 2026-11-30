@@ -1353,6 +1353,14 @@
       "notes": "First transaction 2024-10-29 (run #38 correction; run #37 recorded 2026). Funded over time by many small withdrawals from Binance's old hot wallet erd1sdslvl (~35,080 EGLD). Sent 14,558 (Nov 11) and 29,028 (Nov 16) back to Binance via deposit address erd17sy7rxg3. No send in the run #38 window; 41,905 EGLD.",
       "first_seen": "2026-11-16",
       "discovered_run": 37
+    },
+    "erd1aujn5qer3nwlqdtsneqldf4yml639z7qryqxg3s2dg0frl7p97rs7qayeh": {
+      "name": "Hatom supplier exit receiver (9,208 EGLD, Nov 24)",
+      "category": "other",
+      "subcategory": "defi_user",
+      "notes": "Received the 9,208 EGLD that the Oct 20 Binance -> Hatom supplier erd14gdre9z8 redeemed via exitMarketAndRedeem on 2026-11-24; held through Nov 30. nonce 8212.",
+      "first_seen": "2026-11-30",
+      "discovered_run": 39
     }
   },
   "exchange_routers": {

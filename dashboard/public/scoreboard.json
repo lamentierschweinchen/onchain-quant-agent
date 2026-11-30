@@ -1,14 +1,14 @@
 {
-  "generated_from": 38,
+  "generated_from": 39,
   "totals": {
-    "tests": 62,
-    "resolved": 58,
-    "open": 4,
-    "as_predicted": 33,
+    "tests": 65,
+    "resolved": 60,
+    "open": 5,
+    "as_predicted": 35,
     "against": 11,
     "inconclusive": 12,
     "withdrawn": 2,
-    "hit_rate_pct": 56.89655172413793
+    "hit_rate_pct": 58.333333333333336
   },
   "runs": [
     {
@@ -226,9 +226,102 @@
       "withdrawn": 0,
       "hit_rate_pct": 50,
       "open_after": 4
+    },
+    {
+      "run": 39,
+      "date": "2026-11-30",
+      "registered": 3,
+      "resolved": 2,
+      "as_predicted": 2,
+      "against": 0,
+      "inconclusive": 0,
+      "withdrawn": 0,
+      "hit_rate_pct": 100,
+      "open_after": 5
     }
   ],
   "tests": [
+    {
+      "id": "upbit-squeeze-deflates",
+      "registered_in_run": 39,
+      "claim": "The Upbit premium is a closed-deposit squeeze and fades without any change in global demand.",
+      "threshold": "At run #40, CoinGecko Upbit vs Binance premium: < 30% = deflating; > 50% = sustained; otherwise no conclusion. If Upbit reopens deposits before run #40, the premium must fall below 15% within the window or the squeeze reading fails. Run #39: 60%.",
+      "branches": [
+        {
+          "condition": "premium < 30%",
+          "reading": "deflating"
+        },
+        {
+          "condition": "premium > 50%",
+          "reading": "sustained"
+        },
+        {
+          "condition": "otherwise",
+          "reading": "no conclusion"
+        }
+      ],
+      "status": "open",
+      "outcome": null,
+      "resolved_in_run": null,
+      "measured_value": "run #39: peak 232% (Nov 24), 60% at collection",
+      "resolution": null,
+      "seen_in_run": 39,
+      "seen_in_date": "2026-11-30"
+    },
+    {
+      "id": "binance-reserve-draw-continues",
+      "registered_in_run": 39,
+      "claim": "Binance keeps funding the EGLD net outflow from the erd1ylwusw reserve rather than from new deposits.",
+      "threshold": "Over run #40's window: reserve sends >= 40,000 to Binance hot wallets = continues; reserve unchanged and hot wallet net flow >= 0 = outflow ended; otherwise no conclusion. Run #39: 80,000 drawn.",
+      "branches": [
+        {
+          "condition": "draw >= 40K",
+          "reading": "continues"
+        },
+        {
+          "condition": "no draw, hot net >= 0",
+          "reading": "outflow ended"
+        },
+        {
+          "condition": "otherwise",
+          "reading": "no conclusion"
+        }
+      ],
+      "status": "open",
+      "outcome": null,
+      "resolved_in_run": null,
+      "measured_value": "run #39: reserve 2,054,313, drew 80,000",
+      "resolution": null,
+      "seen_in_run": 39,
+      "seen_in_date": "2026-11-30"
+    },
+    {
+      "id": "gate-fresh-wallet-identity",
+      "registered_in_run": 39,
+      "claim": "erd1nl5fcr6 (81,747 EGLD from Gate.io since Nov 26) is a Gate.io operating wallet, not a customer.",
+      "threshold": "Over run #40's window: two-way flows with Gate.io and >= 20 distinct small counterparties = operating wallet; >= 50% of its balance sent to another exchange or a single wallet = customer; otherwise no conclusion.",
+      "branches": [
+        {
+          "condition": "two-way with Gate.io, >= 20 counterparties",
+          "reading": "operating wallet"
+        },
+        {
+          "condition": ">= 50% out to one destination",
+          "reading": "customer"
+        },
+        {
+          "condition": "otherwise",
+          "reading": "no conclusion"
+        }
+      ],
+      "status": "open",
+      "outcome": null,
+      "resolved_in_run": null,
+      "measured_value": "run #39: 81,747 in from Gate.io, 20,230 back, 31 small inbound counterparties, balance 60,663",
+      "resolution": null,
+      "seen_in_run": 39,
+      "seen_in_date": "2026-11-30"
+    },
     {
       "id": "binance-outflow-persists",
       "registered_in_run": 38,
@@ -248,13 +341,13 @@
           "reading": "no conclusion"
         }
       ],
-      "status": "open",
-      "outcome": null,
-      "resolved_in_run": null,
-      "measured_value": "run #38: 205,572 withdrawn, 101,013 deposited",
-      "resolution": null,
-      "seen_in_run": 38,
-      "seen_in_date": "2026-11-23"
+      "status": "resolved",
+      "outcome": "as_predicted",
+      "resolved_in_run": 39,
+      "measured_value": "148,328 withdrawn, 79,459 deposited, net 68,869 (hot wallet 2, internal Binance legs excluded)",
+      "resolution": "Persists (net withdrawal > 40,000). Withdrawals were paid every day with no pause, deposits fell again, and the reserve drew 80,000 to fund it.",
+      "seen_in_run": 39,
+      "seen_in_date": "2026-11-30"
     },
     {
       "id": "hatom-loops-unwind-without-liquidation",
@@ -275,13 +368,13 @@
           "reading": "no conclusion"
         }
       ],
-      "status": "open",
-      "outcome": null,
-      "resolved_in_run": null,
-      "measured_value": "run #38: 94 borrows, 74 repayments, 0 liquidations; 45,645 EGLD looped",
-      "resolution": null,
-      "seen_in_run": 38,
-      "seen_in_date": "2026-11-23"
+      "status": "resolved",
+      "outcome": "as_predicted",
+      "resolved_in_run": 39,
+      "measured_value": "0 borrows (last Nov 21 5:47 UTC), 16 repayments of 145 EGLD, 0 liquidations; price -5.6%",
+      "resolution": "Managed by the letter of the threshold (repayments 145 >= borrows 0, no liquidation). The substance is thinner: the loops were frozen, not unwound; only 145 of last window's 45,645 looped EGLD came back. The real test is a deeper drop.",
+      "seen_in_run": 39,
+      "seen_in_date": "2026-11-30"
     },
     {
       "id": "binance-backlog-fades",
