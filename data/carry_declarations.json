@@ -14,5 +14,10 @@
   "^staking_intelligence\\.summary\\.apr_max$": "Recomputed from this week's /providers: highest APR is 9.56% again (API reports two decimals).",
   "^defi_activity\\.protocol_breakdown\\[protocol=VestaX Finance\\]\\.tvl_egld$": "Fresh discovery pass run 2026-11-30 (liquid_staking_discovery_2026-11-30.json); VestaX's stake did not change between snapshots.",
   "^trend_indicators\\.validator_movements\\.note$": "Recomputed: 106 providers with stake in both snapshots and no joins or deregistrations, so the sentence is identical."
+ },
+ "2026-12-07": {
+  "^whale_intelligence\\.exchange_flows\\.rail_status\\.venues_closed\\[\\d+\\]$": "Recomputed from this week's rail-liveness pass: the Coinbase routing wallet's last value-bearing transfer is still Oct 10, so the line is identical.",
+  "^whale_intelligence\\.exchange_flows\\.rail_liveness\\[address=[a-z0-9]+\\]\\.silent_hours$": "Recomputed from this week's rail-liveness pass (Dec 7); busy venues (Crypto.com, MEXC) are again silent for 0.2-0.3 hours at collection, a one-decimal coincidence.",
+  "^defi_activity\\.protocol_breakdown\\[protocol=VestaX Finance\\]\\.tvl_egld$": "Fresh discovery pass run 2026-12-07 (liquid_staking_discovery_2026-12-07.json); VestaX's stake (1,121.36 EGLD) did not change between snapshots."
  }
 }

@@ -1,14 +1,14 @@
 {
-  "generated_from": 39,
+  "generated_from": 40,
   "totals": {
-    "tests": 65,
-    "resolved": 60,
-    "open": 5,
-    "as_predicted": 35,
-    "against": 11,
-    "inconclusive": 12,
+    "tests": 67,
+    "resolved": 63,
+    "open": 4,
+    "as_predicted": 36,
+    "against": 12,
+    "inconclusive": 13,
     "withdrawn": 2,
-    "hit_rate_pct": 58.333333333333336
+    "hit_rate_pct": 57.142857142857146
   },
   "runs": [
     {
@@ -238,9 +238,75 @@
       "withdrawn": 0,
       "hit_rate_pct": 100,
       "open_after": 5
+    },
+    {
+      "run": 40,
+      "date": "2026-12-07",
+      "registered": 2,
+      "resolved": 3,
+      "as_predicted": 1,
+      "against": 1,
+      "inconclusive": 1,
+      "withdrawn": 0,
+      "hit_rate_pct": 33.333333333333336,
+      "open_after": 4
     }
   ],
   "tests": [
+    {
+      "id": "upbit-squeeze-repeats",
+      "registered_in_run": 40,
+      "claim": "While Upbit deposits stay closed, its EGLD market keeps producing squeezes unrelated to global demand.",
+      "threshold": "Over run #41's window (Upbit daily candles, KRW-USDT converted, vs CoinGecko global): any day with Upbit volume > $20M and an intraday premium > 100% = repeats; no day with volume > $5M and premium never above 50% = quiet; otherwise no conclusion. If Upbit reopens deposits, the test closes and upbit-premium-on-decision applies. Run #40: two qualifying days (Dec 3-4).",
+      "branches": [
+        {
+          "condition": "a day with volume > $20M and premium > 100%",
+          "reading": "repeats"
+        },
+        {
+          "condition": "no day > $5M volume, premium <= 50%",
+          "reading": "quiet"
+        },
+        {
+          "condition": "otherwise",
+          "reading": "no conclusion"
+        }
+      ],
+      "status": "open",
+      "outcome": null,
+      "resolved_in_run": null,
+      "measured_value": "run #40: peak 136%, $40M and $36M on Dec 3-4",
+      "resolution": null,
+      "seen_in_run": 40,
+      "seen_in_date": "2026-12-07"
+    },
+    {
+      "id": "hatom-deleveraging-continues",
+      "registered_in_run": 40,
+      "claim": "Hatom's EGLD loopers keep repaying rather than re-borrowing while EGLD makes new lows.",
+      "threshold": "Over run #41's window on Hatom's EGLD money market: repayments >= 10,000 EGLD and borrows < repayments = continues; borrows >= repayments = re-levering; repayments < 10,000 and no borrows = paused. Liquidations reported alongside. Run #40: 23,545 repaid, 0 borrowed, 1 liquidation.",
+      "branches": [
+        {
+          "condition": "repay >= 10K and borrow < repay",
+          "reading": "continues"
+        },
+        {
+          "condition": "borrow >= repay",
+          "reading": "re-levering"
+        },
+        {
+          "condition": "repay < 10K, no borrows",
+          "reading": "paused"
+        }
+      ],
+      "status": "open",
+      "outcome": null,
+      "resolved_in_run": null,
+      "measured_value": "run #40: repaid 23,545, idle 7,135",
+      "resolution": null,
+      "seen_in_run": 40,
+      "seen_in_date": "2026-12-07"
+    },
     {
       "id": "upbit-squeeze-deflates",
       "registered_in_run": 39,
@@ -260,13 +326,13 @@
           "reading": "no conclusion"
         }
       ],
-      "status": "open",
-      "outcome": null,
-      "resolved_in_run": null,
-      "measured_value": "run #39: peak 232% (Nov 24), 60% at collection",
-      "resolution": null,
-      "seen_in_run": 39,
-      "seen_in_date": "2026-11-30"
+      "status": "resolved",
+      "outcome": "against",
+      "resolved_in_run": 40,
+      "measured_value": "CoinGecko Upbit vs Binance 62% at collection; daily close premium 11-30 46%, 12-01 36%, 12-02 24%, 12-03 83%, 12-04 128%, 12-05 84%, 12-06 73%, 12-07 57%",
+      "resolution": "Sustained (> 50%). The premium did fall to 24% on Dec 2, which would have read as deflating, but a second squeeze on Dec 3-4 ($40M and $36M of volume, peak 136%) put it back. The closed-deposit reading holds; the prediction that it simply fades does not.",
+      "seen_in_run": 40,
+      "seen_in_date": "2026-12-07"
     },
     {
       "id": "binance-reserve-draw-continues",
@@ -287,13 +353,13 @@
           "reading": "no conclusion"
         }
       ],
-      "status": "open",
-      "outcome": null,
-      "resolved_in_run": null,
-      "measured_value": "run #39: reserve 2,054,313, drew 80,000",
-      "resolution": null,
-      "seen_in_run": 39,
-      "seen_in_date": "2026-11-30"
+      "status": "resolved",
+      "outcome": "as_predicted",
+      "resolved_in_run": 40,
+      "measured_value": "reserve sent 100,000 to hot wallet 2 (Dec 5); hot wallet net -39,930; reserve 1,954,313",
+      "resolution": "Continues (draw >= 40,000). The single 100,000 top-up came the day withdrawals peaked; nothing else left the reserve.",
+      "seen_in_run": 40,
+      "seen_in_date": "2026-12-07"
     },
     {
       "id": "gate-fresh-wallet-identity",
@@ -314,13 +380,13 @@
           "reading": "no conclusion"
         }
       ],
-      "status": "open",
-      "outcome": null,
-      "resolved_in_run": null,
-      "measured_value": "run #39: 81,747 in from Gate.io, 20,230 back, 31 small inbound counterparties, balance 60,663",
-      "resolution": null,
-      "seen_in_run": 39,
-      "seen_in_date": "2026-11-30"
+      "status": "resolved",
+      "outcome": "inconclusive",
+      "resolved_in_run": 40,
+      "measured_value": "0 EGLD to or from the old Gate.io wallet (idle at 1.4); 52 inbound and 34 outbound counterparties; largest send 31,882 = 53% of the Nov 30 balance",
+      "resolution": "Neither branch fits. The 'two-way with Gate.io' branch cannot fire because Gate.io's old wallet stopped moving value, and the 'customer' branch fired only because one withdrawal (31,882, 53% of the starting balance) went to a single trading wallet. The behaviour (dozens of depositors and receivers, old wallet idle) is an exchange hot wallet; the test was written before we knew the old wallet would go dormant. Counted as Gate.io from this run.",
+      "seen_in_run": 40,
+      "seen_in_date": "2026-12-07"
     },
     {
       "id": "binance-outflow-persists",

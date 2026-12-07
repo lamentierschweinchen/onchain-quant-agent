@@ -1358,9 +1358,17 @@
       "name": "Hatom supplier exit receiver (9,208 EGLD, Nov 24)",
       "category": "other",
       "subcategory": "defi_user",
-      "notes": "Received the 9,208 EGLD that the Oct 20 Binance -> Hatom supplier erd14gdre9z8 redeemed via exitMarketAndRedeem on 2026-11-24; held through Nov 30. nonce 8212.",
+      "notes": "Received the 9,208 EGLD that the Oct 20 Binance -> Hatom supplier erd14gdre9z8 redeemed via exitMarketAndRedeem on 2026-11-24; held through Nov 30. nonce 8212. Run #40: re-supplied 9,449 EGLD to the Hatom EGLD market and sent 5,000 back to erd14gdre9z8 (which re-supplied 5,238). Run #40: re-supplied 9,449 EGLD to the Hatom EGLD market and sent 5,000 back to erd14gdre9z8 (which re-supplied 5,238). Run #40: re-supplied 9,449 EGLD to the Hatom EGLD market and sent 5,000 back to erd14gdre9z8 (which re-supplied 5,238).",
       "first_seen": "2026-11-30",
       "discovered_run": 39
+    },
+    "erd1nr0t8uaq50r4yrq76v38sepjg0k8rtfxekgda93ahyrwwy9ql94qjneuxg": {
+      "name": "Hatom-deployer-funded trading wallet (erd1nr0t8uaq)",
+      "category": "other",
+      "subcategory": "trader",
+      "notes": "First funded by Hatom: Deployer Wallet (Feb 2025). Received 31,882 EGLD from Gate.io wallet 2 erd1nl5fcr6 on 2026-12-06 and spent it on order-book createOrder calls; 0.93 EGLD left on Dec 7. nonce 2376.",
+      "first_seen": "2026-12-07",
+      "discovered_run": 40
     }
   },
   "exchange_routers": {
@@ -2162,6 +2170,14 @@
       "notes": "Nonce 2,131, streams of small inbound transfers; received 1,634,870 minted EGLD from two exploit fan-out wallets on Sep 19. Category left 'unknown' until the venue is identified.",
       "first_seen": "2026-09-21",
       "discovered_run": 26
+    },
+    "erd1nl5fcr6tclfr34vycvjetvgzn9eg53mdrxm29n9ny9spt4zddshs73yd0p": {
+      "name": "Probable Gate.io hot wallet 2 (erd1nl5fcr6)",
+      "category": "unknown",
+      "subcategory": "probable_exchange",
+      "notes": "First tx 2026-11-26; received 81,747 EGLD from Gate.io's old wallet, which then went idle. Run #40: 52 inbound and 34 outbound counterparties, no further legs with the old wallet. Assembler pins it to Gate.io by address; category stays unknown until Gate.io is confirmed (label deliberately does not start with the venue name).",
+      "first_seen": "2026-11-30",
+      "discovered_run": 39
     }
   }
 }
