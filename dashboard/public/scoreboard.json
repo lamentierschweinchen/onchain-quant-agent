@@ -1,14 +1,14 @@
 {
-  "generated_from": 40,
+  "generated_from": 41,
   "totals": {
-    "tests": 67,
-    "resolved": 63,
-    "open": 4,
+    "tests": 70,
+    "resolved": 65,
+    "open": 5,
     "as_predicted": 36,
-    "against": 12,
-    "inconclusive": 13,
+    "against": 13,
+    "inconclusive": 14,
     "withdrawn": 2,
-    "hit_rate_pct": 57.142857142857146
+    "hit_rate_pct": 55.38461538461539
   },
   "runs": [
     {
@@ -250,9 +250,102 @@
       "withdrawn": 0,
       "hit_rate_pct": 33.333333333333336,
       "open_after": 4
+    },
+    {
+      "run": 41,
+      "date": "2026-12-14",
+      "registered": 3,
+      "resolved": 2,
+      "as_predicted": 0,
+      "against": 1,
+      "inconclusive": 1,
+      "withdrawn": 0,
+      "hit_rate_pct": 0,
+      "open_after": 5
     }
   ],
   "tests": [
+    {
+      "id": "binance-outflow-ends",
+      "registered_in_run": 41,
+      "claim": "Binance's post-reopening EGLD outflow has run its course.",
+      "threshold": "Over run #42's window at hot wallet 2 (customer withdrawals minus customer deposits, internal Binance legs excluded): net < 10,000 or a net inflow = ended; 10,000-40,000 = slow leak; > 40,000 = resumed. A reserve draw >= 40,000 counts as resumed regardless.",
+      "branches": [
+        {
+          "condition": "net < 10,000 or inflow",
+          "reading": "ended"
+        },
+        {
+          "condition": "10,000-40,000",
+          "reading": "slow leak"
+        },
+        {
+          "condition": "> 40,000 or reserve draw >= 40,000",
+          "reading": "resumed"
+        }
+      ],
+      "status": "open",
+      "outcome": null,
+      "resolved_in_run": null,
+      "measured_value": "run #41: net 14,804, reserve draw 0",
+      "resolution": null,
+      "seen_in_run": 41,
+      "seen_in_date": "2026-12-14"
+    },
+    {
+      "id": "upbit-premium-decays",
+      "registered_in_run": 41,
+      "claim": "With deposits closed and volume thin, Upbit's EGLD premium drifts down rather than holding.",
+      "threshold": "At run #42's collection (CoinGecko Upbit vs Binance): premium < 40% = decaying; > 60% = sticky; 40-60% = no conclusion. If Upbit publishes its decision first, this test is withdrawn and upbit-premium-on-decision applies.",
+      "branches": [
+        {
+          "condition": "< 40%",
+          "reading": "decaying"
+        },
+        {
+          "condition": "> 60%",
+          "reading": "sticky"
+        },
+        {
+          "condition": "40-60%",
+          "reading": "no conclusion"
+        }
+      ],
+      "status": "open",
+      "outcome": null,
+      "resolved_in_run": null,
+      "measured_value": "run #41: 56% at collection",
+      "resolution": null,
+      "seen_in_run": 41,
+      "seen_in_date": "2026-12-14"
+    },
+    {
+      "id": "hatom-big-looper-unwinds",
+      "registered_in_run": 41,
+      "claim": "The largest Nov 16-23 Hatom looper (erd18p6c2gyd, 43,412 EGLD looped) starts closing its loop.",
+      "threshold": "Over run #42's window on Hatom's EGLD money market: erd18p6c2gyd repays >= 10,000 EGLD = unwinding; it is liquidated for any amount = forced; neither = holding.",
+      "branches": [
+        {
+          "condition": "repays >= 10,000",
+          "reading": "unwinding"
+        },
+        {
+          "condition": "liquidated",
+          "reading": "forced"
+        },
+        {
+          "condition": "neither",
+          "reading": "holding"
+        }
+      ],
+      "status": "open",
+      "outcome": null,
+      "resolved_in_run": null,
+      "measured_value": "run #41: 0 repaid in runs #40-41",
+      "resolution": null,
+      "seen_in_run": 41,
+      "seen_in_date": "2026-12-14"
+    },
     {
       "id": "upbit-squeeze-repeats",
       "registered_in_run": 40,
@@ -272,13 +365,13 @@
           "reading": "no conclusion"
         }
       ],
-      "status": "open",
-      "outcome": null,
-      "resolved_in_run": null,
-      "measured_value": "run #40: peak 136%, $40M and $36M on Dec 3-4",
-      "resolution": null,
-      "seen_in_run": 40,
-      "seen_in_date": "2026-12-07"
+      "status": "resolved",
+      "outcome": "inconclusive",
+      "resolved_in_run": 41,
+      "measured_value": "Upbit daily volume (USD) 12-07 $12.7M, 12-08 $4.6M, 12-09 $1.1M, 12-10 $1.4M, 12-11 $0.7M, 12-12 $0.9M, 12-13 $0.4M, 12-14 $4.7M; daily-close premium 12-07 78%, 12-08 68%, 12-09 58%, 12-10 67%, 12-11 52%, 12-12 53%, 12-13 49%, 12-14 54%; intraday peak 97% (12-07 11:00 UTC)",
+      "resolution": "No conclusion by the threshold: no day reached $20M of volume (the largest, Dec 7, was $12.7M with an intraday premium near 100%), and the quiet branch fails because Dec 7 traded over $5M and the premium stayed above 50% on most days. In substance the squeezes stopped: from Dec 9 volume never passed $1.4M a day.",
+      "seen_in_run": 41,
+      "seen_in_date": "2026-12-14"
     },
     {
       "id": "hatom-deleveraging-continues",
@@ -299,13 +392,13 @@
           "reading": "paused"
         }
       ],
-      "status": "open",
-      "outcome": null,
-      "resolved_in_run": null,
-      "measured_value": "run #40: repaid 23,545, idle 7,135",
-      "resolution": null,
-      "seen_in_run": 40,
-      "seen_in_date": "2026-12-07"
+      "status": "resolved",
+      "outcome": "against",
+      "resolved_in_run": 41,
+      "measured_value": "repaid 1,695 EGLD in 16 calls; 0 borrows; 1 liquidation (722)",
+      "resolution": "Paused (repayments < 10,000, no borrows). Repayments fell from 23,545 to 1,695 as EGLD bounced. Nobody re-levered, but most of the Nov loop debt is still open: the largest looper has repaid nothing.",
+      "seen_in_run": 41,
+      "seen_in_date": "2026-12-14"
     },
     {
       "id": "upbit-squeeze-deflates",

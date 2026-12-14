@@ -1369,6 +1369,14 @@
       "notes": "First funded by Hatom: Deployer Wallet (Feb 2025). Received 31,882 EGLD from Gate.io wallet 2 erd1nl5fcr6 on 2026-12-06 and spent it on order-book createOrder calls; 0.93 EGLD left on Dec 7. nonce 2376.",
       "first_seen": "2026-12-07",
       "discovered_run": 40
+    },
+    "erd10z8mfc3muavnghlymr85g8uvjyr858zzd2zt80yp24glx92uad6s5dn8pk": {
+      "name": "Relay wallet erd10z8mfc3 (Binance withdrawals to Upbit reservoir and OTC desk)",
+      "category": "other",
+      "subcategory": "relay",
+      "notes": "Run #41: received 10,878 from Binance hot wallet 2 and sent it to the UPbit wallet two minutes later (2026-12-09); received 11,000 from Binance hot wallet 2 and sent it to the OTC Distribution Wallet (2026-12-14). Empty after each relay; nonce 175.",
+      "first_seen": "2026-12-14",
+      "discovered_run": 41
     }
   },
   "exchange_routers": {
@@ -2175,7 +2183,7 @@
       "name": "Probable Gate.io hot wallet 2 (erd1nl5fcr6)",
       "category": "unknown",
       "subcategory": "probable_exchange",
-      "notes": "First tx 2026-11-26; received 81,747 EGLD from Gate.io's old wallet, which then went idle. Run #40: 52 inbound and 34 outbound counterparties, no further legs with the old wallet. Assembler pins it to Gate.io by address; category stays unknown until Gate.io is confirmed (label deliberately does not start with the venue name).",
+      "notes": "First tx 2026-11-26; received 81,747 EGLD from Gate.io's old wallet, which then went idle. Run #40: 52 inbound and 34 outbound counterparties, no further legs with the old wallet. Assembler pins it to Gate.io by address; category stays unknown until Gate.io is confirmed (label deliberately does not start with the venue name). Run #41: two-way again (27 senders, 24 receivers); largest depositor funded by Binance hot wallet 2, others by KuCoin withdrawals.",
       "first_seen": "2026-11-30",
       "discovered_run": 39
     }

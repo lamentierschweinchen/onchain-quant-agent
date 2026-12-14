@@ -1,0 +1,4248 @@
+{
+ "metadata": {
+  "report_date": "2026-12-14",
+  "period_start": "2026-12-07",
+  "period_end": "2026-12-14",
+  "generated_at": "2026-12-14T09:38:13.455905Z",
+  "egld_price_usd": 1.9,
+  "btc_price_usd": 46994,
+  "eth_price_usd": 1469.7,
+  "run_number": 41,
+  "data_sources_ok": [
+   "/economics",
+   "/stats",
+   "/accounts?sort=balance",
+   "/tokens?sort=accounts",
+   "/tokens?sort=transactions",
+   "/tokens?sort=marketCap",
+   "/providers?size=200",
+   "/identities",
+   "/mex/economics",
+   "/mex/pairs",
+   "/mex/pairs?size=50",
+   "/mex/tokens",
+   "/mex/farms",
+   "coingecko/simple/price",
+   "/accounts/{addr} + /transactions x47",
+   "paginated desk in/outbound (7d)",
+   "two-hop both-legs hub netting, 7d window",
+   "historical hub-trace windows (carried forward)",
+   "229,865 EGLD unbond resolution (rec #3)",
+   "all-provider unDelegate scan x108 (rec #5)",
+   "unbonding pool /accounts/{addr}/delegation x45",
+   "p2p_org_ stranded-delegator caller enumeration (rec #4)",
+   "100%-fee provider follow-through",
+   "Binance hot outbound >10K vs desk inbound (rec #11)",
+   "dynamic absorber discovery from desk terminals (rec #8)",
+   "withdrawal-breadth scan (paginated exchange outbound, raised hot-wallet cap)",
+   "/accounts/{addr}/transfers/count x12",
+   "JEXchange router 7d transfer counts (run #24 rec #6)",
+   "unattributed feeder two-hop back-trace (run #24 rec #5)",
+   "coingecko tickers depth=true (exchange-side depth, run #24 rec #2)",
+   "coingecko market_chart 14d (aggregate spot volume)",
+   "/tokens/{id} x19 (dataApi re-fetch + list recovery)",
+   "/accounts/{ESDT_SYS}/transactions?function=issue (newly_issued workaround)",
+   "deregistered-provider delegator series (rec #9)",
+   "JEXchange aggregator re-derivation (rec #11)",
+   "pre-flight re-query of last run's failed sources (rec #3)",
+   "halt-recovery-clean balances (run #26 rec #2)",
+   "distinct-inbound-sender census UWI + erd1a6lte0 (run #26 rec #3)",
+   "post-restart window netting (Sep 24 - Dec 14)",
+   "null-price fallback pass",
+   "Hatom repayment sizing (per wallet)",
+   "Hatom market /transfers attribution (standing)",
+   "Upbit public candles (KRW-EGLD, KRW-USDT, standing)",
+   "cross-venue daily withdrawals Dec 7 - Dec 14",
+   "USDC bridge daily series",
+   "Gate.io wallet 2 depositor back-trace",
+   "liquid-staking discovery pass"
+  ],
+  "data_sources_failed": [],
+  "data_sources_recovered": [
+   "trace pass (re-run after rails)"
+  ]
+ },
+ "executive_summary": [
+  {
+   "category": "whale",
+   "severity": "high",
+   "finding": "OTC DESKS SENT 53,373 EGLD BACK TO UPBIT'S RESERVOIR ON DEC 9, plus 10,878 relayed from Binance. Upbit's balance +64,251, the week's largest venue move, with public deposits still closed. The desks are floats; this is inventory moving, not demand."
+  },
+  {
+   "category": "token",
+   "severity": "medium",
+   "finding": "UPBIT WENT QUIET BUT KEPT ITS PREMIUM: $13M on Dec 7, then under $1.4M a day over Dec 9-13; premium 49-78% at daily closes, 56% at collection. upbit-squeeze-repeats INCONCLUSIVE. Review window Dec 14-18 open, no decision yet."
+  },
+  {
+   "category": "network",
+   "severity": "medium",
+   "finding": "EGLD +1.6% TO $1.90 WHILE BTC FELL 3.2% (+4.8pp): the first weekly rise after 5 declines and the second window in a row ahead of BTC."
+  },
+  {
+   "category": "whale",
+   "severity": "medium",
+   "finding": "BINANCE NEARLY BALANCED: 135,783 WITHDRAWN, 120,978 DEPOSITED, NET 14,804 (from 39,930). The reserve sent nothing and holds 1.95M."
+  },
+  {
+   "category": "defi",
+   "severity": "medium",
+   "finding": "HATOM DELEVERAGING PAUSED: 1,695 EGLD REPAID (FROM 23,545), NO BORROWS, 1 LIQUIDATION (722). The biggest Nov looper (43,412 looped) has repaid nothing. hatom-deleveraging-continues AGAINST."
+  },
+  {
+   "category": "token",
+   "severity": "low",
+   "finding": "THE USDC EXIT SLOWED: 307,446 UNWRAPPED VS 204,005 WRAPPED, 270,330 OF IT ON DEC 8-10; wrapped USDC supply +8,364."
+  },
+  {
+   "category": "whale",
+   "severity": "low",
+   "finding": "OTHER BOOKS LOST 52,529 EX-UPBIT: Coinbase -17,637, Bybit -15,528, KuCoin -12,282. Gate.io wallet 2's depositors trace one hop back to Binance and KuCoin withdrawals."
+  },
+  {
+   "category": "staking",
+   "severity": "low",
+   "finding": "STAKING ROSE +9,761 EGLD; 36,769 UNDELEGATED BY 117 WALLETS (down from 69,227); delegators -42."
+  }
+ ],
+ "network_health": {
+  "economics": {
+   "egld_price_usd": 1.9,
+   "market_cap_usd": 59635093,
+   "total_supply": 31386891,
+   "circulating_supply": 31386891,
+   "staked_egld": 14012321,
+   "staked_ratio": 0.4464386421707075,
+   "staking_apr": 0.098063,
+   "base_apr": 0.117892,
+   "topup_apr": 0.07159,
+   "token_market_cap_usd": 36247388
+  },
+  "activity": {
+   "total_accounts": 9307607,
+   "total_transactions": 643003844,
+   "epoch": 2323,
+   "blocks": 179577211,
+   "shards": 3,
+   "transactions_7d": 1168351,
+   "avg_daily_transactions": 166907
+  },
+  "deltas": {
+   "price_change_pct": 1.6042780748662995,
+   "market_cap_change_pct": 1.7669069278880667,
+   "staked_ratio_change_pp": -0.0403088267497409,
+   "apr_change_pp": -0.02970000000000056,
+   "accounts_added": 3816,
+   "transactions_added": 1168351,
+   "supply_added": 50158,
+   "staked_egld_added": 9761,
+   "epoch_advanced": 7,
+   "btc_correlation_note": "BTC -3.24%, ETH -2.23%, EGLD +1.60% over 7.00 days: EGLD +4.8pp vs BTC, after +3.7pp in run #40."
+  },
+  "liveness": {
+   "ok": true,
+   "latest_block_by_shard": {
+    "0": "2026-12-14 09:02 UTC",
+    "1": "2026-12-14 09:02 UTC",
+    "2": "2026-12-14 09:02 UTC",
+    "4294967295": "2026-12-14 09:02 UTC"
+   },
+   "restart_1_utc": "2026-09-23 16:35 UTC",
+   "restart_1_stopped_utc": "2026-09-23 16:53 UTC",
+   "restart_2_utc": "2026-09-24 15:30 UTC",
+   "live_days_in_window": 7.0,
+   "rollback_point_utc": "2026-09-19 06:37:45 UTC"
+  },
+  "analysis": "PRICE. EGLD +1.60% to $1.90, BTC -3.24% to $46,994, ETH -2.23%. EGLD beat BTC for the second window in a row (+4.8pp) and rose for the first time after 5 weekly declines. It is a small bounce from the series low ($1.87 last week), not a trend change yet.\n\nSTAKING AND ACTIVITY. Staked EGLD +9,761 to 14,012,321 (ratio 44.64%), delegators -42 to 171,111. 1,168,351 transactions in the window (166,907/day). All four shards were producing blocks at collection."
+ },
+ "whale_intelligence": {
+  "large_transactions": [
+   {
+    "hash": "a6031ed8d31e9cbffbbf1ce4d2fea056687ee37b89531e5808d5dbeb49034dd7",
+    "timestamp": "2026-12-09T11:16:09Z",
+    "sender": "erd1z7fnqf4mjknsx289t9qf9kv5yr2fts7uv8ssmuknq7546f8e6ceq2nm63r",
+    "sender_label": "OTC Distribution Wallet (coordinated with UPbit OTC Desk)",
+    "receiver": "erd1fcxu3f0hlxyvnp7zvuqmf34zf5w782tst6vuqhm4dwq4ayjspdaqce0q49",
+    "receiver_label": "UPbit",
+    "value_egld": 52124.069004008095,
+    "value_usd": 99035.73110761537,
+    "flow_type": "exchange_inflow"
+   },
+   {
+    "hash": "efe2a08491f3906b3802c56a088d7e960c3caab205a5cb94c1afbf9edd91ad89",
+    "timestamp": "2026-12-09T05:16:15Z",
+    "sender": "erd1ytpenkzjucgq7mxu4l6u8v72vfxxlux2237925glajhs4dj3u8asue9arn",
+    "sender_label": "Bybit/Gate.io->OTC Desk Feeder (resolved run #25)",
+    "receiver": "erd1z7fnqf4mjknsx289t9qf9kv5yr2fts7uv8ssmuknq7546f8e6ceq2nm63r",
+    "receiver_label": "OTC Distribution Wallet (coordinated with UPbit OTC Desk)",
+    "value_egld": 39588.926649999994,
+    "value_usd": 75218.96063499998,
+    "flow_type": "whale_to_whale"
+   },
+   {
+    "hash": "a10b894e201a34d4e7d77f64b7e17e5de21356d0fd01a9fc4f05bcda1c9da46d",
+    "timestamp": "2026-12-11T09:25:46Z",
+    "sender": "erd1ts0g6r0hn2tme5t53epyp9lurm7893v52c30xp5zur05mm92r4hqx6jd26",
+    "sender_label": "Binance.com hot wallet 2 (erd1ts0g6r0h)",
+    "receiver": "erd1rlqdj67qxp9l4gt895hwsjl7akrw6td3hhxwm2u4l2te9fzr3gjq6qzh4e",
+    "receiver_label": "Binance depositor whale (erd1rlqdj67qxp)",
+    "value_egld": 28286.1061588,
+    "value_usd": 53743.60170172,
+    "flow_type": "exchange_outflow"
+   },
+   {
+    "hash": "9daa4090ae595c6421d03c71f853eb7d3ee330bb0d43c0c9b0de7e3239583624",
+    "timestamp": "2026-12-09T09:29:54Z",
+    "sender": "erd1dmaxfyp426yr6dtjy9cs3xchnse67rnhtlh8ylnapauhhuj254dskg037g",
+    "sender_label": "Bybit->OTC Desk Feeder (run #22)",
+    "receiver": "erd1v6x9egd2j5cmr57cugxukfnn647q2zuy57nu68t0y6qpu6ztaypshcxnk5",
+    "receiver_label": "UPbit OTC Desk",
+    "value_egld": 15046.99915,
+    "value_usd": 28589.298385,
+    "flow_type": "whale_to_whale"
+   },
+   {
+    "hash": "0cdc6d0a9054179562f68e803d4364072a4354546f3eda6f2b3768ac531aa4b3",
+    "timestamp": "2026-12-14T08:21:24Z",
+    "sender": "erd1hhvfrwvqj5jhxqwlac9vftwgnlkv0s9y7xy7xp98vehlq74qee6srkqgdh",
+    "sender_label": "Unlabelled whale funding Binance deposits",
+    "receiver": "erd1ygqnssmnq2p37l9wyv00jwq6echwa9dhssr50399gjj6c7qwa8vqap0prn",
+    "receiver_label": null,
+    "value_egld": 11369.578000000001,
+    "value_usd": 21602.198200000003,
+    "flow_type": "whale_to_whale"
+   },
+   {
+    "hash": "30e0a42a646761508b4ad36aba7ab4ffe444f93272623917f5accb0fe0635158",
+    "timestamp": "2026-12-14T00:24:11Z",
+    "sender": "erd10z8mfc3muavnghlymr85g8uvjyr858zzd2zt80yp24glx92uad6s5dn8pk",
+    "sender_label": null,
+    "receiver": "erd1z7fnqf4mjknsx289t9qf9kv5yr2fts7uv8ssmuknq7546f8e6ceq2nm63r",
+    "receiver_label": "OTC Distribution Wallet (coordinated with UPbit OTC Desk)",
+    "value_egld": 10999.999249999999,
+    "value_usd": 20899.998574999998,
+    "flow_type": "whale_to_whale"
+   },
+   {
+    "hash": "10a117f26cfb03e9d7b5f367c91dfe80e470510e8b6f1836e4133617a4d8ee02",
+    "timestamp": "2026-12-14T00:22:25Z",
+    "sender": "erd1ts0g6r0hn2tme5t53epyp9lurm7893v52c30xp5zur05mm92r4hqx6jd26",
+    "sender_label": "Binance.com hot wallet 2 (erd1ts0g6r0h)",
+    "receiver": "erd10z8mfc3muavnghlymr85g8uvjyr858zzd2zt80yp24glx92uad6s5dn8pk",
+    "receiver_label": null,
+    "value_egld": 10999.999199999998,
+    "value_usd": 20899.998479999995,
+    "flow_type": "exchange_outflow"
+   },
+   {
+    "hash": "a826af5d40ab1eaf5130fc1d079b71a82eca5dfd3c79a17a99927c0152412045",
+    "timestamp": "2026-12-09T05:22:15Z",
+    "sender": "erd10z8mfc3muavnghlymr85g8uvjyr858zzd2zt80yp24glx92uad6s5dn8pk",
+    "sender_label": null,
+    "receiver": "erd1fcxu3f0hlxyvnp7zvuqmf34zf5w782tst6vuqhm4dwq4ayjspdaqce0q49",
+    "receiver_label": "UPbit",
+    "value_egld": 10877.60915,
+    "value_usd": 20667.457384999998,
+    "flow_type": "exchange_inflow"
+   },
+   {
+    "hash": "ddf67b0a06208a899ec9da0aa88147dafcaa49e51457dea0b5628afe1c066635",
+    "timestamp": "2026-12-07T13:22:30Z",
+    "sender": "erd1drc22z7hz90sqmugmtwu6pe8kyncg67gv7xulcu4mq92ygyxpacq72xywa",
+    "sender_label": "OTC operator vault (erd1drc22z7h)",
+    "receiver": "erd1vd76pwhl4dyeyd8gylv6mkkvy7g4dnfezjuyp4j4x3wwnauga57q53m3z0",
+    "receiver_label": "Unknown Whale I (active)",
+    "value_egld": 8740.59785254,
+    "value_usd": 16607.135919826,
+    "flow_type": "whale_to_whale"
+   },
+   {
+    "hash": "b67c092ed196396d627fa804cee0838b977c39520e8ae0e7f4e26a6e918d8aeb",
+    "timestamp": "2026-12-13T23:00:22Z",
+    "sender": "erd15wh8dzm49n3en2fn9w8wc85vl6mjsa270c7uuyz4nfeq5k5h6cysjsulc0",
+    "sender_label": null,
+    "receiver": "erd1nl5fcr6tclfr34vycvjetvgzn9eg53mdrxm29n9ny9spt4zddshs73yd0p",
+    "receiver_label": "Probable Gate.io hot wallet 2 (erd1nl5fcr6)",
+    "value_egld": 7884.99925,
+    "value_usd": 14981.498575,
+    "flow_type": "whale_to_whale"
+   },
+   {
+    "hash": "8522c2bb6695c360a7eda36f51c70c296442fe6ba842f4d74e9957a9e0b8c453",
+    "timestamp": "2026-12-11T21:12:21Z",
+    "sender": "erd1vd76pwhl4dyeyd8gylv6mkkvy7g4dnfezjuyp4j4x3wwnauga57q53m3z0",
+    "sender_label": "Unknown Whale I (active)",
+    "receiver": "erd1drc22z7hz90sqmugmtwu6pe8kyncg67gv7xulcu4mq92ygyxpacq72xywa",
+    "receiver_label": "OTC operator vault (erd1drc22z7h)",
+    "value_egld": 6945.28,
+    "value_usd": 13196.032,
+    "flow_type": "whale_to_whale"
+   },
+   {
+    "hash": "bda02e09012935e06324f8e10d9f9c81561dddbdda086eb8c5f3746ee6f454cc",
+    "timestamp": "2026-12-07T12:01:09Z",
+    "sender": "erd1hl5y4ahk2a52rf4znn69a62w8skjputp7h3wxfsyyq3kykj0j2uqt7vqmy",
+    "sender_label": "Unknown Whale",
+    "receiver": "erd1vxa2vkdd945k0d6v8dscm8pwt56ueujdtzsyghh6zu4c4lf0kyjqaqkhd2",
+    "receiver_label": "Unknown Whale",
+    "value_egld": 6562.22923,
+    "value_usd": 12468.235536999999,
+    "flow_type": "whale_to_whale"
+   }
+  ],
+  "wallet_changes": [
+   {
+    "address": "erd1rf4hv70arudgzus0ymnnsnc4pml0jkywg2xjvzslg0mz4nn2tg7q7k0t6p",
+    "label": "Binance Staking",
+    "category": "exchange",
+    "tier": "mega_whale",
+    "balance_current_egld": 2000000.0051000002,
+    "balance_previous_egld": 2000000.0051000002,
+    "change_egld": 0.0,
+    "change_pct": 0.0
+   },
+   {
+    "address": "erd1vxa2vkdd945k0d6v8dscm8pwt56ueujdtzsyghh6zu4c4lf0kyjqaqkhd2",
+    "label": "Unknown Whale",
+    "category": "other",
+    "tier": "large_whale",
+    "balance_current_egld": 306214.98275100003,
+    "balance_previous_egld": 293366.15176700003,
+    "change_egld": 12848.830984,
+    "change_pct": 4.379793274244166
+   },
+   {
+    "address": "erd1qqqqqqqqqqqqqpgqhe8t5jewej70zupmh44jurgn29psua5l2jps3ntjj3",
+    "label": "xExchange: WrappedEGLD Contract Shard 1",
+    "category": "defi",
+    "tier": "large_whale",
+    "balance_current_egld": 297755.2301232476,
+    "balance_previous_egld": 359795.3801899762,
+    "change_egld": -62040.15006672859,
+    "change_pct": -17.243175838992332
+   },
+   {
+    "address": "erd1ty4pvmjtl3mnsjvnsxgcpedd08fsn83f05tu0v5j23wnfce9p86snlkdyy",
+    "label": "KuCoin",
+    "category": "exchange",
+    "tier": "mid_whale",
+    "balance_current_egld": 25747.54986015569,
+    "balance_previous_egld": 38029.88278777341,
+    "change_egld": -12282.332927617717,
+    "change_pct": -32.29653111517473
+   },
+   {
+    "address": "erd1vj3efd5czwearu0gr3vjct8ef53lvtl7vs42vts2kh2qn3cucrnsj7ymqx",
+    "label": "Bybit",
+    "category": "exchange",
+    "tier": "large_whale",
+    "balance_current_egld": 426853.8348733069,
+    "balance_previous_egld": 442381.5223418055,
+    "change_egld": -15527.687468498596,
+    "change_pct": -3.510021708479304
+   },
+   {
+    "address": "erd1sdslvlxvfnnflzj42l8czrcngq3xjjzkjp3rgul4ttk6hntr4qdsv6sets",
+    "label": "Binance.com",
+    "category": "exchange",
+    "balance_current_egld": 3.0001454688413367,
+    "balance_previous_egld": 3.0001454688413367,
+    "change_egld": 0.0,
+    "change_pct": 0.0
+   },
+   {
+    "address": "erd16jruked88jgtsar78ej85hjp3qsd9jkjcw4swsn7k0teqh3wgcqqgyrupq",
+    "label": "Coinbase",
+    "category": "exchange",
+    "tier": "mid_whale",
+    "balance_current_egld": 19949.590403017937,
+    "balance_previous_egld": 17128.573196477755,
+    "change_egld": 2821.017206540182,
+    "change_pct": 16.469656720270688
+   },
+   {
+    "address": "erd1qqqqqqqqqqqqqpgqhh54y3z2srvvclhfgt6dmtrc6l4tua0fjmlskl58yg",
+    "label": "Growth Dividend Fund for Users",
+    "category": "team",
+    "tier": "large_whale",
+    "balance_current_egld": 511579.89875290456,
+    "balance_previous_egld": 501517.38682904455,
+    "change_egld": 10062.511923860002,
+    "change_pct": 2.006413374316387
+   },
+   {
+    "address": "erd1qqqqqqqqqqqqqpgqa9unh4m4j3nyg3l7cvlw8wshumx58m6089pspt29xm",
+    "label": "Ecosystem Growth Fund for Builders",
+    "category": "team",
+    "tier": "large_whale",
+    "balance_current_egld": 511579.89875290456,
+    "balance_previous_egld": 501517.38682904455,
+    "change_egld": 10062.511923860002,
+    "change_pct": 2.006413374316387
+   },
+   {
+    "address": "erd1rlqdj67qxp9l4gt895hwsjl7akrw6td3hhxwm2u4l2te9fzr3gjq6qzh4e",
+    "label": "Unknown",
+    "category": "unknown",
+    "tier": "mid_whale",
+    "balance_current_egld": 70191.55811131,
+    "balance_previous_egld": 41905.45195251,
+    "change_egld": 28286.10615880001,
+    "change_pct": 67.4998236288101
+   },
+   {
+    "address": "erd1qqqqqqqqqqqqqpgq4gzfcw7kmkjy8zsf04ce6dl0auhtzjx078sslvrf4e",
+    "label": "Hatom: Liquid Staking",
+    "category": "defi",
+    "tier": "mid_whale",
+    "balance_current_egld": 42578.148663268745,
+    "balance_previous_egld": 41614.14583845647,
+    "change_egld": 964.0028248122762,
+    "change_pct": 2.316526761247186
+   },
+   {
+    "address": "erd1m9qn6gvercs6ksvtn924w4y7z9ppglyfugpu34al26t9u4mvzvqqlq9dc3",
+    "label": "Coinbase (secondary)",
+    "category": "exchange",
+    "tier": "mid_whale",
+    "balance_current_egld": 91253.64429094263,
+    "balance_previous_egld": 111711.90260673263,
+    "change_egld": -20458.258315790008,
+    "change_pct": -18.313409617425165
+   },
+   {
+    "address": "erd1hhvfrwvqj5jhxqwlac9vftwgnlkv0s9y7xy7xp98vehlq74qee6srkqgdh",
+    "label": "Unlabelled whale funding Binance deposits",
+    "category": "other",
+    "balance_current_egld": 5000.000940871948,
+    "balance_previous_egld": 1415.0461593319483,
+    "change_egld": 3584.9547815399997,
+    "change_pct": 253.3454303167381
+   },
+   {
+    "address": "erd1zw2z7k32ywguj576athat90fk065reykdhdlcs7rvh0elqq6gfpsz2hxr8",
+    "label": "Unknown",
+    "category": "unknown",
+    "tier": "mid_whale",
+    "balance_current_egld": 13406.544720837457,
+    "balance_previous_egld": 13415.60627083746,
+    "change_egld": -9.061550000002171,
+    "change_pct": -0.06754484156038451
+   },
+   {
+    "address": "erd1vadknqe8tasfwz62sn5gre0ws8x08rnuy2lp6cw0np5aktl7sndsh9wtw7",
+    "label": "Drip seller into Binance.com (via erd137cw9q46)",
+    "category": "other",
+    "tier": "mid_whale",
+    "balance_current_egld": 79025.38854944955,
+    "balance_previous_egld": 66358.93862170956,
+    "change_egld": 12666.449927739988,
+    "change_pct": 19.0877825818572
+   },
+   {
+    "address": "erd1ylwuswz9zuk4acuq4aa6d0x9ys293yhlpwg6vpuwntndyej4u44q896zlz",
+    "label": "Binance.com reserve wallet erd1ylwusw (refills hot wallet 2)",
+    "category": "exchange",
+    "balance_current_egld": 1954312.7164913719,
+    "balance_previous_egld": 1954312.7164913719,
+    "change_egld": 0.0,
+    "change_pct": 0.0,
+    "tier": "mega_whale"
+   },
+   {
+    "address": "erd1ts0g6r0hn2tme5t53epyp9lurm7893v52c30xp5zur05mm92r4hqx6jd26",
+    "label": "Binance.com hot wallet 2 (erd1ts0g6r0h)",
+    "category": "exchange",
+    "balance_current_egld": 76768.92414029702,
+    "balance_previous_egld": 91572.35688428092,
+    "change_egld": -14803.432743983896,
+    "change_pct": -16.165831313800133,
+    "tier": "mid_whale"
+   }
+  ],
+  "whale_tiers": {
+   "mega_whales": {
+    "threshold_egld": 1000000.0,
+    "count_current": 4,
+    "count_previous": 5,
+    "total_balance_egld": 6303885.913948669,
+    "previous_total_balance_egld": 6239635.207711259,
+    "net_change_egld": 64250.706237410195,
+    "net_change_pct": 1.0297189514862328
+   },
+   "large_whales": {
+    "threshold_egld": 100000.0,
+    "count_current": 14,
+    "count_previous": 20,
+    "total_balance_egld": 3312359.1353345616,
+    "previous_total_balance_egld": 3286613.3051202823,
+    "net_change_egld": 25745.830214279238,
+    "net_change_pct": 0.7833544084474215
+   },
+   "mid_whales": {
+    "threshold_egld": 10000.0,
+    "count_current": 58,
+    "count_previous": 67,
+    "total_balance_egld": 1637380.1670443076,
+    "previous_total_balance_egld": 1639969.2484003364,
+    "net_change_egld": -13477.559370784089,
+    "net_change_pct": -0.821817810543119
+   }
+  },
+  "exchange_flows": {
+   "total_exchange_egld_current": 6399071.639858285,
+   "total_exchange_egld_previous": 6387349.576815314,
+   "net_change_egld": 11722.063042971306,
+   "net_change_pct": 0.18351998590338375,
+   "net_change_egld_raw": 11722.063042971306,
+   "internal_binance_staking_egld": 28286.1061588,
+   "direction": "inflow",
+   "rail_status": {
+    "tracked_wallets": 18,
+    "egld_deposited_in_window": 254961.072408493,
+    "egld_withdrawn_in_window": 241772.0922729719,
+    "venues_open": [
+     "Binance.com",
+     "Bybit",
+     "Coinbase",
+     "Crypto.com",
+     "KuCoin"
+    ],
+    "venues_deposit_only": [],
+    "venues_closed": [
+     "Coinbase Routing Wallet (last value-bearing transfer 2026-10-10 22:55 UTC)",
+     "Gate.io (last value-bearing transfer 2026-11-26 21:00 UTC)",
+     "Tokero (last value-bearing transfer 2026-11-23 12:43 UTC)"
+    ],
+    "by_venue": [
+     {
+      "venue": "Binance.com",
+      "state": "open",
+      "deposits_egld_txs_7d": 183,
+      "deposits_egld_7d": 120978.0666298261,
+      "withdrawals_egld_txs_7d": 684,
+      "withdrawals_egld_7d": 135782.52693581
+     },
+     {
+      "venue": "Bybit",
+      "state": "open",
+      "deposits_egld_txs_7d": 70,
+      "deposits_egld_7d": 15993.645865301352,
+      "withdrawals_egld_txs_7d": 155,
+      "withdrawals_egld_7d": 31521.3255838
+     },
+     {
+      "venue": "Gate.io",
+      "state": "closed",
+      "deposits_egld_txs_7d": 0,
+      "deposits_egld_7d": 0.0,
+      "withdrawals_egld_txs_7d": 0,
+      "withdrawals_egld_7d": 0.0
+     },
+     {
+      "venue": "Coinbase",
+      "state": "open",
+      "deposits_egld_txs_7d": 64,
+      "deposits_egld_7d": 21102.946977540178,
+      "withdrawals_egld_txs_7d": 93,
+      "withdrawals_egld_7d": 38859.371417229995
+     },
+     {
+      "venue": "Crypto.com",
+      "state": "open",
+      "deposits_egld_txs_7d": 80,
+      "deposits_egld_7d": 18284.599011403054,
+      "withdrawals_egld_txs_7d": 87,
+      "withdrawals_egld_7d": 9770.478784361901
+     },
+     {
+      "venue": "KuCoin",
+      "state": "open",
+      "deposits_egld_txs_7d": 49,
+      "deposits_egld_7d": 14351.045487012281,
+      "withdrawals_egld_txs_7d": 74,
+      "withdrawals_egld_7d": 25953.80390314
+     },
+     {
+      "venue": "MEXC",
+      "state": "withdraw_only",
+      "deposits_egld_txs_7d": 0,
+      "deposits_egld_7d": 0.0,
+      "withdrawals_egld_txs_7d": 11,
+      "withdrawals_egld_7d": 948.19351365
+     },
+     {
+      "venue": "Bitget",
+      "state": "withdraw_only",
+      "deposits_egld_txs_7d": 8,
+      "deposits_egld_7d": 0.0008,
+      "withdrawals_egld_txs_7d": 8,
+      "withdrawals_egld_7d": 410.07396497999997
+     }
+    ]
+   },
+   "signal": "Tracked exchange wallets gained 11,722 EGLD (+0.18%). Coinbase -17,637, Bybit -15,528, Binance.com -14,803, KuCoin -12,282, Crypto.com +8,269, UPbit +64,251.",
+   "by_exchange": [
+    {
+     "exchange": "Binance Staking",
+     "change_egld": 0.0,
+     "pct": 0.0
+    },
+    {
+     "exchange": "Binance.com",
+     "change_egld": -14803.432743984275,
+     "pct": -0.6310350351766904
+    },
+    {
+     "exchange": "UPbit",
+     "change_egld": 64250.70623740996,
+     "pct": 6.088219594369039
+    },
+    {
+     "exchange": "Bybit",
+     "change_egld": -15527.687468498596,
+     "pct": -3.510021708479304
+    },
+    {
+     "exchange": "Crypto.com",
+     "change_egld": 8269.145153177116,
+     "pct": 3.1824080456814228
+    },
+    {
+     "exchange": "MEXC",
+     "change_egld": -956.7340076500002,
+     "pct": -94.68173163632372
+    },
+    {
+     "exchange": "Bitget",
+     "change_egld": -410.0735649799972,
+     "pct": -0.9748134864865955
+    },
+    {
+     "exchange": "Coinbase",
+     "change_egld": -17637.241109249822,
+     "pct": -13.674105122149847
+    },
+    {
+     "exchange": "Gate.io",
+     "change_egld": 819.7134743646602,
+     "pct": 1.404244310978448
+    },
+    {
+     "exchange": "KuCoin",
+     "change_egld": -12282.332927617717,
+     "pct": -32.29653111517473
+    },
+    {
+     "exchange": "Bitfinex",
+     "change_egld": 0.0,
+     "pct": 0.0
+    },
+    {
+     "exchange": "Tokero",
+     "change_egld": 0.0,
+     "pct": 0.0
+    }
+   ],
+   "entity_netting": [
+    {
+     "entity": "UPbit",
+     "wallets_count": 1,
+     "net_flow_egld": 64250.70623740996,
+     "interpretation": "+64,251 on balances. Not customer deposits: 53,373 came back from the two OTC desks and 10,878 was a Binance withdrawal relayed through erd10z8mfc3 (Dec 9)."
+    },
+    {
+     "entity": "Coinbase",
+     "wallets_count": 3,
+     "net_flow_egld": -17637.241109249822,
+     "interpretation": "-17,637 on balances; 38,859 withdrawn vs 21,103 deposited (trailing 7d rails)."
+    },
+    {
+     "entity": "Bybit",
+     "wallets_count": 1,
+     "net_flow_egld": -15527.687468498596,
+     "interpretation": "-15,528 on balances; 31,521 withdrawn vs 15,994 deposited (trailing 7d rails)."
+    },
+    {
+     "entity": "Binance",
+     "wallets_count": 5,
+     "net_flow_egld": -14803.432743984275,
+     "interpretation": "-14,803 on balances."
+    },
+    {
+     "entity": "KuCoin",
+     "wallets_count": 1,
+     "net_flow_egld": -12282.332927617717,
+     "interpretation": "-12,282 on balances; 25,954 withdrawn vs 14,351 deposited (trailing 7d rails)."
+    },
+    {
+     "entity": "Crypto.com",
+     "wallets_count": 2,
+     "net_flow_egld": 8269.145153177116,
+     "interpretation": "+8,269 on balances; 9,770 withdrawn vs 18,285 deposited (trailing 7d rails)."
+    },
+    {
+     "entity": "MEXC",
+     "wallets_count": 1,
+     "net_flow_egld": -956.7340076500002,
+     "interpretation": "-957 on balances; 948 withdrawn vs 0 deposited (trailing 7d rails)."
+    },
+    {
+     "entity": "Gate.io",
+     "wallets_count": 2,
+     "net_flow_egld": 819.7134743646602,
+     "interpretation": "+820 on balances; 0 withdrawn vs 0 deposited (trailing 7d rails). Counted with erd1nl5fcr6 (probable Gate.io hot wallet 2) in both weeks."
+    }
+   ],
+   "rail_liveness": [
+    {
+     "venue": "Binance Staking",
+     "address": "erd1rf4hv70arudgzus0ymnnsnc4pml0jkywg2xjvzslg0mz4nn2tg7q7k0t6p",
+     "last_deposit_utc": "2026-10-29 23:05 UTC",
+     "last_withdrawal_utc": "2026-11-12 16:24 UTC",
+     "silent_hours": 761.1,
+     "silent_gt_48h": true
+    },
+    {
+     "venue": "Binance.com",
+     "address": "erd1ylwuswz9zuk4acuq4aa6d0x9ys293yhlpwg6vpuwntndyej4u44q896zlz",
+     "last_deposit_utc": "2026-11-12 16:24 UTC",
+     "last_withdrawal_utc": "2026-12-05 06:14 UTC",
+     "silent_hours": 219.3,
+     "silent_gt_48h": true
+    },
+    {
+     "venue": "Binance.com",
+     "address": "erd1sdslvlxvfnnflzj42l8czrcngq3xjjzkjp3rgul4ttk6hntr4qdsv6sets",
+     "last_deposit_utc": "2026-10-29 21:54 UTC",
+     "last_withdrawal_utc": "2026-10-29 23:05 UTC",
+     "silent_hours": 1090.5,
+     "silent_gt_48h": true
+    },
+    {
+     "venue": "Binance.com",
+     "address": "erd1v4ms58e22zjcp08suzqgm9ajmumwxcy4hfkdc23gvynnegjdflmsj6gmaq",
+     "last_deposit_utc": "2025-04-29 09:36 UTC",
+     "last_withdrawal_utc": "2023-07-08 08:34 UTC",
+     "silent_hours": 14255.9,
+     "silent_gt_48h": true
+    },
+    {
+     "venue": "UPbit",
+     "address": "erd1fcxu3f0hlxyvnp7zvuqmf34zf5w782tst6vuqhm4dwq4ayjspdaqce0q49",
+     "last_deposit_utc": "2026-12-09 11:16 UTC",
+     "last_withdrawal_utc": "2026-10-08 14:53 UTC",
+     "silent_hours": 118.3,
+     "silent_gt_48h": true
+    },
+    {
+     "venue": "Bybit",
+     "address": "erd1vj3efd5czwearu0gr3vjct8ef53lvtl7vs42vts2kh2qn3cucrnsj7ymqx",
+     "last_deposit_utc": "2026-12-14 08:50 UTC",
+     "last_withdrawal_utc": "2026-12-14 09:22 UTC",
+     "silent_hours": 0.2,
+     "silent_gt_48h": false
+    },
+    {
+     "venue": "Crypto.com",
+     "address": "erd1hzccjg25yqaqnr732x2ka7pj5glx72pfqzf05jj9hxqn3lxkramq5zu8h4",
+     "last_deposit_utc": "2026-12-14 09:31 UTC",
+     "last_withdrawal_utc": "2026-12-14 02:00 UTC",
+     "silent_hours": 0.0,
+     "silent_gt_48h": false
+    },
+    {
+     "venue": "Crypto.com",
+     "address": "erd1qr9av6ar4ymr05xj93jzdxyezdrp6r4hz6u0scz4dtzvv7kmlldse7zktc",
+     "last_deposit_utc": "2026-12-12 17:10 UTC",
+     "last_withdrawal_utc": "2026-12-14 08:04 UTC",
+     "silent_hours": 1.5,
+     "silent_gt_48h": false
+    },
+    {
+     "venue": "MEXC",
+     "address": "erd1ezp86jwmcp4fmmu2mfqz0438py392z5wp6kzuqsjldgd68nwt89qshfs0y",
+     "last_deposit_utc": null,
+     "last_withdrawal_utc": "2026-12-07 14:40 UTC",
+     "silent_hours": 162.9,
+     "silent_gt_48h": true
+    },
+    {
+     "venue": "Bitget",
+     "address": "erd1w547kw69kpd60vlpr9pe0pn9nnqeljrcaz73znenjpgt0h3qlqqqm3szxj",
+     "last_deposit_utc": null,
+     "last_withdrawal_utc": "2026-12-14 04:59 UTC",
+     "silent_hours": 4.6,
+     "silent_gt_48h": false
+    },
+    {
+     "venue": "Coinbase",
+     "address": "erd16jruked88jgtsar78ej85hjp3qsd9jkjcw4swsn7k0teqh3wgcqqgyrupq",
+     "last_deposit_utc": "2026-12-13 20:36 UTC",
+     "last_withdrawal_utc": "2026-12-13 21:06 UTC",
+     "silent_hours": 12.5,
+     "silent_gt_48h": false
+    },
+    {
+     "venue": "Coinbase (secondary)",
+     "address": "erd1m9qn6gvercs6ksvtn924w4y7z9ppglyfugpu34al26t9u4mvzvqqlq9dc3",
+     "last_deposit_utc": "2026-12-05 13:22 UTC",
+     "last_withdrawal_utc": "2026-12-14 08:18 UTC",
+     "silent_hours": 1.2,
+     "silent_gt_48h": false
+    },
+    {
+     "venue": "Gate.io",
+     "address": "erd1p4vy5n9mlkdys7xczegj398xtyvw2nawz00nnfh4yr7fpjh297cqtsu7lw",
+     "last_deposit_utc": "2026-11-26 18:55 UTC",
+     "last_withdrawal_utc": "2026-11-26 21:00 UTC",
+     "silent_hours": 420.5,
+     "silent_gt_48h": true
+    },
+    {
+     "venue": "KuCoin",
+     "address": "erd1ty4pvmjtl3mnsjvnsxgcpedd08fsn83f05tu0v5j23wnfce9p86snlkdyy",
+     "last_deposit_utc": "2026-12-14 09:17 UTC",
+     "last_withdrawal_utc": "2026-12-14 04:59 UTC",
+     "silent_hours": 0.3,
+     "silent_gt_48h": false
+    },
+    {
+     "venue": "Tokero",
+     "address": "erd1ra67nmtcuagw2y73sca7fzgh66yemtslvshfz77z9tep9qx5swvsv23lhf",
+     "last_deposit_utc": "2026-11-23 12:43 UTC",
+     "last_withdrawal_utc": "2026-10-07 11:24 UTC",
+     "silent_hours": 500.8,
+     "silent_gt_48h": true
+    },
+    {
+     "venue": "Binance.com hot wallet 2 (erd1ts0g6r0h)",
+     "address": "erd1ts0g6r0hn2tme5t53epyp9lurm7893v52c30xp5zur05mm92r4hqx6jd26",
+     "last_deposit_utc": "2026-12-14 07:54 UTC",
+     "last_withdrawal_utc": "2026-12-14 09:29 UTC",
+     "silent_hours": 0.1,
+     "silent_gt_48h": false
+    },
+    {
+     "venue": "Coinbase Routing Wallet",
+     "address": "erd1lgdltequh7627rtlacmcp6p5vec7zmu2rxhu7pjwvcja8f4a9gqq9vcc70",
+     "last_deposit_utc": "2026-10-10 22:51 UTC",
+     "last_withdrawal_utc": "2026-10-10 22:55 UTC",
+     "silent_hours": 1546.6,
+     "silent_gt_48h": true
+    },
+    {
+     "venue": "Binance: de-staking withdrawal wallet",
+     "address": "erd1r3w62vqmsux5e38p6vnueatmfcs8nr5lmg3s97x6rafqpgxfae0sxv9z0v",
+     "last_deposit_utc": "2026-04-11 13:06 UTC",
+     "last_withdrawal_utc": "2026-10-22 09:17 UTC",
+     "silent_hours": 1272.3,
+     "silent_gt_48h": true
+    }
+   ],
+   "internal_note": "28,286 EGLD moved between Binance's own wallets in the window (hot wallet 2 funding from erd1ylwusw/custody 0; hot wallet 2 back to Binance wallets 0). Netted at entity level."
+  },
+  "dormant_activations": [],
+  "exit_routes": {
+   "threshold_egld": 3000,
+   "calls": 5,
+   "note": "5 withdraw calls above 3,000 EGLD: 1 held, 1 split/unresolved, 3 wallet.",
+   "rows": [
+    {
+     "sender": "erd1966gymgemkqdpym6927hexyx5r69gkxck2ajjrtnjxe9za2x4u0sqptcd8",
+     "sender_label": null,
+     "sender_category": null,
+     "provider": "Synexis",
+     "withdrawn_egld": 5000.00005938,
+     "ts": 1797183069,
+     "balance_now": 5760.870884778526,
+     "route": "held",
+     "next": []
+    },
+    {
+     "sender": "erd1e94g7qrswm4f2k2p9tgm82wwd0u08e2vn2vkrj7pcu2464z3zhrqsxr8a4",
+     "sender_label": null,
+     "sender_category": null,
+     "provider": "chainstatelabs",
+     "withdrawn_egld": 3955.84005938,
+     "ts": 1796852236,
+     "balance_now": 1.0216132964570932,
+     "route": "wallet",
+     "next": [
+      {
+       "to": "erd1xknfgl7r2tlhngsftz2ht6fpm4y5ndkfz5563hpd24vmurzf8hsq25tg76",
+       "label": null,
+       "egld": 4064.9999999999995,
+       "fn": "transfer",
+       "ts": 1796852343,
+       "class": "wallet"
+      }
+     ]
+    },
+    {
+     "sender": "erd1eacgqys672ex6pn23zhwzavkk2ddthcz4u8crhw0ewfy2ygm9dqsq6vug7",
+     "sender_label": null,
+     "sender_category": null,
+     "provider": "chainstatelabs",
+     "withdrawn_egld": 5000.00005938,
+     "ts": 1796660390,
+     "balance_now": 0.3793231458394534,
+     "route": "wallet",
+     "next": [
+      {
+       "to": "erd1xknfgl7r2tlhngsftz2ht6fpm4y5ndkfz5563hpd24vmurzf8hsq25tg76",
+       "label": null,
+       "egld": 10.0,
+       "fn": "transfer",
+       "ts": 1796660477,
+       "class": "wallet"
+      },
+      {
+       "to": "erd1xknfgl7r2tlhngsftz2ht6fpm4y5ndkfz5563hpd24vmurzf8hsq25tg76",
+       "label": null,
+       "egld": 5000.0,
+       "fn": "transfer",
+       "ts": 1796661346,
+       "class": "wallet"
+      },
+      {
+       "to": "erd1xknfgl7r2tlhngsftz2ht6fpm4y5ndkfz5563hpd24vmurzf8hsq25tg76",
+       "label": null,
+       "egld": 117.5,
+       "fn": "transfer",
+       "ts": 1796661457,
+       "class": "wallet"
+      }
+     ]
+    },
+    {
+     "sender": "erd1tcm42nljy5lanaffpggaye67z7rkm9tvarm06cfzcgjld8kmznnqu0z2n2",
+     "sender_label": null,
+     "sender_category": null,
+     "provider": "castlestake",
+     "withdrawn_egld": 3954.6113858794533,
+     "ts": 1797115662,
+     "balance_now": 0.22346266087318692,
+     "route": "wallet",
+     "next": [
+      {
+       "to": "erd1hae39wfag4xtz3pyh9u6hgf55xgedpgtsgcymz6v2ggawrzmvvqqs66z8p",
+       "label": null,
+       "egld": 10.0,
+       "fn": "transfer",
+       "ts": 1797115927,
+       "class": "wallet"
+      },
+      {
+       "to": "erd1hae39wfag4xtz3pyh9u6hgf55xgedpgtsgcymz6v2ggawrzmvvqqs66z8p",
+       "label": null,
+       "egld": 10.0,
+       "fn": "transfer",
+       "ts": 1797115991,
+       "class": "wallet"
+      },
+      {
+       "to": "erd1hae39wfag4xtz3pyh9u6hgf55xgedpgtsgcymz6v2ggawrzmvvqqs66z8p",
+       "label": null,
+       "egld": 25.0,
+       "fn": "transfer",
+       "ts": 1797116025,
+       "class": "wallet"
+      },
+      {
+       "to": "erd1hae39wfag4xtz3pyh9u6hgf55xgedpgtsgcymz6v2ggawrzmvvqqs66z8p",
+       "label": null,
+       "egld": 3982.804232804233,
+       "fn": "transfer",
+       "ts": 1797116126,
+       "class": "wallet"
+      }
+     ]
+    },
+    {
+     "sender": "erd13ms7a3txjj600e9dk5l7v6y4n7tjrn6ajzhynyr6e75380ttpgcqaqu0zl",
+     "sender_label": null,
+     "sender_category": null,
+     "provider": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqllllllsg5g4ya",
+     "withdrawn_egld": 4000.00005938,
+     "ts": 1797111609,
+     "balance_now": 0.42815149163790234,
+     "route": "split/unresolved",
+     "next": [
+      {
+       "to": "erd1qqqqqqqqqqqqqpgqsytkvnexypp7argk02l0rasnj57sxa542jpshkl7df",
+       "label": "xExchange: Compose Tasks contract",
+       "egld": 200.0,
+       "fn": "composeTasks",
+       "ts": 1797111669,
+       "class": "dex/defi"
+      },
+      {
+       "to": "erd1qqqqqqqqqqqqqpgqsytkvnexypp7argk02l0rasnj57sxa542jpshkl7df",
+       "label": "xExchange: Compose Tasks contract",
+       "egld": 243.0,
+       "fn": "composeTasks",
+       "ts": 1797111688,
+       "class": "dex/defi"
+      },
+      {
+       "to": "erd1qqqqqqqqqqqqqpgqsytkvnexypp7argk02l0rasnj57sxa542jpshkl7df",
+       "label": "xExchange: Compose Tasks contract",
+       "egld": 247.0,
+       "fn": "composeTasks",
+       "ts": 1797111703,
+       "class": "dex/defi"
+      },
+      {
+       "to": "erd1qqqqqqqqqqqqqpgqsytkvnexypp7argk02l0rasnj57sxa542jpshkl7df",
+       "label": "xExchange: Compose Tasks contract",
+       "egld": 259.0,
+       "fn": "composeTasks",
+       "ts": 1797111722,
+       "class": "dex/defi"
+      },
+      {
+       "to": "erd1qqqqqqqqqqqqqpgqsytkvnexypp7argk02l0rasnj57sxa542jpshkl7df",
+       "label": "xExchange: Compose Tasks contract",
+       "egld": 300.0,
+       "fn": "composeTasks",
+       "ts": 1797111748,
+       "class": "dex/defi"
+      },
+      {
+       "to": "erd1qqqqqqqqqqqqqpgqsytkvnexypp7argk02l0rasnj57sxa542jpshkl7df",
+       "label": "xExchange: Compose Tasks contract",
+       "egld": 249.0,
+       "fn": "composeTasks",
+       "ts": 1797111785,
+       "class": "dex/defi"
+      }
+     ]
+    }
+   ]
+  },
+  "demand_instruments": {
+   "dex_turnover_ratio_pct": 2.0980480240849064,
+   "dex_volume_egld_24h": 16675.338817603726,
+   "exchange_orderbook": {
+    "source": "CoinGecko exchange tickers (third-party), 2% depth and daily volume",
+    "binance": {
+     "pairs": 4,
+     "volume_24h_usd": 167232.0,
+     "depth_minus2_usd": 48699.67391788447
+    },
+    "upbit": {
+     "volume_24h_usd": 4632018.43,
+     "price_usd": 2.94
+    },
+    "all_venues": {
+     "pairs": 53,
+     "volume_24h_usd": 5796307.59
+    },
+    "korea_premium_pct": 55.55555555555556,
+    "upbit_share_of_volume_pct": 79.91326129743919,
+    "binance_price_usd": 1.89
+   },
+   "identifiable_bid_status": "Retired instrument (run #23). Upbit trades on its own with deposits closed: premium 56% at collection, 80% of CoinGecko EGLD volume; excluded from demand readings (methodology, run #39)."
+  },
+  "analysis": "BINANCE: NEARLY BALANCED. Hot wallet 2 paid 684 withdrawals (135,783 EGLD) and took 183 deposits (120,978); net 14,804, down from 39,930 and the smallest of five windows. The heaviest day was 12-11 (45,093 out), 28,286 of it one withdrawal to the Binance depositor whale erd1rlqdj67qxp, which has funded Binance deposits before. The reserve erd1ylwusw sent nothing this window (1,954,313); staking custody unchanged at 2,000,000.\n\nOTC DESKS SENT INVENTORY BACK TO UPBIT. On Dec 9 the OTC Distribution Wallet received 39,589 EGLD from the Bybit/Gate.io feeder and, five hours later, sent 52,124 to Upbit's reservoir wallet; the UPbit OTC Desk, which took 15,047 from the Bybit feeder that morning, sent 1,249 at the same minute. A fresh relay wallet, erd10z8mfc3, took 10,878 from Binance hot wallet 2 and passed it to the same Upbit wallet within two minutes, then on Dec 14 relayed another 11,000 from Binance to the OTC Distribution Wallet. Upbit's balance rose +64,251. These desks are floats refilled from (and emptied into) the Upbit reservoir, so this is inventory moving, not customer demand.\n\nOTHER VENUES. Tracked exchanges net +11,722: Coinbase -17,637, Bybit -15,528, KuCoin -12,282, Crypto.com +8,269, Gate.io +820. Without Upbit the books lost 52,529. MEXC is down to 54.\n\nGATE.IO WALLET 2. erd1nl5fcr6 ran two-way again (27 senders, 24 receivers, 26,142 in, 25,322 out). One hop back, its largest depositor (16,555) was funded by Binance hot wallet 2 and others by KuCoin: 16,555 of the traced deposits trace to Binance and 2,144 to KuCoin. That is how customer deposit addresses look.\n\nQUIET WHALES. The OTC operator vault took in 23,260 and sent 3,410 (balance 128,591). The KuCoin withdrawer erd15ku2r2j6 stayed idle at 168,358. The equinoxecapital 18,000 unbond wallet made no transaction again (balance 167)."
+ },
+ "staking_intelligence": {
+  "summary": {
+   "total_staked_egld": 14012321,
+   "total_delegated_egld": 10678061.093006676,
+   "staked_ratio": 0.4464386421707075,
+   "num_providers": 106,
+   "apr_min": 1.31,
+   "apr_max": 9.69,
+   "apr_weighted_avg": 8.28927311321155
+  },
+  "top_providers": [
+   {
+    "rank": 1,
+    "identity": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlhllllsr0pd0j",
+    "name": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlhllllsr0pd0j",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlhllllsr0pd0j",
+    "locked_egld": 775511.7361334193,
+    "previous_locked_egld": 773029.6012513404,
+    "share_pct": 7.262664348692676,
+    "apr_pct": 6.4,
+    "fee_pct": 12.0,
+    "num_users": 353,
+    "num_nodes": 50,
+    "wow_change_egld": 2482.1348820789717
+   },
+   {
+    "rank": 2,
+    "identity": "stakingagency",
+    "name": "stakingagency",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqhllllsajxzat",
+    "locked_egld": 433669.56520418375,
+    "previous_locked_egld": 433644.7647982649,
+    "share_pct": 4.061313766861707,
+    "apr_pct": 8.09,
+    "fee_pct": 12.0,
+    "num_users": 9867,
+    "num_nodes": 106,
+    "wow_change_egld": 24.800405918853357
+   },
+   {
+    "rank": 3,
+    "identity": "truststaking",
+    "name": "truststaking",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqzhllllsp9wvyl",
+    "locked_egld": 382540.2044346104,
+    "previous_locked_egld": 382408.11100322625,
+    "share_pct": 3.582487505012922,
+    "apr_pct": 8.15,
+    "fee_pct": 12.0,
+    "num_users": 7104,
+    "num_nodes": 96,
+    "wow_change_egld": 132.09343138412805
+   },
+   {
+    "rank": 4,
+    "identity": "meria",
+    "name": "meria",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqq8hlllls7a6h85",
+    "locked_egld": 297694.8912468524,
+    "previous_locked_egld": 294034.52870280953,
+    "share_pct": 2.787911481812181,
+    "apr_pct": 8.47,
+    "fee_pct": 12.0,
+    "num_users": 10716,
+    "num_nodes": 94,
+    "wow_change_egld": 3660.362544042873
+   },
+   {
+    "rank": 5,
+    "identity": "istariv",
+    "name": "istariv",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqrhlllls062tu4",
+    "locked_egld": 273416.9465818594,
+    "previous_locked_egld": 274202.4640555966,
+    "share_pct": 2.560548625826151,
+    "apr_pct": 8.4,
+    "fee_pct": 12.0,
+    "num_users": 4032,
+    "num_nodes": 76,
+    "wow_change_egld": -785.5174737372436
+   },
+   {
+    "rank": 6,
+    "identity": "thepalmtreenw",
+    "name": "thepalmtreenw",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqy8lllls62y8s5",
+    "locked_egld": 260387.38497451975,
+    "previous_locked_egld": 261103.28018772416,
+    "share_pct": 2.438526832788528,
+    "apr_pct": 8.53,
+    "fee_pct": 12.0,
+    "num_users": 3637,
+    "num_nodes": 76,
+    "wow_change_egld": -715.8952132044069
+   },
+   {
+    "rank": 7,
+    "identity": "validblocks",
+    "name": "validblocks",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqq90llllslwfcr3",
+    "locked_egld": 239077.84497555008,
+    "previous_locked_egld": 238784.9484961172,
+    "share_pct": 2.2389630747863767,
+    "apr_pct": 8.2,
+    "fee_pct": 7.000000000000001,
+    "num_users": 4273,
+    "num_nodes": 50,
+    "wow_change_egld": 292.89647943287855
+   },
+   {
+    "rank": 8,
+    "identity": "oxsyai",
+    "name": "oxsyai",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqp8lllls9jsunl",
+    "locked_egld": 233287.80820031356,
+    "previous_locked_egld": 222586.8191171761,
+    "share_pct": 2.1847394032339773,
+    "apr_pct": 8.26,
+    "fee_pct": 6.9,
+    "num_users": 1191,
+    "num_nodes": 50,
+    "wow_change_egld": 10700.98908313745
+   },
+   {
+    "rank": 9,
+    "identity": "incalng",
+    "name": "incalng",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqd8llllslmf3hu",
+    "locked_egld": 226025.00447276043,
+    "previous_locked_egld": 226317.3397905341,
+    "share_pct": 2.116723274984723,
+    "apr_pct": 8.86,
+    "fee_pct": 1.0,
+    "num_users": 2710,
+    "num_nodes": 50,
+    "wow_change_egld": -292.33531777368626
+   },
+   {
+    "rank": 10,
+    "identity": "primal-block-one",
+    "name": "primal-block-one",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqx8llllsxavffq",
+    "locked_egld": 213143.53754577992,
+    "previous_locked_egld": 213164.36063349794,
+    "share_pct": 1.9960883880442755,
+    "apr_pct": 8.18,
+    "fee_pct": 10.0,
+    "num_users": 3493,
+    "num_nodes": 67,
+    "wow_change_egld": -20.823087718017632
+   },
+   {
+    "rank": 11,
+    "identity": "vaporrepublic",
+    "name": "vaporrepublic",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqehllllswleld8",
+    "locked_egld": 206449.18061168323,
+    "previous_locked_egld": 206826.29255202613,
+    "share_pct": 1.9333957617726298,
+    "apr_pct": 8.94,
+    "fee_pct": 2.5,
+    "num_users": 1152,
+    "num_nodes": 50,
+    "wow_change_egld": -377.11194034290384
+   },
+   {
+    "rank": 12,
+    "identity": "star_staking",
+    "name": "star_staking",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqprhllllsj9265l",
+    "locked_egld": 202462.25781830048,
+    "previous_locked_egld": 200892.7819998475,
+    "share_pct": 1.8960582455451391,
+    "apr_pct": 9.22,
+    "fee_pct": 0,
+    "num_users": 316,
+    "num_nodes": 50,
+    "wow_change_egld": 1569.4758184529783
+   },
+   {
+    "rank": 13,
+    "identity": "aurentum",
+    "name": "aurentum",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqmhllllsjg335n",
+    "locked_egld": 196982.29142042028,
+    "previous_locked_egld": 198417.01018193035,
+    "share_pct": 1.8447383818531327,
+    "apr_pct": 8.36,
+    "fee_pct": 10.0,
+    "num_users": 1549,
+    "num_nodes": 50,
+    "wow_change_egld": -1434.7187615100702
+   },
+   {
+    "rank": 14,
+    "identity": "westake",
+    "name": "westake",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqq68lllls2g8068",
+    "locked_egld": 195311.96133920434,
+    "previous_locked_egld": 194951.3890675671,
+    "share_pct": 1.829095747233727,
+    "apr_pct": 8.85,
+    "fee_pct": 5.0,
+    "num_users": 2408,
+    "num_nodes": 50,
+    "wow_change_egld": 360.5722716372402
+   },
+   {
+    "rank": 15,
+    "identity": "mapleleafnetwork",
+    "name": "mapleleafnetwork",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqpp8llllscdsdm4",
+    "locked_egld": 192618.0343036243,
+    "previous_locked_egld": 192528.39121573168,
+    "share_pct": 1.8038671311758514,
+    "apr_pct": 9.35,
+    "fee_pct": 0,
+    "num_users": 943,
+    "num_nodes": 50,
+    "wow_change_egld": 89.6430878926185
+   },
+   {
+    "rank": 16,
+    "identity": "rosettastake",
+    "name": "rosettastake",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqrlllllsyprnh6",
+    "locked_egld": 190226.8392616659,
+    "previous_locked_egld": 187969.87118200856,
+    "share_pct": 1.7814735990436517,
+    "apr_pct": 8.64,
+    "fee_pct": 8.0,
+    "num_users": 3172,
+    "num_nodes": 50,
+    "wow_change_egld": 2256.968079657352
+   },
+   {
+    "rank": 17,
+    "identity": "colombiastaking",
+    "name": "colombiastaking",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqallllls5rqmaf",
+    "locked_egld": 190044.72423231305,
+    "previous_locked_egld": 190434.98946047414,
+    "share_pct": 1.7797680925123942,
+    "apr_pct": 8.45,
+    "fee_pct": 10.0,
+    "num_users": 836,
+    "num_nodes": 50,
+    "wow_change_egld": -390.26522816109355
+   },
+   {
+    "rank": 18,
+    "identity": "Synexis",
+    "name": "Synexis",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqpd8llllszyfqlk",
+    "locked_egld": 187854.7741162407,
+    "previous_locked_egld": 185770.98572069817,
+    "share_pct": 1.7592592183169977,
+    "apr_pct": 9.24,
+    "fee_pct": 2.0,
+    "num_users": 508,
+    "num_nodes": 50,
+    "wow_change_egld": 2083.788395542535
+   },
+   {
+    "rank": 19,
+    "identity": "orius",
+    "name": "orius",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqp80lllls7xp8j0",
+    "locked_egld": 187514.30097402388,
+    "previous_locked_egld": 186665.4896844427,
+    "share_pct": 1.7560706886836561,
+    "apr_pct": 8.68,
+    "fee_pct": 7.99,
+    "num_users": 1206,
+    "num_nodes": 50,
+    "wow_change_egld": 848.8112895811792
+   },
+   {
+    "rank": 20,
+    "identity": "ProjectX",
+    "name": "ProjectX",
+    "provider_address": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqpw8llllssv9f7g",
+    "locked_egld": 182700.48286394376,
+    "previous_locked_egld": 181919.82669755287,
+    "share_pct": 1.7109893010782529,
+    "apr_pct": 8.84,
+    "fee_pct": 7.000000000000001,
+    "num_users": 310,
+    "num_nodes": 50,
+    "wow_change_egld": 780.6561663908942
+   }
+  ],
+  "concentration": {
+   "top_5_share_pct": 20.254925728205635,
+   "top_10_share_pct": 31.229966702043516,
+   "hhi": 0.020600719275586512,
+   "hhi_previous": 0.02055865952422135,
+   "hhi_interpretation": "HHI 0.02060 (previous 0.02056), far below the 0.15 competitive threshold; top-5 20.25%, top-10 31.23%."
+  },
+  "apr_distribution": {
+   "buckets": [
+    {
+     "label": "5-6%",
+     "min_apr_pct": 5,
+     "max_apr_pct": 6,
+     "provider_count": 1,
+     "total_locked_egld": 19094.18521957314
+    },
+    {
+     "label": "6-7%",
+     "min_apr_pct": 6,
+     "max_apr_pct": 7,
+     "provider_count": 1,
+     "total_locked_egld": 775511.7361334193
+    },
+    {
+     "label": "7-8%",
+     "min_apr_pct": 7,
+     "max_apr_pct": 8,
+     "provider_count": 8,
+     "total_locked_egld": 344319.85088073404
+    },
+    {
+     "label": "8-9%",
+     "min_apr_pct": 8,
+     "max_apr_pct": 9,
+     "provider_count": 75,
+     "total_locked_egld": 8161750.596228319
+    },
+    {
+     "label": "9-10%",
+     "min_apr_pct": 9,
+     "max_apr_pct": 10,
+     "provider_count": 14,
+     "total_locked_egld": 1196824.6505534383
+    },
+    {
+     "label": "10%+",
+     "min_apr_pct": 10,
+     "max_apr_pct": 99,
+     "provider_count": 0,
+     "total_locked_egld": 0
+    }
+   ],
+   "zero_apr_providers": 5,
+   "zero_apr_locked_egld": 122714.44557983533
+  },
+  "apr_outliers": {
+   "top_apr": [
+    {
+     "identity": "mandalastaking",
+     "name": "mandalastaking",
+     "apr_pct": 9.69,
+     "fee_pct": 0,
+     "locked_egld": 24034.61100444801
+    },
+    {
+     "identity": "pokerstaking",
+     "name": "pokerstaking",
+     "apr_pct": 9.67,
+     "fee_pct": 0,
+     "locked_egld": 45003.021243580006
+    },
+    {
+     "identity": "stakenest",
+     "name": "stakenest",
+     "apr_pct": 9.62,
+     "fee_pct": 0,
+     "locked_egld": 35105.338315924615
+    },
+    {
+     "identity": "egldsqueeze",
+     "name": "egldsqueeze",
+     "apr_pct": 9.37,
+     "fee_pct": 0,
+     "locked_egld": 26815.84212585779
+    },
+    {
+     "identity": "mapleleafnetwork",
+     "name": "mapleleafnetwork",
+     "apr_pct": 9.35,
+     "fee_pct": 0,
+     "locked_egld": 192618.0343036243
+    }
+   ],
+   "lowest_fee": [
+    {
+     "identity": "mandalastaking",
+     "name": "mandalastaking",
+     "apr_pct": 9.69,
+     "fee_pct": 0,
+     "locked_egld": 24034.61100444801
+    },
+    {
+     "identity": "pokerstaking",
+     "name": "pokerstaking",
+     "apr_pct": 9.67,
+     "fee_pct": 0,
+     "locked_egld": 45003.021243580006
+    },
+    {
+     "identity": "stakenest",
+     "name": "stakenest",
+     "apr_pct": 9.62,
+     "fee_pct": 0,
+     "locked_egld": 35105.338315924615
+    },
+    {
+     "identity": "egldsqueeze",
+     "name": "egldsqueeze",
+     "apr_pct": 9.37,
+     "fee_pct": 0,
+     "locked_egld": 26815.84212585779
+    },
+    {
+     "identity": "mapleleafnetwork",
+     "name": "mapleleafnetwork",
+     "apr_pct": 9.35,
+     "fee_pct": 0,
+     "locked_egld": 192618.0343036243
+    }
+   ]
+  },
+  "churn": {
+   "total_delegators_current": 171111,
+   "total_delegators_previous": 171153,
+   "delegators_added": -42,
+   "delegators_change_pct": -0.02453944716131181,
+   "providers_gaining_delegators": 20,
+   "providers_losing_delegators": 47
+  },
+  "reward_behavior": {
+   "providers_sampled": 8,
+   "delegator_window_days": 7,
+   "operator_window_days": 30,
+   "function_distribution": {
+    "reDelegateRewards": {
+     "count": 343,
+     "share_pct": 48.58
+    },
+    "claimRewards": {
+     "count": 227,
+     "share_pct": 32.15
+    },
+    "delegate": {
+     "count": 63,
+     "share_pct": 8.92
+    },
+    "reward": {
+     "count": 39,
+     "share_pct": 5.52
+    },
+    "withdraw": {
+     "count": 21,
+     "share_pct": 2.97
+    },
+    "unDelegate": {
+     "count": 13,
+     "share_pct": 1.84
+    }
+   },
+   "compound_pct_at_function_level": 60.18,
+   "compound_vs_claim": {
+    "redelegate_count": 343,
+    "claim_count": 227
+   },
+   "delegator_fates_by_tier": {
+    "mid_tier": {
+     "events": 30,
+     "total_value_egld": 187.71,
+     "fates_by_count": {
+      "held_or_other": 6,
+      "held": 19,
+      "defi_deposit": 2,
+      "rotated_provider": 3
+     },
+     "fates_by_value_egld": {
+      "held_or_other": 46.71,
+      "held": 125.27,
+      "defi_deposit": 7.9,
+      "rotated_provider": 7.82
+     }
+    },
+    "retail": {
+     "events": 63,
+     "total_value_egld": 13.32,
+     "fates_by_count": {
+      "held_or_other": 4,
+      "held": 44,
+      "defi_deposit": 8,
+      "rotated_provider": 7
+     },
+     "fates_by_value_egld": {
+      "held_or_other": 0.22,
+      "held": 8.0,
+      "defi_deposit": 3.39,
+      "rotated_provider": 1.71
+     }
+    },
+    "institutional": {
+     "events": 3,
+     "total_value_egld": 560.16,
+     "fates_by_count": {
+      "sold": 2,
+      "held_or_other": 1
+     },
+     "fates_by_value_egld": {
+      "sold": 202.89,
+      "held_or_other": 357.27
+     }
+    }
+   },
+   "provider_operators": [
+    {
+     "provider": "erd1qqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlhllllsr0pd0j",
+     "owner_address": "erd1q3r6dphmmaly7wg5h0lh2dp7tvc2us46xt606qjr2glwyuggr4tquvex2h",
+     "owner_label": "Unknown",
+     "owner_balance_egld": 0.88595663,
+     "outbound_count": 0,
+     "fates_by_count": {},
+     "fates_by_value_egld": {}
+    },
+    {
+     "provider": "stakingagency",
+     "owner_address": "erd1yj4jlay9rrzahran7jxk89gsg9frxw6l5qyca9dqhp8c4f5e0vdsytwkvl",
+     "owner_label": "stakingagency operator",
+     "owner_balance_egld": 0.16218469064406477,
+     "outbound_count": 13,
+     "fates_by_count": {
+      "defi_deposit": 12,
+      "held_or_other": 1
+     },
+     "fates_by_value_egld": {
+      "defi_deposit": 459.45,
+      "held_or_other": 0.3
+     }
+    },
+    {
+     "provider": "truststaking",
+     "owner_address": "erd1x45vnu7shhecfz0v03qqfmy8srndch50cdx7m763p743tzlwah0sgzewlm",
+     "owner_label": "XOXNO: Deployer Wallet",
+     "owner_balance_egld": 1174.512700068235,
+     "outbound_count": 0,
+     "fates_by_count": {},
+     "fates_by_value_egld": {}
+    },
+    {
+     "provider": "meria",
+     "owner_address": "erd1fx5t2nwq4fh9jws5xqfl85hr0l8tuqks9sr7ut9wrpkp7dugzxnqyksfyg",
+     "owner_label": "meria operator",
+     "owner_balance_egld": 0.21300763407082005,
+     "outbound_count": 1,
+     "fates_by_count": {
+      "held_or_other": 1
+     },
+     "fates_by_value_egld": {
+      "held_or_other": 278.7
+     }
+    },
+    {
+     "provider": "istariv",
+     "owner_address": "erd1qkfnucxmuxgevllj9j234j9cqqktcnwqtff8ps9vg0fzupzf0zvstpgrkv",
+     "owner_label": "istariv operator",
+     "owner_balance_egld": 1.4193560745661506,
+     "outbound_count": 1,
+     "fates_by_count": {
+      "held_or_other": 1
+     },
+     "fates_by_value_egld": {
+      "held_or_other": 356.0
+     }
+    },
+    {
+     "provider": "thepalmtreenw",
+     "owner_address": "erd1kz2kumr0clug4ht2ek0l4l9drvq3rne9lmkwrjf3qv2luyuuaj2szjwv0f",
+     "owner_label": "thepalmtreenw operator",
+     "owner_balance_egld": 6.330135659378923,
+     "outbound_count": 1,
+     "fates_by_count": {
+      "held_or_other": 1
+     },
+     "fates_by_value_egld": {
+      "held_or_other": 180.0
+     }
+    },
+    {
+     "provider": "validblocks",
+     "owner_address": "erd1mdpdlqyulvf05n87ze8a75fwvg4anz2y4jh8vcd2a67edmarqjlqxfyzzq",
+     "owner_label": "validblocks operator",
+     "owner_balance_egld": 6.531076508424849,
+     "outbound_count": 0,
+     "fates_by_count": {},
+     "fates_by_value_egld": {}
+    },
+    {
+     "provider": "oxsyai",
+     "owner_address": "erd1eg8syhxp8e0535zh8vny9z47f2esft2tm0m0a5wlhdgee8wx380s9kje85",
+     "owner_label": "Unknown",
+     "owner_balance_egld": 158.973545995333,
+     "outbound_count": 0,
+     "fates_by_count": {},
+     "fates_by_value_egld": {}
+    }
+   ],
+   "key_findings": [
+    "At the function-call level, 60.2% of all reward decisions are to COMPOUND (343 reDelegateRewards vs 227 claimRewards). Single-number measure of delegator conviction.",
+    "Retail (<1 EGLD/claim): 0 of 63 claims went to a labeled exchange. Most retail-claimed value stays in the claimant's wallet.",
+    "Institutional (50-1000 EGLD/claim): 3 events totaling 560 EGLD; 36% of claimed value went to an exchange.",
+    "Provider operators selling fees to exchange (30d): 0 of 8 sampled. Dominant operator outbound destination = treasury / unlabeled wallets.",
+    "Operator labeled: stakingagency is operated by 'stakingagency operator' (erd1yj4jlay9rr...) \u2014 outbound 13 txs in 30d.",
+    "Operator labeled: truststaking is operated by 'XOXNO: Deployer Wallet' (erd1x45vnu7shh...) \u2014 outbound 0 txs in 30d.",
+    "Operator labeled: meria is operated by 'meria operator' (erd1fx5t2nwq4f...) \u2014 outbound 1 txs in 30d.",
+    "Operator labeled: istariv is operated by 'istariv operator' (erd1qkfnucxmux...) \u2014 outbound 1 txs in 30d.",
+    "Operator labeled: thepalmtreenw is operated by 'thepalmtreenw operator' (erd1kz2kumr0cl...) \u2014 outbound 1 txs in 30d.",
+    "Operator labeled: validblocks is operated by 'validblocks operator' (erd1mdpdlqyulv...) \u2014 outbound 0 txs in 30d."
+   ]
+  },
+  "analysis": "FLOWS. 36,769 EGLD unDelegated by 117 wallets (last window 69,227); 44,792 withdrawn from matured unbonds across 235 calls. Total staked rose +9,761. Largest provider moves: oxsyai +10,701 (two new delegations of 6,350 and 3,328), fellowship-staking -6,493. Binance's own provider is at 78,961.\n\nSTRUCTURE. 106 providers with stake; HHI 0.02060, top-5 20.25%, top-10 31.23%. Weighted APR 8.29%. Delegators -42 (14 straight declines; a slow drift).\n\nREWARDS. 60.2% of reward decisions compounded (343 re-delegations vs 227 claims at 8 sampled providers), down from 62.7%: more delegators took rewards as cash than last week. 3 large claims totalled 560 EGLD. 0 of 8 sampled operators sent fee income to an exchange in 30 days.",
+  "unbonding_pool": {
+   "undelegated_this_window_egld": 36769.36415845003,
+   "callers": 117,
+   "pool_total_egld": 34798.67868239627
+  }
+ },
+ "token_activity": {
+  "top_by_holders": [
+   {
+    "identifier": "DRX-b7f337",
+    "name": "DoctorX",
+    "holders": 2468579,
+    "previous_holders": 2468585,
+    "holders_change": -6,
+    "price_usd": 1.5428962494869535e-07,
+    "market_cap_usd": 31339.11813808244,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "WEGLD-bd4d79",
+    "name": "WrappedEGLD",
+    "holders": 130428,
+    "previous_holders": 130482,
+    "holders_change": -54,
+    "price_usd": 1.89997697449772,
+    "market_cap_usd": 1365658.4840000318,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "HYPE-619661",
+    "name": "HYPE",
+    "holders": 116546,
+    "previous_holders": 116586,
+    "holders_change": -40,
+    "price_usd": 3.995759807168586e-08,
+    "market_cap_usd": 2232.6853823463284,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "MEX-455c57",
+    "name": "MEX",
+    "holders": 102253,
+    "previous_holders": 102263,
+    "holders_change": -10,
+    "price_usd": 2.456785392498113e-07,
+    "market_cap_usd": 981640.5323027651,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "RIDE-7d18e9",
+    "name": "holoride",
+    "holders": 96409,
+    "previous_holders": 96445,
+    "holders_change": -36,
+    "price_usd": 7.49833269377341e-05,
+    "market_cap_usd": 65977.79786699876,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "QWT-46ac01",
+    "name": "QoWatt",
+    "holders": 93348,
+    "previous_holders": 93382,
+    "holders_change": -34,
+    "price_usd": 8.260767496921766e-05,
+    "market_cap_usd": 13634.121199343308,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "ZPAY-247875",
+    "name": "ZoidPay",
+    "holders": 90275,
+    "previous_holders": 90319,
+    "holders_change": -44,
+    "price_usd": 0.003636357474619355,
+    "market_cap_usd": 2236368.97536181,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "BHAT-c1fde3",
+    "name": "BHNetwork",
+    "holders": 85386,
+    "previous_holders": 85424,
+    "holders_change": -38,
+    "price_usd": 7.178123586141241e-05,
+    "market_cap_usd": 6665.9585784610945,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "USDC-c76f1f",
+    "name": "WrappedUSDC",
+    "holders": 79589,
+    "previous_holders": 79627,
+    "holders_change": -38,
+    "price_usd": 0.9998311028703261,
+    "market_cap_usd": 6556861.191971811,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "UTK-2f80e9",
+    "name": "xMoney UTK",
+    "holders": 74265,
+    "previous_holders": 74300,
+    "holders_change": -35,
+    "price_usd": 0.01945563617736078,
+    "market_cap_usd": 4132339.3818422197,
+    "volume_24h_usd": null
+   }
+  ],
+  "top_by_volume": [
+   {
+    "identifier": "WEGLD-bd4d79",
+    "name": "WrappedEGLD",
+    "transactions": 8708692,
+    "previous_transactions": 8706847,
+    "change_pct": 0.021190219605329002,
+    "price_usd": 1.89997697449772,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "USDC-c76f1f",
+    "name": "WrappedUSDC",
+    "transactions": 2207000,
+    "previous_transactions": 2205034,
+    "change_pct": 0.08915962293551936,
+    "price_usd": 0.9998311028703261,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "MEX-455c57",
+    "name": "MEX",
+    "transactions": 2044143,
+    "previous_transactions": 2043767,
+    "change_pct": 0.01839740048645467,
+    "price_usd": 2.456785392498113e-07,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "UTK-2f80e9",
+    "name": "xMoney UTK",
+    "transactions": 860654,
+    "previous_transactions": 860605,
+    "change_pct": 0.005693668988676571,
+    "price_usd": 0.01945563617736078,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "BOBER-9eb764",
+    "name": "BOBER",
+    "transactions": 786989,
+    "previous_transactions": 786925,
+    "change_pct": 0.008132922451313657,
+    "price_usd": 2.4261796063801674e-05,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "ZPAY-247875",
+    "name": "ZoidPay",
+    "transactions": 762128,
+    "previous_transactions": 761913,
+    "change_pct": 0.028218444888064645,
+    "price_usd": 0.003636357474619355,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "RIDE-7d18e9",
+    "name": "holoride",
+    "transactions": 671789,
+    "previous_transactions": 671727,
+    "change_pct": 0.009229940139372096,
+    "price_usd": 7.49833269377341e-05,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "EGLDMEX-0be9e5",
+    "name": "EGLDMEXLP",
+    "transactions": 664697,
+    "previous_transactions": 664680,
+    "change_pct": 0.0025576217127038577,
+    "price_usd": null,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "CGO-5e9528",
+    "name": "CathenaGold",
+    "transactions": 534335,
+    "previous_transactions": 533260,
+    "change_pct": 0.20159021865506507,
+    "price_usd": 4.368241942238437e-07,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "AERO-458bbf",
+    "name": "Aerovek",
+    "transactions": 510533,
+    "previous_transactions": 510486,
+    "change_pct": 0.009206912628358075,
+    "price_usd": 1.2358310796699362e-05,
+    "volume_24h_usd": null
+   }
+  ],
+  "top_by_market_cap": [
+   {
+    "identifier": "EMRS-6e4067",
+    "name": "EmoryaSportsX",
+    "holders": 10370,
+    "previous_holders": null,
+    "price_usd": 1.4226e-05,
+    "market_cap_usd": 14225727.378954291,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "USDC-c76f1f",
+    "name": "WrappedUSDC",
+    "holders": 79589,
+    "previous_holders": null,
+    "price_usd": 0.9998311028703261,
+    "market_cap_usd": 6556861.191971811,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "HTM-f51d55",
+    "name": "Hatom",
+    "holders": 48963,
+    "previous_holders": null,
+    "price_usd": 0.05084135041430965,
+    "market_cap_usd": 5019688.852725352,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "UTK-2f80e9",
+    "name": "xMoney UTK",
+    "holders": 74265,
+    "previous_holders": null,
+    "price_usd": 0.01945563617736078,
+    "market_cap_usd": 4132339.3818422197,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "HHTM-e03ba5",
+    "name": "HatomHTM",
+    "holders": 94,
+    "previous_holders": null,
+    "price_usd": 0.001022721373338088,
+    "market_cap_usd": 2257235.968027601,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "ZPAY-247875",
+    "name": "ZoidPay",
+    "holders": 90275,
+    "previous_holders": null,
+    "price_usd": 0.003636357474619355,
+    "market_cap_usd": 2236368.97536181,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "FOXSY-5d5f3e",
+    "name": "Foxsy",
+    "holders": 38222,
+    "previous_holders": null,
+    "price_usd": 0.0018781292428369622,
+    "market_cap_usd": 2070771.3037917893,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "SEGLD-3ad2d0",
+    "name": "StakedEGLD",
+    "holders": 1378,
+    "previous_holders": null,
+    "price_usd": 2.3971918697718713,
+    "market_cap_usd": 1546915.6221520149,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "HSEGLD-c13a4e",
+    "name": "HatomSEGLD",
+    "holders": 440,
+    "previous_holders": null,
+    "price_usd": 2.4012673875210857,
+    "market_cap_usd": 1430109.7163663697,
+    "volume_24h_usd": null
+   },
+   {
+    "identifier": "WEGLD-bd4d79",
+    "name": "WrappedEGLD",
+    "holders": 130428,
+    "previous_holders": null,
+    "price_usd": 1.89997697449772,
+    "market_cap_usd": 1365658.4840000318,
+    "volume_24h_usd": null
+   }
+  ],
+  "newly_issued": [],
+  "xexchange": {
+   "total_pairs": 563,
+   "total_volume_24h_usd": 31683.14375344708,
+   "mex_price_usd": 2.45649065054367e-07,
+   "mex_market_cap_usd": 981523,
+   "mex_price_change_wow_pct": 3.069154960352121,
+   "mex_price_source": "xExchange /mex/economics",
+   "top_pair": "WrappedEGLD/WrappedUSDC",
+   "top_pair_volume_24h_usd": 30173.932728626365,
+   "top_pair_dominance_pct": 95.23654900989264,
+   "top_pairs_by_volume": [
+    {
+     "name": "WrappedEGLD/WrappedUSDC",
+     "volume_24h_usd": 30173.932728626365,
+     "tvl_usd": 1115558.1186024852,
+     "trades_count_24h": 334,
+     "is_other": false,
+     "share_pct": 95.23654900989264
+    },
+    {
+     "name": "MEX/WrappedEGLD",
+     "volume_24h_usd": 690.5818658816493,
+     "tvl_usd": 249392.33930798928,
+     "trades_count_24h": 146,
+     "is_other": false,
+     "share_pct": 2.1796507040325346
+    },
+    {
+     "name": "ZoidPay/WrappedEGLD",
+     "volume_24h_usd": 486.31563804030986,
+     "tvl_usd": 28795.771203286193,
+     "trades_count_24h": 16,
+     "is_other": false,
+     "share_pct": 1.5349349225718785
+    },
+    {
+     "name": "WrappedUSDC/MEX",
+     "volume_24h_usd": 167.6544357925443,
+     "tvl_usd": 17746.719600231332,
+     "trades_count_24h": 44,
+     "is_other": false,
+     "share_pct": 0.5291597232181346
+    },
+    {
+     "name": "Ofero/WrappedEGLD",
+     "volume_24h_usd": 147.97794012750484,
+     "tvl_usd": 5887.633163440903,
+     "trades_count_24h": 21,
+     "is_other": false,
+     "share_pct": 0.467055735627261
+    }
+   ],
+   "pool_tvl_usd": 1510124.8107638592,
+   "previous_pool_tvl_usd": 1490146.1919602342,
+   "turnover_ratio_pct": 2.0980480240849064,
+   "previous_turnover_ratio_pct": 5.71582845805586,
+   "dex_vol_wow_pct": -62.80194740454596,
+   "dex_volume_egld_24h": 16675.338817603726,
+   "previous_dex_volume_egld_24h": 45547.70059181752,
+   "dex_vol_egld_wow_pct": -63.38928507710576,
+   "pool_tvl_egld": 794802.5319809786,
+   "previous_pool_tvl_egld": 796869.6213691091,
+   "volume_status": "run #41 24h snapshot (7.00-day window); compared with run #40"
+  },
+  "analysis": "UPBIT WENT QUIET, THE PREMIUM DID NOT. Upbit traded $12.7M on Dec 7 (intraday peak $3.68 vs $1.86 globally, 97%), then $4.6M on Dec 8 and no more than $1.4M a day from Dec 9 to Dec 13. Last window it traded $102M. Daily-close premium: 12-07 78%, 12-08 68%, 12-09 58%, 12-10 67%, 12-11 52%, 12-12 53%, 12-13 49%, 12-14 54%; 56% at collection. The volume died the day the OTC desks returned 53,373 EGLD to Upbit's wallet; we cannot tell from chain data whether the two are linked. Upbit's review window (Dec 14-18) is open and no decision has been published; EGLD was still on its warning list on Dec 11.\n\nSTABLECOINS. 307,446 USDC unwrapped to Ethereum vs 204,005 wrapped, 270,330 of it on Dec 8-10; after Dec 11 the bridge was close to idle. Wrapped USDC supply +8,364 to 6,557,969; USDT +7,514. The dollar exit slowed.\n\nXEXCHANGE. 24h volume $31,683 (previous $85,174), WrappedEGLD/WrappedUSDC 95% of it; pair TVL $1,510,125. MEX +3.1%."
+ },
+ "defi_activity": {
+  "protocols": [
+   {
+    "name": "xExchange",
+    "category": "dex",
+    "volume_24h_usd": 31683.14375344708,
+    "active_pairs": 563,
+    "transfers_24h": null,
+    "tvl_usd": 1510124.8107638592,
+    "tvl_egld": 794802.5319809786
+   },
+   {
+    "name": "Hatom Lending",
+    "category": "lending",
+    "volume_24h_usd": 0.0,
+    "active_pairs": 0,
+    "transfers_24h": 9,
+    "tvl_usd": 5011070.245789199,
+    "tvl_egld": 2637405.392520631
+   },
+   {
+    "name": "Hatom Liquid Staking",
+    "category": "liquid_staking",
+    "volume_24h_usd": 0.0,
+    "active_pairs": 0,
+    "transfers_24h": 331,
+    "tvl_usd": 2124398.3713602917,
+    "tvl_egld": 1118104.4059791008
+   },
+   {
+    "name": "XOXNO LSD",
+    "category": "liquid_staking",
+    "volume_24h_usd": 0.0,
+    "active_pairs": 0,
+    "transfers_24h": null,
+    "tvl_usd": 433912.82529550407,
+    "tvl_egld": 228375.17120816006
+   }
+  ],
+  "protocol_breakdown": [
+   {
+    "protocol": "xExchange",
+    "category": "dex",
+    "addresses_tracked": 17,
+    "tvl_usd": 1510124.8107638592,
+    "tvl_egld": 794802.5319809786,
+    "tvl_wow_change_pct": 1.340715354736023,
+    "transfers_24h": null,
+    "volume_24h_usd": 31683.14375344708,
+    "notable_events": "24h volume $31,683 (previous $85,174); pair TVL $1,510,125.",
+    "health_signal": "flat"
+   },
+   {
+    "protocol": "Hatom Lending",
+    "category": "lending",
+    "addresses_tracked": 13,
+    "tvl_usd": 5011070.245789199,
+    "tvl_egld": 2637405.392520631,
+    "tvl_wow_change_pct": 5.574243205672014,
+    "transfers_24h": 9,
+    "notable_events": "$5,011,070 vs $4,746,489 on Dec 7 (USD +5.6%, EGLD-terms +3.9%).",
+    "health_signal": "growing",
+    "tvl_wow_change_egld": 99175.77551286016
+   },
+   {
+    "protocol": "Hatom Liquid Staking",
+    "category": "liquid_staking",
+    "addresses_tracked": 2,
+    "tvl_usd": 2124398.3713602917,
+    "tvl_egld": 1118104.4059791008,
+    "tvl_wow_change_pct": -2.115462603703777,
+    "transfers_24h": 331,
+    "notable_events": "$2,124,398 vs $2,170,310 on Dec 7 (USD -2.1%, EGLD-terms -3.7%).",
+    "health_signal": "flat",
+    "tvl_wow_change_egld": -42489.43247257243
+   },
+   {
+    "protocol": "Hatom USH",
+    "category": "stablecoin",
+    "addresses_tracked": 4,
+    "tvl_usd": 495217.59678603424,
+    "tvl_egld": 260640.84041370224,
+    "tvl_wow_change_pct": 0.6883509521497411,
+    "transfers_24h": null,
+    "notable_events": "$495,218 vs $491,832 on Dec 7 (USD +0.7%, EGLD-terms -0.9%).",
+    "health_signal": "flat",
+    "tvl_wow_change_egld": -2370.959627057542
+   },
+   {
+    "protocol": "XOXNO LSD",
+    "category": "liquid_staking",
+    "addresses_tracked": 3,
+    "tvl_usd": 433912.82529550407,
+    "tvl_egld": 228375.17120816006,
+    "tvl_wow_change_pct": 3.5988782680615783,
+    "transfers_24h": null,
+    "notable_events": "$433,913 vs $418,839 on Dec 7 (USD +3.6%, EGLD-terms +2.0%).",
+    "health_signal": "growing",
+    "tvl_wow_change_egld": 4396.931397598266
+   },
+   {
+    "protocol": "XOXNO Aggregator",
+    "category": "aggregator",
+    "addresses_tracked": 1,
+    "tvl_usd": null,
+    "tvl_egld": null,
+    "tvl_wow_change_pct": null,
+    "transfers_24h": 6739,
+    "volume_24h_usd": null,
+    "notable_events": "Activity only: 6,739 transfers in 24h. TVL not measured for routers/aggregators.",
+    "health_signal": null
+   },
+   {
+    "protocol": "OneDex",
+    "category": "aggregator",
+    "addresses_tracked": 5,
+    "tvl_usd": null,
+    "tvl_egld": null,
+    "tvl_wow_change_pct": null,
+    "transfers_24h": 3436,
+    "volume_24h_usd": null,
+    "notable_events": "Activity only: 3,436 transfers in 24h. TVL not measured for routers/aggregators.",
+    "health_signal": null
+   },
+   {
+    "protocol": "JEXchange",
+    "category": "dex",
+    "addresses_tracked": 10,
+    "tvl_usd": null,
+    "tvl_egld": null,
+    "tvl_wow_change_pct": null,
+    "transfers_24h": 157,
+    "volume_24h_usd": null,
+    "notable_events": "Activity only: 157 transfers in 24h. TVL not measured for routers/aggregators.",
+    "health_signal": null
+   },
+   {
+    "protocol": "JewelSwap",
+    "category": "liquid_staking",
+    "addresses_tracked": 1,
+    "tvl_usd": 4451.055805897945,
+    "tvl_egld": 2342.660950472603,
+    "tvl_wow_change_pct": null,
+    "transfers_24h": null,
+    "notable_events": "2,343 EGLD staked through the protocol contract (discovery pass re-run this window; 2,340 on Dec 7, +0.1% over the week).",
+    "health_signal": "flat"
+   },
+   {
+    "protocol": "SALSA (Staking Agency)",
+    "category": "liquid_staking",
+    "addresses_tracked": 1,
+    "tvl_usd": 11675.508815915058,
+    "tvl_egld": 6145.004639955294,
+    "tvl_wow_change_pct": null,
+    "transfers_24h": null,
+    "notable_events": "6,145 EGLD staked through the protocol contract (discovery pass re-run this window; 6,147 on Dec 7, -0.0% over the week).",
+    "health_signal": "flat"
+   },
+   {
+    "protocol": "Dinovox VoxEGLD",
+    "category": "liquid_staking",
+    "addresses_tracked": 1,
+    "tvl_usd": 6747.659451953394,
+    "tvl_egld": 3551.399711554418,
+    "tvl_wow_change_pct": null,
+    "transfers_24h": null,
+    "notable_events": "3,551 EGLD staked through the protocol contract (discovery pass re-run this window; 3,418 on Dec 7, +3.9% over the week).",
+    "health_signal": "growing"
+   },
+   {
+    "protocol": "VestaX Finance",
+    "category": "liquid_staking",
+    "addresses_tracked": 1,
+    "tvl_usd": 2130.5885647054297,
+    "tvl_egld": 1121.362402476542,
+    "tvl_wow_change_pct": null,
+    "transfers_24h": null,
+    "notable_events": "1,121 EGLD staked through the protocol contract (discovery pass re-run this window; 1,121 on Dec 7, +0.0% over the week).",
+    "health_signal": "flat"
+   }
+  ],
+  "sc_deployments": [],
+  "analysis": "HATOM: DELEVERAGING PAUSED. No new borrows (last Nov 21 5:47 UTC). 16 repayments by 5 wallets returned 1,695 EGLD, after 23,545 last window. 1 liquidation: the MEX recovery keeper repaid 722 EGLD of a borrower's debt. Idle EGLD 7,135 -> 10,379, helped by 4,331 of small new supply. Per wallet: the largest Nov 16-23 looper, erd18p6c2gyd (43,412 EGLD looped), has repaid nothing in either window, so most of the Nov loop debt is still open; this window's largest repayer (erd1qu3prhy7, 1,617) was not one of the Nov loopers.\n\nTVL (one week, USD). Hatom Lending $5,011,070 (+5.6%), Hatom Liquid Staking $2,124,398 (-2.1%), XOXNO LSD $433,913 (+3.6%). In supply terms: Hatom staked EGLD -10,719 (-1.6%), XOXNO staked EGLD -869, USH -3,573 (-0.7%).\n\nSMALLER LIQUID-STAKING PROTOCOLS (discovery pass): SALSA 6,145 EGLD staked, Dinovox 3,551, JewelSwap 2,343, VestaX 1,121."
+ },
+ "anomalies": [
+  {
+   "metric": "dex_volume_24h_usd",
+   "current_value": 31683.14375344708,
+   "average_value": 95860.75868936627,
+   "stddev": 27702.78668205119,
+   "z_score": -2.3166483456157234,
+   "method": "z_score",
+   "severity": "medium",
+   "change_pct": -62.80194740454596,
+   "previous_value": 85174.20010669877,
+   "description": "DEX 24h volume (USD) 31,683.1 vs 8-run mean 95,860.8 (z = -2.32). A one-day snapshot; the WEGLD/USDC pair carries almost all of it."
+  },
+  {
+   "metric": "otc_desks_to_upbit_egld",
+   "current_value": 53373.096987410005,
+   "previous_value": 0.0,
+   "method": "rule_based",
+   "severity": "medium",
+   "description": "The two OTC desks sent 53,373 EGLD back to the Upbit reservoir wallet on Dec 9 (the OTC Distribution Wallet 52,124, five hours after the Bybit/Gate.io feeder sent it 39,589). Another 10,878 came from Binance hot wallet 2 through a relay wallet the same morning. Upbit's tracked balance rose +64,251, the biggest venue move of the week, with public deposits still closed. The desks are floats: flow runs both ways, so this is inventory moving, not new demand."
+  },
+  {
+   "metric": "upbit_volume_usd_daily",
+   "current_value": 1.38,
+   "previous_value": 14.58,
+   "method": "rule_based",
+   "severity": "medium",
+   "description": "Upbit's EGLD market went quiet: $12.7M on Dec 7, then no day above $1.4M from Dec 9 to Dec 13 (last window $102M in total). The premium held: 12-07 78%, 12-08 68%, 12-09 58%, 12-10 67%, 12-11 52%, 12-12 53%, 12-13 49%, 12-14 54%; 56% at collection. No squeeze, and no collapse."
+  },
+  {
+   "metric": "egld_minus_btc_pp",
+   "current_value": 4.843102791237498,
+   "previous_value": 3.7437073179568667,
+   "method": "rule_based",
+   "severity": "low",
+   "description": "EGLD +1.60% vs BTC -3.24% (+4.8pp) and ETH -2.2%. The second window in a row that EGLD beat BTC, and the first weekly rise after 5 declines. $1.90 is still near the series low ($1.87)."
+  },
+  {
+   "metric": "binance_entity_net_flow_egld",
+   "current_value": -14803.432743984275,
+   "previous_value": -38448,
+   "method": "rule_based",
+   "severity": "low",
+   "description": "Binance's net outflow shrank to 14,804 (135,783 withdrawn, 120,978 deposited at hot wallet 2), from 39,930 last window. The reserve sent nothing (it holds 1,954,313). The largest day was 12-11 (45,093 out)."
+  },
+  {
+   "metric": "hatom_egld_repayments",
+   "current_value": 1695.1879805553087,
+   "previous_value": 23545,
+   "method": "rule_based",
+   "severity": "low",
+   "description": "Hatom's EGLD market went quiet: 16 repayments of 1,695 EGLD (last window 23,545), still no borrows, 1 liquidation (722). The largest Nov 16-23 looper, erd18p6c2gyd (43,412 EGLD looped), has repaid nothing in either window."
+  },
+  {
+   "metric": "usdc_bridge_unwraps",
+   "current_value": 307446.117215,
+   "previous_value": 564686,
+   "method": "rule_based",
+   "severity": "low",
+   "description": "307,446 USDC unwrapped through the bridge vs 204,005 wrapped; 270,330 of the unwraps came on Dec 8-10 and almost none after Dec 11. Wrapped USDC supply still rose +8,364."
+  }
+ ],
+ "trend_indicators": {
+  "accelerating_exchange_outflows": [
+   {
+    "exchange": "Binance (all wallets)",
+    "trend": "outflow",
+    "cumulative_change_pct": -5.530026992393056,
+    "weeks_in_trend": 5,
+    "interpretation": "Five outflow windows since the rail reopened; hot-wallet nets 104,559, 68,869, 39,930, then 14,804. Decelerating every window; one more at this pace and it is noise."
+   },
+   {
+    "exchange": "Coinbase",
+    "trend": "outflow",
+    "cumulative_change_pct": null,
+    "weeks_in_trend": 1,
+    "interpretation": "Last four windows: +20,133, +8,658, -18,498, -17,637. Not a sustained trend; this window's drop is the largest of the four."
+   }
+  ],
+  "validator_movements": {
+   "providers_joining": 0,
+   "providers_leaving": 0,
+   "net_provider_change": 0,
+   "notable_joiners": [],
+   "notable_leavers": [],
+   "note": "106 providers with stake, unchanged from 106 on Dec 7; no provider joined or left this window, and the largest stake move was oxsyai +10,701."
+  },
+  "token_supply_events": [
+   {
+    "identifier": "USDC-c76f1f",
+    "name": "WrappedUSDC",
+    "event": "mint",
+    "supply_previous": "6549605",
+    "supply_current": "6557969",
+    "change_pct": 0.12769951899389564,
+    "description": "+8,364 USDC. Bridge unwraps 307,446 vs wraps 204,005, concentrated on Dec 8-10."
+   },
+   {
+    "identifier": "USH-111e09",
+    "name": "USH",
+    "event": "burn",
+    "supply_previous": "518449",
+    "supply_current": "514876",
+    "change_pct": -0.6891709695649895,
+    "description": "-3,573 USH."
+   }
+  ],
+  "consecutive_streaks": [
+   {
+    "metric": "total_delegators",
+    "direction": "down",
+    "weeks": 14,
+    "cumulative_change_pct": -0.8040672935338389,
+    "interpretation": "171,111 (-42); a slow drift, not an exit."
+   }
+  ],
+  "regime_shifts": [
+   {
+    "metric": "upbit_daily_volume_usd_m",
+    "before_value": 14.58,
+    "after_value": 1.38,
+    "description": "Upbit's EGLD volume fell from tens of millions a day in the squeezes to under $1.4M a day from Dec 9, while the premium stayed near 50-70%. A closed venue with a stable premium and little trade."
+   },
+   {
+    "metric": "binance_hot_wallet_net_outflow_egld",
+    "before_value": 39930,
+    "after_value": 14804,
+    "description": "Binance's net outflow fell for a fourth straight window (104,559 -> 68,869 -> 39,930 -> 14,804) and the reserve stopped drawing."
+   }
+  ]
+ },
+ "watch_list": [
+  {
+   "item": "UPBIT CAUTION REVIEW - extended to Dec 14-18",
+   "weeks_on_list": 15,
+   "reason": "Window open at collection; no decision published (EGLD still on the warning list Dec 11). Premium 56%. upbit-premium-on-decision resolves at the first run after the decision; a further extension withdraws it."
+  },
+  {
+   "item": "UPBIT CLOSED-DEPOSIT MARKET",
+   "weeks_on_list": 3,
+   "reason": "Volume under $1.4M/day since Dec 9; premium 49-78%. PRE-COMMITTED (upbit-premium-decays)."
+  },
+  {
+   "item": "OTC DESKS AND UPBIT RESERVOIR",
+   "weeks_on_list": 1,
+   "reason": "Desks returned 53,373 to the Upbit wallet on Dec 9; relay erd10z8mfc3 moved 21,878 from Binance to Upbit and the OTC Distribution Wallet. Watch for the desks distributing again."
+  },
+  {
+   "item": "BINANCE HOT WALLET 2 erd1ts0g6r0h",
+   "weeks_on_list": 5,
+   "reason": "135,783 out, 120,978 in, balance 76,768. Net outflow 14,804, smallest of five. PRE-COMMITTED (binance-outflow-ends)."
+  },
+  {
+   "item": "BINANCE RESERVE erd1ylwusw",
+   "weeks_on_list": 5,
+   "reason": "1,954,313; no draw this window."
+  },
+  {
+   "item": "BINANCE STAKING CUSTODY 2.00M",
+   "weeks_on_list": 9,
+   "reason": "Unchanged at 2,000,000."
+  },
+  {
+   "item": "HATOM EGLD MARKET LIQUIDITY",
+   "weeks_on_list": 4,
+   "reason": "Idle EGLD 10,379; 1,695 repaid, 1 liquidation, no borrows. PRE-COMMITTED (hatom-big-looper-unwinds)."
+  },
+  {
+   "item": "GATE.IO HOT WALLET 2 erd1nl5fcr6",
+   "weeks_on_list": 3,
+   "reason": "Two-way again (27 senders, 24 receivers); depositors funded by Binance and KuCoin withdrawals. Holds 59,192."
+  },
+  {
+   "item": "MEXC WITHDRAW-ONLY",
+   "weeks_on_list": 7,
+   "reason": "54 left."
+  },
+  {
+   "item": "EQUINOXECAPITAL 18,000 UNBOND",
+   "weeks_on_list": 3,
+   "reason": "erd1zj7vzv6f made no transaction again (balance 167)."
+  },
+  {
+   "item": "OTC OPERATOR VAULT erd1drc22z7h",
+   "weeks_on_list": 6,
+   "reason": "128,591; 23,260 in, 3,410 out."
+  },
+  {
+   "item": "EXPLOIT WALLET AND POISONING RING",
+   "weeks_on_list": 16,
+   "reason": "Quiet: no operator sends, no lookalike received value."
+  }
+ ],
+ "meta_learning": {
+  "run_number": 41,
+  "endpoints_that_worked": [
+   "/economics",
+   "/stats",
+   "/accounts?sort=balance",
+   "/tokens?sort=accounts",
+   "/tokens?sort=transactions",
+   "/tokens?sort=marketCap",
+   "/providers?size=200",
+   "/identities",
+   "/mex/economics",
+   "/mex/pairs",
+   "/mex/pairs?size=50",
+   "/mex/tokens",
+   "/mex/farms",
+   "coingecko/simple/price",
+   "/accounts/{addr} + /transactions x47",
+   "paginated desk in/outbound (7d)",
+   "two-hop both-legs hub netting, 7d window",
+   "historical hub-trace windows (carried forward)",
+   "229,865 EGLD unbond resolution (rec #3)",
+   "all-provider unDelegate scan x108 (rec #5)",
+   "unbonding pool /accounts/{addr}/delegation x45",
+   "p2p_org_ stranded-delegator caller enumeration (rec #4)",
+   "100%-fee provider follow-through",
+   "Binance hot outbound >10K vs desk inbound (rec #11)",
+   "dynamic absorber discovery from desk terminals (rec #8)",
+   "withdrawal-breadth scan (paginated exchange outbound, raised hot-wallet cap)",
+   "/accounts/{addr}/transfers/count x12",
+   "JEXchange router 7d transfer counts (run #24 rec #6)",
+   "unattributed feeder two-hop back-trace (run #24 rec #5)",
+   "coingecko tickers depth=true (exchange-side depth, run #24 rec #2)",
+   "coingecko market_chart 14d (aggregate spot volume)",
+   "/tokens/{id} x19 (dataApi re-fetch + list recovery)",
+   "/accounts/{ESDT_SYS}/transactions?function=issue (newly_issued workaround)",
+   "deregistered-provider delegator series (rec #9)",
+   "JEXchange aggregator re-derivation (rec #11)",
+   "pre-flight re-query of last run's failed sources (rec #3)",
+   "halt-recovery-clean balances (run #26 rec #2)",
+   "distinct-inbound-sender census UWI + erd1a6lte0 (run #26 rec #3)",
+   "post-restart window netting (Sep 24 - Dec 14)",
+   "null-price fallback pass",
+   "Hatom repayment sizing (per wallet)",
+   "Hatom market /transfers attribution (standing)",
+   "Upbit public candles (KRW-EGLD, KRW-USDT, standing)",
+   "cross-venue daily withdrawals Dec 7 - Dec 14",
+   "USDC bridge daily series",
+   "Gate.io wallet 2 depositor back-trace",
+   "liquid-staking discovery pass"
+  ],
+  "endpoints_that_failed": [
+   "Collector: 0 paged errors, 1 API errors, 10 rate-limit retries. The trace pass failed once (KeyError exchange_rails) because it ran before the rails pass; re-run after rails, clean."
+  ],
+  "api_quirks": [
+   "/tokens/WTAO-4f5363 still prices TAO at $140 vs CoinGecko $148; still rejected as a base.",
+   "The trace pass reads D['exchange_rails'], which only the rails pass writes: the pass order must be collect, followup, rails, trace (run #40's chain had them the other way round in the scheduled order)."
+  ],
+  "data_gaps": [
+   "No Upbit decision published by collection; the review window runs Dec 14-18.",
+   "The link between the Dec 9 desk return to Upbit and the collapse in Upbit volume is timing only.",
+   "erd10z8mfc3 (relay from Binance hot wallet 2 to Upbit and the OTC Distribution Wallet) is unlabeled; one hop only.",
+   "OTC pipeline netting sections not refreshed (desk activity low apart from the Dec 9 return)."
+  ],
+  "key_findings": [
+   "OTC DESKS SENT 53,373 EGLD BACK TO UPBIT'S RESERVOIR ON DEC 9, plus 10,878 relayed from Binance. Upbit's balance +64,251, the week's largest venue move, with public deposits still closed. The desks are floats; this is inventory moving, not demand.",
+   "UPBIT WENT QUIET BUT KEPT ITS PREMIUM: $13M on Dec 7, then under $1.4M a day over Dec 9-13; premium 49-78% at daily closes, 56% at collection. upbit-squeeze-repeats INCONCLUSIVE. Review window Dec 14-18 open, no decision yet.",
+   "EGLD +1.6% TO $1.90 WHILE BTC FELL 3.2% (+4.8pp): the first weekly rise after 5 declines and the second window in a row ahead of BTC.",
+   "BINANCE NEARLY BALANCED: 135,783 WITHDRAWN, 120,978 DEPOSITED, NET 14,804 (from 39,930). The reserve sent nothing and holds 1.95M.",
+   "HATOM DELEVERAGING PAUSED: 1,695 EGLD REPAID (FROM 23,545), NO BORROWS, 1 LIQUIDATION (722). The biggest Nov looper (43,412 looped) has repaid nothing. hatom-deleveraging-continues AGAINST."
+  ],
+  "action_items_from_previous": 6,
+  "action_items_completed_detail": [
+   "upbit-squeeze-repeats resolved (inconclusive) and hatom-deleveraging-continues resolved (against: paused).",
+   "Upbit decision checked: none published by collection (review window Dec 14-18; EGLD on the warning list Dec 11); upbit-premium-on-decision stays open.",
+   "Per-wallet Hatom repay table joined to the run #38 loopers (trace pass): the largest looper has repaid nothing.",
+   "equinoxecapital 18,000 unbond followed: still no transaction.",
+   "erd1nl5fcr6's top depositors traced one hop back: funded by Binance hot wallet 2 and KuCoin withdrawals.",
+   "USDC bridge daily series added to the trace pass."
+  ],
+  "methodology_changes": [
+   "Pass order fixed: rails before trace (trace reads the rails output).",
+   "Standing per-wallet Hatom repay table (trace pass) and daily USDC bridge series; Gate.io wallet 2 depositor back-trace in the extra pass.",
+   "When a venue's balance jumps with deposits closed, read the inbound legs before booking it as flow: Upbit's +64K was the OTC desks returning inventory."
+  ],
+  "new_addresses_discovered_detail": [
+   {
+    "address": "erd10z8mfc3muavnghlymr85g8uvjyr858zzd2zt80yp24glx92uad6s5dn8pk",
+    "suggested_label": "Binance-to-Upbit/OTC relay (erd10z8mfc3)",
+    "confidence": "medium",
+    "notes": "Received 10,878 from Binance hot wallet 2 and sent it to the Upbit wallet 2 minutes later (Dec 9); received 11,000 from Binance and sent it to the OTC Distribution Wallet (Dec 14). Nonce 175, empty after each relay."
+   },
+   {
+    "address": "erd15wh8dzm49n3en2fn9w8wc85vl6mjsa270c7uuyz4nfeq5k5h6cysjsulc0",
+    "suggested_label": "Gate.io depositor funded by Binance (erd15wh8dzm4)",
+    "confidence": "low",
+    "notes": "Sent 16,555 to Gate.io wallet 2; top funder Binance hot wallet 2."
+   }
+  ],
+  "action_items_completed": 6,
+  "new_addresses_discovered": 2,
+  "most_valuable_insight": "Upbit's +64,251 looked like deposits into a closed venue; the inbound legs show the OTC desks returning 53,373 of inventory to the Upbit reservoir plus a Binance withdrawal relayed in, and Upbit volume fell to under $1.4M a day from the same day.",
+  "top_recommendation": "RUN #42 FIRST: check for Upbit's decision (Dec 14-18) and resolve upbit-premium-on-decision if published; resolve binance-outflow-ends, upbit-premium-decays and hatom-big-looper-unwinds.",
+  "recommendations_for_next_run": [
+   "If Upbit publishes its decision, resolve upbit-premium-on-decision (and withdraw upbit-premium-decays); if it extends again, withdraw upbit-premium-on-decision as written.",
+   "Resolve binance-outflow-ends, upbit-premium-decays and hatom-big-looper-unwinds on run #42's window.",
+   "Follow the Upbit reservoir and both OTC desks: did the returned 53,373 stay, or did the desks start distributing again?",
+   "Trace erd10z8mfc3 further back and forward: is it a Binance customer address used by the desks, or a desk-operated relay?",
+   "Add a standing pass for the Upbit reservoir wallet's inbound legs so a closed-venue balance change is attributed automatically.",
+   "Follow the equinoxecapital 18,000 unbond (erd1zj7vzv6f); still no withdraw."
+  ],
+  "dashboard_feature_suggestions": [
+   {
+    "title": "OTC desk and Upbit reservoir flow graph",
+    "motivation": "This run's largest venue move (Upbit +64,251) was the OTC desks returning 53,373 to the Upbit reservoir, fed the same morning by the Bybit/Gate.io feeder and a Binance relay; the dashboard books it as an exchange inflow with no way to show the chain of wallets behind it.",
+    "suggested_visualization": "force-directed or sankey graph of feeder -> desks -> Upbit reservoir edges per window, edge width = EGLD",
+    "data_already_available": true,
+    "data_source": "run41_traces.upbit_depositors.deposits_list + desk in/outbound in data/collected",
+    "priority": "high"
+   },
+   {
+    "title": "Korea premium daily timeline",
+    "motivation": "The premium held at 49-78% while Upbit volume fell to under $1.4M a day; three windows of daily data (two squeezes, one quiet week) now exist and only a time series shows the shift.",
+    "suggested_visualization": "dual-line daily chart: Upbit USD price vs global price, premium shaded between, Upbit volume as bars",
+    "data_already_available": true,
+    "data_source": "upbit_krw (days, usdt_days) in data/collected/2026-11-30, 2026-12-07 and 2026-12-14",
+    "priority": "high"
+   },
+   {
+    "title": "Lending loop ledger per wallet",
+    "motivation": "The largest Nov looper (43,412 EGLD) has repaid nothing while smaller wallets repaid; aggregate repay totals hide whose debt is still open.",
+    "suggested_visualization": "table with sparkline per wallet: looped, repaid by window, outstanding",
+    "data_already_available": true,
+    "data_source": "run41_traces.hatom_repay.by_wallet",
+    "priority": "medium"
+   }
+  ],
+  "dashboard_suggestions_followup": [
+   {
+    "title": "Korea premium daily timeline",
+    "status": "pending",
+    "reason": "Re-filed: a quiet week with a sticky premium is the third pattern in three windows."
+   },
+   {
+    "title": "Lending market cash and utilization panel",
+    "status": "pending",
+    "reason": "Superseded in part by the per-wallet loop ledger; still not built."
+   },
+   {
+    "title": "Stablecoin bridge flow by day",
+    "status": "pending",
+    "reason": "Daily series now collected; unwraps clustered on Dec 8-10. Not built."
+   }
+  ],
+  "withdrawn_claims": [],
+  "self_assessment": {
+   "most_valuable_insight": "Reading Upbit's inbound legs turned an apparent closed-venue inflow into an OTC inventory return.",
+   "recommendations_completed": "6 of 6",
+   "what_would_make_it_2x_better": "A standing desk/reservoir flow pass and an attributed exchange-flow table that separates customer flow from inventory moves."
+  }
+ },
+ "pre_committed_tests": [
+  {
+   "id": "otc-wave2-escalation",
+   "registered_in_run": 20,
+   "claim": "Wave #2 of the OTC distribution escalates to the scale of the re-netted run #17 peak (409,680 EGLD one-way).",
+   "threshold": "net one-way > ~300,000 AND UPbit tranche > ~350,000 = matches/exceeds the peak; net < ~100,000 = a two-week burst rather than a wave",
+   "branches": [
+    {
+     "condition": "net > 300K and tranche > 350K",
+     "reading": "supply overhang is the dominant fact on the chain"
+    },
+    {
+     "condition": "net < 100K",
+     "reading": "a two-week burst, not a wave"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "inconclusive",
+   "resolved_in_run": 21,
+   "measured_value": "weekly net 138,265 on a 14,000 tranche (-96%); wave-netted 210,922",
+   "resolution": "NEITHER branch fired, and the attempt to resolve it exposed a flaw in the measure. The escalation threshold missed by a wide margin - the UPbit tranche collapsed 96% to 14,000 and the desks returned 130,000 to UPbit - but the weekly net (138,265) landed between the two thresholds. Netting the wave feed-to-drain instead gives 210,922 against 326,924 from summing its two weekly nets, so the thresholds were specified on a quantity that is frame-dependent. Substantive answer: the wave did not escalate, it stopped."
+  },
+  {
+   "id": "bid-scale-up",
+   "registered_in_run": 20,
+   "claim": "The identifiable bid (Mega Whale absorber via the Coinbase Routing pipe) is genuinely back rather than a one-off maintenance transfer.",
+   "threshold": "a tranche of 30,000-50,000 EGLD = the bid is back; another sub-10,000 week or a return to zero = maintenance transfer and the dormancy finding is revived",
+   "branches": [
+    {
+     "condition": "tranche 30-50K",
+     "reading": "the demand deficit is closing"
+    },
+    {
+     "condition": "sub-10K or zero",
+     "reading": "maintenance transfer; revive bid dormancy as structural"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 21,
+   "measured_value": "0 EGLD - zero transactions on both the absorber and the Coinbase Routing wallet",
+   "resolution": "The sub-10K/zero branch fired exactly as written. Run #20's 5,748 EGLD reactivation was a maintenance transfer; bid dormancy is revived as a structural finding, absent in 3 of the last 4 weeks."
+  },
+  {
+   "id": "whale-i-classification",
+   "registered_in_run": 20,
+   "claim": "'Unknown Whale I' is OTC operator inventory rather than a genuine large buyer.",
+   "threshold": "> 60% of counterparty value being hub feeders and routers = operator inventory, net it out of the one-way figure; broad and external = a genuine buyer belonging in the demand instruments",
+   "branches": [
+    {
+     "condition": ">60% hub counterparties",
+     "reading": "operator inventory - net it out of distribution, do not count as demand"
+    },
+    {
+     "condition": "broad external counterparties",
+     "reading": "a genuine large buyer - the most consequential reclassification available"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 21,
+   "measured_value": "68.9% of inbound value, 55.7% of outbound, 62.5% combined (30d trace, 661/562 txs, no page-cap truncation)",
+   "resolution": "Threshold cleared on the combined and inbound bases, marginally missed on outbound alone. Reclassified as OTC operator inventory with that caveat; its hub take is no longer counted as demand and one-way ex-whale-I is 135,407."
+  },
+  {
+   "id": "xegld-redemption-destination",
+   "registered_in_run": 20,
+   "claim": "The XEGLD (XOXNO LSD) redemption that decoupled from price is migration rather than an exit.",
+   "threshold": "destinations in native delegation contracts = migration, constructive; destinations at exchanges = exit, bearish; a single large recipient = idiosyncratic",
+   "branches": [
+    {
+     "condition": "native delegation contracts",
+     "reading": "migration - constructive"
+    },
+    {
+     "condition": "exchanges",
+     "reading": "exit - bearish"
+    },
+    {
+     "condition": "one large recipient",
+     "reading": "idiosyncratic, dismissable"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 21,
+   "measured_value": "8 callers, onward flows 80-600 EGLD each, 531 EGLD into native delegation, 0 EGLD to any labelled exchange",
+   "resolution": "The constructive branch fired, with an idiosyncratic flavour: retail-scale rotation, partly into native delegation, no exchange destination and no single large redeemer. Supply decelerated to -0.80%. The LSD contract itself has zero outbound value txs, so the trace ran through the unDelegate/withdraw callers."
+  },
+  {
+   "id": "fee-cut-follow-through",
+   "registered_in_run": 20,
+   "claim": "MultiversX delegators respond to fee price signals: stake returns to egldstakingprovider after its 24% -> 15% cut.",
+   "threshold": "stake returning within 2-3 weeks = delegators respond to price signals and other high-fee incumbents follow; stake continuing to leave = delegator inertia dominates fee economics",
+   "branches": [
+    {
+     "condition": "stake returns",
+     "reading": "the yield-arbitrage mechanism works in both directions"
+    },
+    {
+     "condition": "stake keeps leaving",
+     "reading": "inertia dominates; the mechanism is weaker than assumed"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "withdrawn",
+   "resolved_in_run": 21,
+   "measured_value": "the provider set its fee to 100% (APR 0) and shed a further -33,182 EGLD / -13 users; procryptostaking did the same at 20% -> 100%",
+   "resolution": "The test's premise was withdrawn rather than resolved. One week after the cut, the same provider moved 15% -> 100%, zeroing delegator APR, and the other named incumbent did too - different owners, 50 nodes each. A fee change is not evidence of competition, so run #20's 'first competitive repricing in twenty runs' is withdrawn. Incidental finding: a zero-yield signal moved 26% of one book but only 13 of ~1,124 users."
+  },
+  {
+   "id": "direct-node-unwind-trace",
+   "registered_in_run": 20,
+   "claim": "Node operators are exiting direct staking - ~215K EGLD over three weeks, the largest unexplained structural flow tracked.",
+   "threshold": "one operator unstaking = idiosyncratic; broad operator exit = an economics story about the base/top-up APR split",
+   "branches": [
+    {
+     "condition": "one operator",
+     "reading": "idiosyncratic"
+    },
+    {
+     "condition": "broad",
+     "reading": "a protocol-level finding about the APR split"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "withdrawn",
+   "resolved_in_run": 21,
+   "measured_value": "residual flipped +282,713; one wallet held 229,865 EGLD in delegation unbonding; corrected direct-node change +52,848",
+   "resolution": "Neither branch: the flow does not exist. The staked-minus-delegated residual also contains delegation unbonding in flight, and one wallet's unDelegate pair (149,585 + 80,279, both zero-value txs with the amount in the data field) explains the entire flip. Corrected, direct-node stake GREW. The three-run narrative is withdrawn."
+  },
+  {
+   "id": "mex-stale-pricing",
+   "registered_in_run": 20,
+   "claim": "MEX outperforming EGLD is stale pricing in illiquid pairs (the explanation given in runs #19 and #20).",
+   "threshold": "query the MEX pairs' actual TVL and trade counts - if the pricing is real, MEX outperforming its own chain's native token through a distribution wave is a finding, not noise",
+   "status": "resolved",
+   "outcome": "against",
+   "resolved_in_run": 21,
+   "measured_value": "MEX/WEGLD holds $291,459 of pool TVL - 15.9% of all xExchange depth, the #2 deepest pool - on 125 trades in 24h",
+   "resolution": "The model's own explanation is falsified. The pair is thin in volume but properly priced, and MEX has matched or beaten EGLD for four consecutive weeks. A real finding with no mechanism attached yet."
+  },
+  {
+   "id": "unbond-destination",
+   "registered_in_run": 21,
+   "claim": "The 229,865 EGLD unbonding from a single wallet is provider rotation rather than distribution.",
+   "threshold": "arrives at a delegation contract = rotation, neutral; at an exchange or OTC feeder = a distribution event larger than this week's entire OTC one-way figure; stays in the wallet = idiosyncratic",
+   "branches": [
+    {
+     "condition": "delegation contract",
+     "reading": "provider rotation - neutral"
+    },
+    {
+     "condition": "exchange or OTC feeder",
+     "reading": "a 230K distribution event and the dominant fact of the run"
+    },
+    {
+     "condition": "stays in wallet",
+     "reading": "idiosyncratic"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "inconclusive",
+   "resolved_in_run": 22,
+   "measured_value": "unmoved: 80,279 fully unbonded (zero seconds left) and 149,585 with 5,279s left, both still inside the delegation contracts; wallet balance 2,370 EGLD, zero outbound transactions",
+   "resolution": "NONE of the three branches fired, because a fourth state existed that the test did not anticipate: the holder never withdrew. The EGLD is not in a delegation contract as active stake, not at an exchange, and not in the wallet - it is unbonded and unclaimed inside the contracts it was undelegated from. The test was specified on a destination and the answer is that there is not yet a destination. LESSON: a destination test needs a no-action branch with a time bound, or it cannot resolve when the counterparty simply does nothing. Re-registered below with that branch added."
+  },
+  {
+   "id": "otc-feed-resumption",
+   "registered_in_run": 21,
+   "claim": "The July-August OTC pattern is a standing programme rather than two discrete episodes.",
+   "threshold": "a fresh UPbit tranche above ~150,000 within two weeks = standing programme; nothing above ~50,000 for two consecutive weeks = between cycles",
+   "branches": [
+    {
+     "condition": "tranche > 150K within 2 weeks",
+     "reading": "a standing distribution programme"
+    },
+    {
+     "condition": "nothing > 50K for 2 weeks",
+     "reading": "between cycles; watch the 1-3 week reload lag"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 22,
+   "measured_value": "UPbit tranche 297,000 EGLD in week one of the two-week window, against a ~150,000 threshold; gross throughput 767,206 (3.4x), desks reloaded +49,292 to 109,857",
+   "resolution": "The standing-programme branch fired at nearly double its threshold and a week early. The July-August pattern is a programme with pauses, not two discrete episodes. Circularity returned to 67%, inside the historical 63-80% band, which is itself confirmation of run #21's diagnostic that the anomalous 38% reading was a straddling return leg rather than a change in how the hub works."
+  },
+  {
+   "id": "usdt-drain",
+   "registered_in_run": 21,
+   "claim": "The 15.42% USDT contraction is one desk closing a position, not the bridge draining.",
+   "threshold": "another > 5% contraction = the bridge is draining and ~450K remaining becomes a first-order concern; flat or positive = it was one redemption",
+   "branches": [
+    {
+     "condition": "another >5% contraction",
+     "reading": "on-chain dollar base contracting materially"
+    },
+    {
+     "condition": "flat or positive",
+     "reading": "a single desk redemption"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 22,
+   "measured_value": "USDT supply 552,292, +0.44% - recovered rather than contracting further",
+   "resolution": "The flat-or-positive branch fired. Run #21's -15.42% was one desk redeeming, not the bridge draining. Holder inspection supports it: the top 25 addresses hold 82% of supply and the largest single holder is Hatom's USDT Money Market at 118,671, so the base is concentrated enough for one position to move it double digits. The ~450K first-order-concern scenario is withdrawn."
+  },
+  {
+   "id": "dex-turnover-recovery",
+   "registered_in_run": 21,
+   "claim": "The two-week turnover recovery is a returning bid rather than an artifact of the supply pause.",
+   "threshold": "a third rise above ~3.5% with the OTC feed still off = the demand side is genuinely repairing; a reversion below 2.5% = the bounce tracked the supply pause",
+   "branches": [
+    {
+     "condition": "third rise above 3.5%",
+     "reading": "stop describing demand as absent"
+    },
+    {
+     "condition": "reversion below 2.5%",
+     "reading": "the bounce tracked the supply pause"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 22,
+   "measured_value": "turnover 10.83% against a ~3.5% threshold; series 4.06 / 2.14 / 2.24 / 2.93 / 10.83",
+   "resolution": "The third-rise branch fired and then some - not a recovery to the old level but a step change past it, on volume +328% with pool depth also up 15.6%. CAVEAT the test did not anticipate: it fired in the same week as a +30% price move and a restarted OTC feed, so 'the demand side is genuinely repairing' is confounded with 'there was a rally'. The persistence test registered below is what separates them."
+  },
+  {
+   "id": "mex-relative-strength",
+   "registered_in_run": 21,
+   "claim": "MEX leading EGLD is a genuine relative-value signal, not noise on thin volume.",
+   "threshold": "a fifth consecutive week of MEX >= EGLD = a real signal needing a mechanism (buybacks, emissions, rotation); a reversion = four weeks of noise",
+   "branches": [
+    {
+     "condition": "5th week MEX >= EGLD",
+     "reading": "a real signal - identify the mechanism"
+    },
+    {
+     "condition": "reversion",
+     "reading": "noise on thin volume"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 22,
+   "measured_value": "MEX +30.52% vs EGLD +30.43% - a fifth consecutive week at or above, by 0.08pp; cumulative over the five weeks MEX +23.73% vs EGLD +13.92%",
+   "resolution": "The threshold fired on the letter and the cumulative gap of ~9.8pp is material rather than noise. The reading the branch prescribed - identify the mechanism - was attempted and came back EMPTY. MEX supply moved -0.151%, three orders of magnitude too small to price the gap, and MEX/WEGLD pool depth grew roughly with the market ($359,078, rank 2) rather than ahead of it. So the statistical claim survives and the causal one does not exist yet; per the run #21 rule the model states that rather than reaching for a third explanation."
+  },
+  {
+   "id": "hundred-pct-fee-providers",
+   "registered_in_run": 21,
+   "claim": "The two providers at a 100% service fee are winding down, and their delegators are inert rather than trapped.",
+   "threshold": "books halving again with flat user counts = retail inertia is absolute; fee reversed = an operational move; nodes deregistered = the first genuine validator exit in tracking",
+   "branches": [
+    {
+     "condition": "books halve, users flat",
+     "reading": "the delegation market's price mechanism only reaches large holders"
+    },
+    {
+     "condition": "fee reversed",
+     "reading": "an operational move; run #20's reading was early rather than wrong"
+    },
+    {
+     "condition": "nodes deregistered",
+     "reading": "first genuine validator exit; 251,266 EGLD becomes a forced-migration flow"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 23,
+   "measured_value": "egldstakingprovider -18,136 to 61,503 (-22.8% this week, -34.8% over two, -51.8% over three from ~127,500), users -36 to 1,043; procryptostaking -16,999 to 124,805 (-20.5% over two), users -55 to 6,976. the service fee still at 100%, APR still 0, 50 nodes each - fee NOT reversed, nodes NOT deregistered.",
+   "resolution": "The 'books halve, users flat' branch fires. egldstakingprovider's book is down 51.8% over three weeks against a 7.2% user loss; procryptostaking is down 20.5% over two against 1.3%. The reading registered for this branch was that the delegation market's price mechanism only reaches large holders, and that is now supported by a second, much longer-running natural experiment discovered this run: ledgerbyfigment has paid 0% for eleven weeks and lost 2.0% of its delegators, stakedinc 0.3% across the whole archive. Capital leaves at roughly half a book per month; people leave at roughly two percent per quarter."
+  },
+  {
+   "id": "unbond-withdrawal",
+   "registered_in_run": 22,
+   "claim": "The 229,865 EGLD, now fully unbonded and claimable, is a live forward flow rather than an abandoned position.",
+   "threshold": "withdrawn and sent to an exchange or OTC feeder within the window = a 230K distribution event on top of a restarting pipeline; withdrawn and redelegated = rotation, neutral; STILL UNWITHDRAWN after this second full week = an inactive or lost-access holder, and the overhang is retired as a forward flow",
+   "branches": [
+    {
+     "condition": "withdrawn to exchange/OTC feeder",
+     "reading": "230K distribution, dominant fact of the run"
+    },
+    {
+     "condition": "withdrawn and redelegated",
+     "reading": "provider rotation - neutral"
+    },
+    {
+     "condition": "still unwithdrawn after a second full week",
+     "reading": "inactive holder; stop tracking it as a live flow"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 23,
+   "measured_value": "wallet balance unchanged at 2,369.53 EGLD, 229,865 still unbonded-and-unclaimed inside the delegation contracts, ZERO outbound transactions and zero function calls in the Aug 24-31 window",
+   "resolution": "The no-action branch - added to this test in run #22 precisely because its absence made the run #21 version unresolvable - fires cleanly. Two full weeks with a claimable position untouched is an inactive or lost-access holder, so the 229,865 is retired as a live forward flow. This is the first time a no-action branch has resolved a test, and it validates the run #22 design rule that every destination test needs one with a time bound."
+  },
+  {
+   "id": "otc-wave3-escalation",
+   "registered_in_run": 22,
+   "claim": "Wave #3 escalates toward the re-netted run #17 peak (409,680 one-way) rather than stopping at one reload.",
+   "threshold": "another UPbit tranche above ~150,000 next week = escalating, and the supply overhang is the dominant fact; nothing above ~50,000 = the 297,000 was a single reload and the desks work down their record inventory",
+   "branches": [
+    {
+     "condition": "tranche > 150K again",
+     "reading": "wave #3 escalating to run #17 scale"
+    },
+    {
+     "condition": "nothing > 50K",
+     "reading": "single reload; watch the desks drain the record 109,857"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 23,
+   "measured_value": "UPbit tranche 460,000 EGLD against a ~150,000 escalation threshold - 3x it; gross throughput 709,850 out / 903,083 in; net one-way 272,396; desk inventory 266,213 (+156,356), 2.4x the prior record",
+   "resolution": "The escalation branch fires at three times its threshold. But the test's framing - 'escalates toward the run #17 peak of 409,680 one-way' - undersells what happened: the wave delivered 272,396 one-way AND reloaded to a record 266,213 in the same week, so the pipeline is now accumulating faster than it distributes. The run #17 peak drained its inventory delivering 409,680; this one has not started draining. Netted feed-to-drain over Aug 17-31 the wave has delivered 371,179 one-way, against 524,505 from summing the two weekly nets (41% overstatement) - and run #22's narrowed straddle rule predicted the overstatement in advance from this week's 62% circularity sitting below the 63-80% band."
+  },
+  {
+   "id": "custody-drawdown-follow-through",
+   "registered_in_run": 22,
+   "claim": "The 300,000 Binance custody drawdown is the funding leg of distribution rather than internal rebalancing.",
+   "threshold": "the Binance.com hot wallet falling more than ~150,000 next week while the OTC feed continues = the two channels are one programme; hot flat or the custody re-parked = internal rebalancing and the bearish branch over-reads a plumbing move",
+   "branches": [
+    {
+     "condition": "hot falls >150K with OTC feed continuing",
+     "reading": "custody drawdown funds distribution - one programme"
+    },
+    {
+     "condition": "hot flat or custody re-parked",
+     "reading": "internal rebalancing; the pre-registered branch over-reads plumbing"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 23,
+   "measured_value": "custody -196,758 to 2,978,782 (a second consecutive drawdown, -497K over two weeks); the Binance.com hot wallet ROSE 159,709 to 652,573 but forwarded 135,003 EGLD into the OTC desks - 73,421 via the run #19 feeder, 30,554 via the run #20 feeder, 21,297 direct - while returning 303,242 to custody",
+   "resolution": "The CLAIM resolves as predicted - the custody drawdown is the funding leg of distribution, demonstrated by direct flow tracing for the first time in seventeen runs of watching this wallet. The THRESHOLD was mis-specified and would have resolved the opposite way if applied literally: it required the hot wallet's BALANCE to fall more than 150,000, and the balance ROSE because custody refilled it faster than it distributed. LESSON: a balance-delta threshold cannot detect a flow whose funding outruns its spending. Specify such tests on the flow (does X send to Y) rather than on the intermediary's balance. The re-registered version below does this."
+  },
+  {
+   "id": "p2p-org-delegator-migration",
+   "registered_in_run": 22,
+   "claim": "The 1,244 delegators stranded on p2p_org_'s zero-stake contract will move, breaking participation inertia where a 100% fee did not.",
+   "threshold": "more than ~25% of the 1,244 users leaving the contract within two weeks = a total loss of yield DOES break inertia and the stake becomes a traceable forced-migration flow; fewer than ~10% = inertia survives even total yield loss, which is the strongest possible reading of it",
+   "branches": [
+    {
+     "condition": ">25% of users leave in 2 weeks",
+     "reading": "inertia breaks at total yield loss; trace the migration flow"
+    },
+    {
+     "condition": "<10% leave",
+     "reading": "inertia is near-absolute; the delegation market has no working price mechanism for retail"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 23,
+   "measured_value": "2 unDelegate calls from 1,244 attached delegators in the window (0.16%), against 4 reDelegateRewards and 6 claimRewards on a contract with zero stake and zero APR; the owner meanwhile called removeNodes x11 plus unBondNodes, taking its node count from 50 to 0",
+   "resolution": "The '<10% leave' branch fires overwhelmingly - 0.16% in a week, against a 25% threshold for the alternative. The registered reading was that inertia is near-absolute and the delegation market has no working price mechanism for retail, and this run supplies far stronger evidence than the test asked for: ledgerbyfigment has been in the identical state for ELEVEN weeks and lost 2.0% of 3,961 delegators, and stakedinc has lost 2 of 639 across the entire archive. The most striking detail is that four wallets called reDelegateRewards on p2p_org_ this week - compounding rewards that cannot exist."
+  },
+  {
+   "id": "dex-turnover-persistence",
+   "registered_in_run": 22,
+   "claim": "The turnover step change is a demand regime shift rather than a rally-week volume spike.",
+   "threshold": "holding above ~5% next week = a genuine regime change and the absent-bid diagnosis carried since run #18 is retired; falling back below 3.5% = a spike that tracked the price move and the 2-4% band is the real level",
+   "branches": [
+    {
+     "condition": "turnover > 5%",
+     "reading": "regime change - retire the absent-bid diagnosis"
+    },
+    {
+     "condition": "turnover < 3.5%",
+     "reading": "rally-week spike; the 2-4% band stands"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 23,
+   "measured_value": "turnover 10.51% against a ~5% regime threshold; volume $234,053 (+1.8%), pool TVL $2,226,719 (+4.9%). IN EGLD TERMS: volume 63,885 -> 61,110 EGLD/day (-4.3%), pool depth -1.4%",
+   "resolution": "The regime-change branch fires on the metric as defined, and the reading it prescribed - retire the absent-bid diagnosis carried since run #18 - is accepted with one qualification the test could not anticipate. The EGLD-denominated decomposition that run #22 recommended shows the ratio held because BOTH sides scaled with a +6.4% price: the venue processed slightly LESS EGLD than last week. So the absent-bid diagnosis is retired, but on the strength of withdrawal breadth rather than turnover, and the turnover series should be reported in EGLD terms from here."
+  },
+  {
+   "id": "mex-mechanism",
+   "registered_in_run": 22,
+   "claim": "MEX's five-week outperformance of EGLD has a mechanical cause the model can measure.",
+   "threshold": "MEX/WEGLD pool TVL growing more than 10% WoW in EGLD terms OR MEX supply falling more than 1% = a mechanical explanation (liquidity migration or a real burn); NEITHER, for a second consecutive run of looking = the outperformance is unexplained flow and must be labelled as such rather than re-explained",
+   "branches": [
+    {
+     "condition": "pool TVL +10% in EGLD terms or supply -1%",
+     "reading": "mechanical - name it and close the question"
+    },
+    {
+     "condition": "neither, second run running",
+     "reading": "unexplained flow; stop generating explanations"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 23,
+   "measured_value": "MEX supply -0.070% (threshold was -1%); MEX/WEGLD pool TVL +0.83% in EGLD terms (threshold +10%), $385,202 / 100,575 EGLD at depth rank 2. Separately the outperformance streak BROKE: MEX +5.97% vs EGLD +6.39%",
+   "resolution": "The 'neither, second run running' branch fires. Per the run #21 rule about repeated explanations, the model stops generating them: the five-week ~9.8pp MEX-over-EGLD gap is labelled UNEXPLAINED FLOW and the question is closed rather than re-opened. The streak ending in the same week is a fitting coda - whatever drove it is no longer obviously running. This is the cleanest example so far of a pre-committed test being used to stop work rather than to start it."
+  },
+  {
+   "id": "compound-rate-break",
+   "registered_in_run": 22,
+   "claim": "The three-week decline in the reward compound rate is delegators tracking price strength rather than noise.",
+   "threshold": "below 56% next week = a systematic shift toward monetising yield and the compound rate is a price-following series; back above 59% = a single rally-week claim spike",
+   "branches": [
+    {
+     "condition": "compound < 56%",
+     "reading": "systematic monetisation; the series follows price"
+    },
+    {
+     "condition": "compound > 59%",
+     "reading": "rally-week spike, mean-reverting"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "inconclusive",
+   "resolved_in_run": 23,
+   "measured_value": "57.51% (333 redelegate vs 246 claim) - a fourth consecutive decline and the lowest of ten readings, but BETWEEN the two branches (below 56% / above 59%)",
+   "resolution": "UNRESOLVABLE ON A SPECIFICATION DEFECT, not on the data. The branches were non-contiguous and the reading landed in the 56-59% gap. This is the second consecutive run in which a test failed to resolve because of how it was written rather than what happened - run #22's unbond test lacked a no-action branch, this one lacks the middle of its range. NEW STANDING RULE: branch conditions must partition the outcome space with no gaps. Substantively, four consecutive declines spanning a flat week, a +30% week and a +6% week is not a price-following series, and the re-registered version below uses a single contiguous cut."
+  },
+  {
+   "id": "desk-inventory-drain",
+   "registered_in_run": 23,
+   "claim": "The record desk inventory is staged supply awaiting delivery, not a permanent inventory level.",
+   "threshold": "desks falling below ~120,000 next week = the overhang is being delivered and wave #3 becomes the largest distribution wave in tracking; inventory holding at or above ~220,000 with the feed continuing = staging is still running and the delivery is ahead; between 120,000 and 220,000 = partial delivery, re-measure",
+   "branches": [
+    {
+     "condition": "desks < 120,000",
+     "reading": "the overhang was delivered; wave #3 is the largest distribution wave tracked"
+    },
+    {
+     "condition": "desks >= 220,000 with feed continuing",
+     "reading": "staging still running; the delivery leg is ahead of us"
+    },
+    {
+     "condition": "desks between 120,000 and 220,000",
+     "reading": "partial delivery; re-measure without concluding"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 24,
+   "measured_value": "desk inventory 266,213 -> 96,114 (-64%), well below the 120,000 branch, after delivering a record 536,459 EGLD one-way; wave #3 netted feed-to-drain 878,809",
+   "resolution": "The sub-120,000 branch fires cleanly and its registered reading follows: wave #3 is the largest distribution wave in tracking by a factor of more than two (878,809 EGLD one-way against 409,680 for the run #17 peak). The record inventory was staged supply, not a new operating level - which also REJECTS the candidate regime shift run #23 flagged on the same number, and vindicates the two-week promotion rule that stopped it being published as one. The weekly delivery figure of 536,459 is itself a record, 31% past run #17."
+  },
+  {
+   "id": "binance-desk-feed-standing",
+   "registered_in_run": 23,
+   "claim": "Binance's custody-to-hot-to-desk routing is a standing funding programme, not a one-off.",
+   "threshold": "SPECIFIED ON FLOW, NOT BALANCE (the run #22 version failed on exactly this): the Binance.com hot wallet sending more than ~50,000 EGLD to OTC desks or their known feeders next week = a standing programme and the custody drawdown is scheduled supply; nothing above ~10,000 = one-off routing and the custody and pipeline watches separate again; between 10,000 and 50,000 = continuing but not scaled",
+   "branches": [
+    {
+     "condition": "hot -> desks/feeders > 50,000",
+     "reading": "standing programme; custody drawdown is scheduled supply"
+    },
+    {
+     "condition": "hot -> desks/feeders < 10,000",
+     "reading": "one-off routing; separate the two watches again"
+    },
+    {
+     "condition": "between 10,000 and 50,000",
+     "reading": "continuing but not scaled; keep both watches joined provisionally"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 24,
+   "measured_value": "Binance.com hot -> known OTC feeders and routers 255,442 EGLD over the full seven days, five times the 50,000 bar (the truncated main pass saw 112,126 and was re-queried in per-day slices); Binance-labelled feeders delivered 215,513 into the desks; custody REVERSED +372,434 to 3,351,216 on 900,000 out / 1,272,434 back",
+   "resolution": "The >50,000 branch fires, so Binance's participation is a standing programme rather than one-off routing - and the flow-based specification is what made that answerable. Run #22 wrote this test on the hot wallet's BALANCE and it failed; run #23 re-specified it on the flow after the failure; this run it resolves on the first attempt. One correction to the registered reading: the branch said a standing programme means 'the custody drawdown is scheduled supply', but custody GREW +372,434 this week while the feed continued. The feed is real and the custody link is not - the funding comes out of ordinary hot-wallet flow, not out of the custody balance. The two watches stay joined, on the flow rather than on the balance."
+  },
+  {
+   "id": "dex-demand-in-egld",
+   "registered_in_run": 23,
+   "claim": "The DEX turnover regime reflects genuine venue demand rather than the price move it coincided with.",
+   "threshold": "EGLD-denominated 24h volume above ~70,000 next week = genuine demand growth independent of price; below ~60,000 = the USD turnover ratio has been tracking price and the series must be reported in EGLD from here; 60,000-70,000 = flat, no conclusion",
+   "branches": [
+    {
+     "condition": "EGLD volume > 70,000/day",
+     "reading": "genuine venue demand independent of price"
+    },
+    {
+     "condition": "EGLD volume < 60,000/day",
+     "reading": "USD turnover tracks price; report the series in EGLD"
+    },
+    {
+     "condition": "60,000-70,000/day",
+     "reading": "flat; no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 24,
+   "measured_value": "EGLD-denominated volume 61,110 -> 44,557 per day (-27.1%), below the 60,000 branch; USD turnover 10.51% -> 8.17%; EGLD pool depth -6.1%",
+   "resolution": "The 'USD turnover tracks price' branch fires. In the largest up-week in the archive the venue processed LESS EGLD than the week before, which settles the question run #22 raised and run #23 pre-registered: the turnover ratio held for two months because both of its terms scale with the EGLD price, not because more EGLD changed hands. The constructive 'the bid is returning' reading carried since run #22 is withdrawn, and xExchange throughput is reported in EGLD as the primary series from here."
+  },
+  {
+   "id": "withdrawal-breadth-broadening",
+   "registered_in_run": 23,
+   "claim": "The jump in ex-pipeline withdrawal breadth is a genuine broadening of off-venue accumulation, not a rally artifact.",
+   "threshold": "holding above ~40 distinct recipients AND ~300,000 EGLD next week = a real broadening and the strongest bid evidence the model has; falling below ~25 recipients = this week tracked the rally and the pipeline still dominates the withdrawal channel",
+   "branches": [
+    {
+     "condition": ">40 recipients and >300,000 EGLD",
+     "reading": "genuine broadening of off-venue accumulation"
+    },
+    {
+     "condition": "<25 recipients",
+     "reading": "rally artifact; the pipeline still owns the channel"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 24,
+   "measured_value": "55 distinct ex-pipeline recipients took 497,647 EGLD off exchanges (bar: >40 and >300,000), pipeline share 77.5%, zero page-cap terminations",
+   "resolution": "The broadening branch fires on both terms. The registered reading - 'the strongest bid evidence the model has' - is accepted with a qualification the test could not pre-specify: two recipients account for 42% of the value, and one of them is the wallet that received 68,732 EGLD directly from the Binance hot wallet, which makes it pipeline-adjacent plumbing rather than independent accumulation. The COUNT broadened genuinely; the VALUE did not disperse. A concentration-adjusted version is registered below."
+  },
+  {
+   "id": "compound-rate-drift",
+   "registered_in_run": 23,
+   "claim": "The four-week decline in the reward compound rate is a systematic drift toward monetising yield.",
+   "threshold": "CONTIGUOUS BRANCHES (the run #22 version failed on a gap): below 57.0% next week = the drift is systematic and the compound rate becomes a standing bearish participation indicator; 57.0% or above = it has stabilised and the four-week decline was a level shift rather than a trend",
+   "branches": [
+    {
+     "condition": "compound < 57.0%",
+     "reading": "systematic drift; standing bearish participation indicator"
+    },
+    {
+     "condition": "compound >= 57.0%",
+     "reading": "stabilised; the decline was a level shift, not a trend"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 24,
+   "measured_value": "62.05% (381 redelegate vs 233 claim), against a 57.0% cut - the highest of eleven readings and a reversal of four consecutive declines",
+   "resolution": "The 'stabilised' branch fires and the contiguous-branch rule introduced in run #23 does its job: this is the first of three consecutive attempts at this question to resolve on the data rather than on a specification defect. The four-week decline was a level shift, not a drift toward monetising yield, and the compound rate does NOT become a standing bearish indicator. The timing sharpens it: the reversal happened in the week the OTC pipeline delivered a record 536,459 EGLD, so the people already staking compounded harder while the supply arrived from somewhere else entirely."
+  },
+  {
+   "id": "stablecoin-base-contraction",
+   "registered_in_run": 23,
+   "claim": "The wrapped-dollar base contracting into a rising price is de-risking, not plumbing noise.",
+   "threshold": "a THIRD consecutive week of combined USDC+USDT contraction = the on-chain dollar base is a de-risking instrument and should be reported alongside USH; any week of net expansion = plumbing noise and the two-week run was redemption timing",
+   "branches": [
+    {
+     "condition": "third consecutive combined contraction",
+     "reading": "the dollar base is a de-risking instrument; promote it"
+    },
+    {
+     "condition": "net expansion",
+     "reading": "plumbing noise; drop it"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 24,
+   "measured_value": "USDC -1.65% (127,200 tokens) and USDT -2.39% - a third consecutive combined contraction, about $140K this week and $220K over the three",
+   "resolution": "The promotion branch fires. Three consecutive weeks of combined contraction, every one into a rising price, is not redemption timing; the on-chain dollar base is now reported as a de-risking instrument alongside USH. The contrast within the same week makes the point: USH MINTED +5.23% while the dollar base shrank - leverage up, cash base down, which is a specific and coherent picture rather than two unrelated plumbing moves."
+  },
+  {
+   "id": "wave4-restart",
+   "registered_in_run": 24,
+   "claim": "The OTC distribution programme is continuous - wave #3's delivery is followed by another feed rather than by a quiet period.",
+   "threshold": "UPbit tranche into the desks above ~200,000 next week = the programme is continuous and wave #4 has started; tranche below ~50,000 with desk inventory still under ~120,000 = wave #3 is complete and the pipeline goes quiet as it did for two weeks after run #17; 50,000-200,000 = a reduced feed, re-measure without concluding",
+   "branches": [
+    {
+     "condition": "UPbit tranche > 200,000",
+     "reading": "continuous programme; wave #4 under way and supply overhang is structural"
+    },
+    {
+     "condition": "tranche < 50,000 and desks < 120,000",
+     "reading": "wave #3 complete; the pipeline goes quiet"
+    },
+    {
+     "condition": "tranche 50,000-200,000",
+     "reading": "reduced feed; re-measure"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 25,
+   "measured_value": "UPbit tranche 372,000 EGLD (bar: >200,000); net one-way 401,353; desks 96,114 -> 56,596",
+   "resolution": "The continuous-programme branch fires. The feed did not stop after wave #3's record delivery: a fourth consecutive tranche above 290,000 arrived and the desks delivered 401,353 one-way on top of it. Waves #3 and #4 are best read as one programme, which netted as a single Aug 17 - Sep 14 window has delivered 1,336,721 EGLD. The registered reading, that the supply overhang is structural, stands. The new exchange-side scale adds a qualification: that overhang is about 2% of weekly CEX spot volume."
+  },
+  {
+   "id": "unidentified-bid-persistence",
+   "registered_in_run": 24,
+   "claim": "The bid that absorbed a record 536,459 EGLD delivery is real off-chain demand rather than a squeeze into thin order books.",
+   "threshold": "price holding above ~$4.20 next week with no new delivery = the bid is real and off-exchange, and the model needs an instrument it does not currently have; price below ~$3.90 = this week was a squeeze into thin books and the delivery was the whole story; $3.90-$4.20 = inconclusive, carry",
+   "branches": [
+    {
+     "condition": "price > $4.20",
+     "reading": "real off-chain demand; build an exchange-side instrument"
+    },
+    {
+     "condition": "price < $3.90",
+     "reading": "squeeze into thin books; the delivery was the story"
+    },
+    {
+     "condition": "$3.90-$4.20",
+     "reading": "inconclusive; carry the test"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "inconclusive",
+   "resolved_in_run": 25,
+   "measured_value": "EGLD $4.14 at the snapshot, inside the $3.90-$4.20 band; the 'no new delivery' condition also failed (401,353 delivered); intra-week CoinGecko daily high about $5.17",
+   "resolution": "The middle branch fires and the test cannot resolve, for two reasons. The price landed in the undefined band, and the premise failed: the test assumed a quiet pipeline and got another 400,000 EGLD delivery. The question is replaced rather than carried. The exchange-side instrument that run #24 said the model lacked now exists, and it shows the 'invisible bid' was mostly the ordinary market. Last week's record delivery was 2.1% of CEX spot volume. A new test on whether delivery moves price relative to BTC is registered below."
+  },
+  {
+   "id": "staked-ratio-downtrend",
+   "registered_in_run": 24,
+   "claim": "The falling staked ratio is a genuine downtrend in the security budget rather than unbonding-cycle noise.",
+   "threshold": "staked ratio below 46.80% within three weeks = a real downtrend that a rising price is not arresting, and it becomes a first-order network-health finding; back above 47.60% = unbonding-cycle noise around a flat base; 46.80-47.60% = still inside the band, carry",
+   "branches": [
+    {
+     "condition": "staked ratio < 46.80%",
+     "reading": "genuine downtrend in the security budget"
+    },
+    {
+     "condition": "staked ratio > 47.60%",
+     "reading": "unbonding-cycle noise; drop it"
+    },
+    {
+     "condition": "46.80-47.60%",
+     "reading": "inside the band; carry"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 25,
+   "measured_value": "staked ratio 46.55% in week 1 of 3 (bar: <46.80%); staked -156,538, delegation TVL +35,617, residual -192,155, new unDelegations 73,351 (from 208,125)",
+   "resolution": "The genuine-downtrend branch fires in its first week, and the security budget is at an archive low. Per the run #24 rule, here is the part of the registered reading the data contradicts. 'A rising price is not arresting it' has no test this week because the price fell. And the mechanism looks like matured exits from earlier weeks rather than a fresh wave: delegation TVL rose and new unDelegations fell by two-thirds. The level finding stands. Whether the downtrend continues is a separate question, registered below with a lower bar."
+  },
+  {
+   "id": "breadth-concentration",
+   "registered_in_run": 24,
+   "claim": "Ex-pipeline withdrawal breadth measures genuine dispersal rather than a handful of large wallets.",
+   "threshold": "ex-pipeline value above ~300,000 EGLD with the top two recipients taking less than 50% of it = genuine dispersal and the instrument stands as written; top two above 60% again = the instrument is tracking a few large wallets and a concentration-adjusted version replaces it; 50-60% = carry unchanged",
+   "branches": [
+    {
+     "condition": "top two < 50% of ex-pipeline value",
+     "reading": "genuine dispersal; instrument stands"
+    },
+    {
+     "condition": "top two > 60%",
+     "reading": "the instrument tracks a few wallets; replace it with a concentration-adjusted version"
+    },
+    {
+     "condition": "top two 50-60%",
+     "reading": "carry unchanged"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 25,
+   "measured_value": "ex-pipeline 397,124 EGLD across 47 recipients, top two 31.9% of value (bar: <50%)",
+   "resolution": "The genuine-dispersal branch fires on both terms: value above 300,000 and the top two under half of it. The instrument stands as written and no concentration-adjusted replacement is needed. The largest recipient is again the Binance hot-funded unlabelled whale, and at 17% of value it does not dominate."
+  },
+  {
+   "id": "dollar-base-fourth-contraction",
+   "registered_in_run": 24,
+   "claim": "The wrapped-dollar base is a leading de-risking signal that belongs in the executive summary each week.",
+   "threshold": "a FOURTH consecutive combined USDC+USDT contraction = a leading de-risking signal, promote it to the executive summary permanently; any week of combined expansion = the three-week run was a redemption cycle and it returns to the DeFi section",
+   "branches": [
+    {
+     "condition": "fourth consecutive combined contraction",
+     "reading": "leading de-risking signal; permanent executive-summary line"
+    },
+    {
+     "condition": "combined expansion",
+     "reading": "redemption cycle; demote to the DeFi section"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "against",
+   "resolved_in_run": 25,
+   "measured_value": "combined USDC+USDT +1.71% (USDC +2.73%, USDT -12.81%)",
+   "resolution": "The expansion branch fires, against the claim. Three weeks of contraction was a redemption cycle, not a leading de-risking signal, and the dollar base returns to the DeFi section. Run #24 promoted it after three observations, and the promotion is withdrawn after one more, the same pattern run #24 itself withdrew on USH. Within the week the two stablecoins diverged sharply (USDT -12.8%, USDC +2.7%), so a combined series hides more than it shows."
+  },
+  {
+   "id": "jexchange-address-live",
+   "registered_in_run": 24,
+   "claim": "The re-derived JEXchange aggregator is the live contract and the four-run data gap was an address problem, not a halted protocol.",
+   "threshold": "the re-derived router at erd1qqqqqqqqqqqq... reporting more than ~1,000 transfers next week = the address is correct and JEXchange is restored to the breakdown as an active venue; zero or near-zero = the fees-contract caller trace found a transient contract and the derivation must be redone from a different anchor",
+   "branches": [
+    {
+     "condition": "re-derived router > 1,000 transfers/week",
+     "reading": "address correct; JEXchange restored as an active venue"
+    },
+    {
+     "condition": "near zero",
+     "reading": "transient contract; re-derive from a different anchor"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 25,
+   "measured_value": "re-derived router 9,968 transfers in 7 days (bar: >1,000); routers 2-5 at 3,680, 2,927, 2,110, 882; old aggregator 0",
+   "resolution": "Address correct: the four-run data gap was a stale identifier, not a halted protocol. The router set is now in the collector and known-addresses."
+  },
+  {
+   "id": "mex-incident-recovery",
+   "registered_in_run": 25,
+   "claim": "Hatom's MEX money market incident is resolved on the timeline and terms Hatom stated: markets back by Wednesday, no user losses, no bad debt.",
+   "threshold": "at run #26: MEX market and the MEX/EGLD, MEX/USH, MEX/USDC pools resumed AND no bad debt or user loss disclosed = recovery as stated; resumed BUT a loss or bad debt disclosed = contained, not costless; any of them still paused = the stated timeline slipped",
+   "branches": [
+    {
+     "condition": "all resumed, no loss or bad debt disclosed",
+     "reading": "recovery as stated"
+    },
+    {
+     "condition": "resumed, loss or bad debt disclosed",
+     "reading": "contained, not costless"
+    },
+    {
+     "condition": "any still paused at run #26",
+     "reading": "timeline slipped"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 26,
+   "measured_value": "MEX/WEGLD, MEX/USH, MEX/USDC resumed 2026-09-17 14:23 UTC (router owner removeFromPauseWhitelist x3 then resume); Hatom EGLD money market 28,418 -> 112,295 EGLD; HMEX -56%; no loss or bad debt disclosed; incident report not yet published",
+   "resolution": "The 'all resumed, no loss disclosed' branch fires: recovery as stated. The data contradicts part of the stated terms, and it should be recorded (run #24 rule). The resume came on Thursday Sep 17, a day after the stated Wednesday. The branch did not fire on that alone because the test was scored at run #26. The unwind also relied on something the statement did not mention: the DEX admin whitelisted a Hatom-deployed recovery contract so it could sell 270B MEX of seized collateral into pools that other LPs could not trade or exit. 'No losses to users' is Hatom's claim, and without its report there is no chain evidence against it. Any LP impact depends on counterfactual prices."
+  },
+  {
+   "id": "delivery-price-relevance",
+   "registered_in_run": 25,
+   "claim": "The OTC pipeline's delivery is large enough to move EGLD's price relative to the market, despite being ~2% of CEX spot volume.",
+   "threshold": "next week, with net one-way delivery above 300,000 EGLD: EGLD underperforming BTC by more than 5pp = delivery is price-relevant; EGLD within 5pp of BTC or outperforming = delivery is absorbed by ordinary turnover and is not a price signal on its own; delivery under 300,000 = not evaluable, re-register",
+   "branches": [
+    {
+     "condition": "delivery > 300,000 and EGLD - BTC < -5pp",
+     "reading": "price-relevant supply"
+    },
+    {
+     "condition": "delivery > 300,000 and EGLD - BTC >= -5pp",
+     "reading": "absorbed by turnover; not a standalone price signal"
+    },
+    {
+     "condition": "delivery <= 300,000",
+     "reading": "not evaluable; re-register"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "inconclusive",
+   "resolved_in_run": 26,
+   "measured_value": "net one-way 64,665 EGLD (bar: >300,000); EGLD - BTC = -6.29pp",
+   "resolution": "The 'not evaluable' branch fires: delivery fell to 64,665, far below the 300,000 bar, so the test cannot say whether delivery moves price. EGLD still lagged BTC by 6.3pp in a week with almost no delivery. That is weak evidence against the pipeline being the main source of EGLD's relative weakness, though the halt confounds it. Re-registered for the first full week after the chain restarts."
+  },
+  {
+   "id": "compound-regime",
+   "registered_in_run": 25,
+   "claim": "The compound rate's fall below 50% is a switch to taking yield in cash, not a one-week reaction to the price reversal.",
+   "threshold": "next week's function-level compound rate below 52% = a regime switch; 55% or above = a one-week reaction; 52-55% = carry without concluding",
+   "branches": [
+    {
+     "condition": "compound < 52%",
+     "reading": "regime switch to cash yield"
+    },
+    {
+     "condition": "compound >= 55%",
+     "reading": "one-week reaction"
+    },
+    {
+     "condition": "52% <= compound < 55%",
+     "reading": "carry"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "against",
+   "resolved_in_run": 26,
+   "measured_value": "compound 62.68% (304 vs 181), 8 of 8 providers, pre-halt window",
+   "resolution": "The '>= 55%' branch fires, against the claim: the fall below 50% was a one-week reaction to the price reversal, not a switch to taking yield in cash. The regime-shift candidate is rejected under the two-week rule."
+  },
+  {
+   "id": "halt-recovery-clean",
+   "registered_in_run": 26,
+   "claim": "MultiversX's targeted recovery removes the exploit's invalid balances without reverting legitimate pre-halt history.",
+   "threshold": "at the first snapshot after block production resumes: attacker wallet + contract + 12 fan-out wallets hold < 1,000 EGLD combined AND the pre-halt OTC desk, Binance custody and Hatom EGLD-market balances match this snapshot within 1% = clean targeted recovery; invalid balances gone but legitimate balances changed by > 1% = broader rollback; invalid balances still present = recovery incomplete; chain still halted at run #27 = extended outage",
+   "branches": [
+    {
+     "condition": "invalid balances < 1,000 EGLD and legitimate balances within 1%",
+     "reading": "clean targeted recovery"
+    },
+    {
+     "condition": "invalid balances gone, legitimate balances moved > 1%",
+     "reading": "broader rollback than stated"
+    },
+    {
+     "condition": "invalid balances still present after restart",
+     "reading": "recovery incomplete"
+    },
+    {
+     "condition": "no block produced by run #27",
+     "reading": "extended outage"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "against",
+   "resolved_in_run": 27,
+   "measured_value": "invalid balances 2.55 EGLD across attacker, contract and 12 fan-out wallets (bar < 1,000); desks 46,637 vs 46,637 (0.0%); Binance custody 3,493,535 vs 3,493,535 (0.0%); Hatom EGLD market 125,737 vs 112,295 (+12.0%)",
+   "resolution": "The 'broader rollback than stated' branch fires, against the claim of a targeted recovery that preserves finalized history. The invalid balances are gone, but they were removed by rolling every shard back to Sep 19 06:37:45, and 1,597 non-exploit transactions from the rolled-back hour were never re-executed. The data contradicts one part of the branch as written (run #24 rule): the only legitimate balance that moved by more than 1%, Hatom's EGLD market, moved through ordinary post-restart deposits, not through the rollback. The desks and Binance custody match to the EGLD. The branch fires on the recovery method, which the test's threshold was a proxy for; the threshold alone would have read it for the wrong reason."
+  },
+  {
+   "id": "staked-ratio-floor",
+   "registered_in_run": 25,
+   "claim": "Exits from staking continue beyond the queue that matured this week.",
+   "threshold": "staked ratio below 46.30% by run #27 = exits continuing; 46.30-46.80% = settled at a lower level; above 46.80% = this week's drop was one matured queue",
+   "branches": [
+    {
+     "condition": "ratio < 46.30%",
+     "reading": "exits continuing"
+    },
+    {
+     "condition": "46.30% <= ratio <= 46.80%",
+     "reading": "settled lower"
+    },
+    {
+     "condition": "ratio > 46.80%",
+     "reading": "one matured queue"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "against",
+   "resolved_in_run": 27,
+   "measured_value": "staked ratio 46.48% at run #27 (band 46.30-46.80%)",
+   "resolution": "The 'settled lower' branch fires, against 'exits continuing'. Caveat recorded: the ratio was frozen for five of the seven days, and unDelegations ran at a ~117,307/week pace in the live days. The pace is registered separately (post-restart-exit-wave) rather than stretched into this test."
+  },
+  {
+   "id": "fourth-deregistration",
+   "registered_in_run": 23,
+   "claim": "Operator deregistration is a trend in the MultiversX validator set, not three idiosyncratic business decisions.",
+   "threshold": "a FOURTH provider reaching zero locked stake while retaining attached delegators within four weeks = operator attrition is a trend and the delegation market is losing its long tail; none in four weeks = the three known cases are idiosyncratic",
+   "branches": [
+    {
+     "condition": "a fourth provider hits zero locked stake with delegators still attached within 4 weeks",
+     "reading": "operator attrition is a trend; the long tail is leaving"
+    },
+    {
+     "condition": "none within 4 weeks",
+     "reading": "the three are idiosyncratic business decisions, not a market signal"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "against",
+   "resolved_in_run": 27,
+   "measured_value": "week 4 of 4 on the TRANSITION basis: zero transitions; join on contract address, 100% match",
+   "resolution": "The 'none within 4 weeks' branch fires: the three known deregistrations are idiosyncratic business decisions, not a trend in the validator set."
+  },
+  {
+   "id": "post-restart-exit-wave",
+   "registered_in_run": 27,
+   "claim": "The restart triggered an exit wave from delegation, not a one-off burst.",
+   "threshold": "unDelegated EGLD in run #28's full 7-day live window: > 150,000 = exit wave continuing; 90,000-150,000 = elevated, no conclusion; < 90,000 = back to the pre-halt 73-84K range, a one-off burst",
+   "branches": [
+    {
+     "condition": "> 150,000 EGLD unDelegated",
+     "reading": "exit wave"
+    },
+    {
+     "condition": "90,000-150,000",
+     "reading": "elevated, no conclusion"
+    },
+    {
+     "condition": "< 90,000",
+     "reading": "one-off burst"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "against",
+   "resolved_in_run": 28,
+   "measured_value": "59,094 EGLD unDelegated by 282 wallets over the full 7-day live window Sep 28 - Oct 5 (bar < 90,000)",
+   "resolution": "The '< 90,000 = one-off burst' branch fires, against the claim that the restart triggered an exit wave. Last week's ~117K/week pace was a burst concentrated in the first hours after restart (one wallet alone queued 26,664). What the burst did next is measured: its largest leg was withdrawn, sold on chain and bridged out, so the burst was real exit supply even though it did not persist."
+  },
+  {
+   "id": "upbit-premium-decay",
+   "registered_in_run": 28,
+   "claim": "The Upbit premium is fading Korean demand, not blocked arbitrage: it keeps closing while UPbit deposits stay shut.",
+   "threshold": "Upbit-Binance premium at run #29 with UPbit EGLD deposits still closed: < 5% = demand faded (premium closed without arbitrage); 5-15% = no conclusion; > 15% = premium re-widened, demand persists; UPbit deposits reopened before run #29 = not evaluable (korea-premium-arbitrage takes over)",
+   "branches": [
+    {
+     "condition": "deposits closed and premium < 5%",
+     "reading": "demand faded"
+    },
+    {
+     "condition": "deposits closed and premium 5-15%",
+     "reading": "no conclusion"
+    },
+    {
+     "condition": "deposits closed and premium > 15%",
+     "reading": "demand persists"
+    },
+    {
+     "condition": "UPbit deposits reopened before run #29",
+     "reading": "not evaluable"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "against",
+   "resolved_in_run": 29,
+   "measured_value": "premium 15.44% (Upbit $4.56 vs Binance $3.95), UPbit EGLD deposits closed (hot wallet: one 0.0001 EGLD dust receive, one 14,000 send to its own OTC desk)",
+   "resolution": "Above the 15% line: the premium re-widened from 11.7% rather than decaying to < 5%, so the claim that it is fading Korean demand fails. It is the exchange price move: Binance fell 14% while Upbit (KRW) held, which widens the gap without any EGLD reaching Korea. korea-premium-arbitrage stays open."
+  },
+  {
+   "id": "binance-deposit-persistence",
+   "registered_in_run": 29,
+   "claim": "The Binance.com deposit surge is the unstaked-EGLD overhang reaching a CEX and continues, not a one-day reopening artifact.",
+   "threshold": "At run #30, Binance.com hot-wallet value-bearing deposits minus withdrawals per day of window: > +10,000 EGLD/day = overhang still arriving; -5,000 to +10,000 = no conclusion; < -5,000 EGLD/day = withdrawals dominate, the surge was the reopening",
+   "branches": [
+    {
+     "condition": "> +10,000 EGLD/day net",
+     "reading": "overhang still arriving"
+    },
+    {
+     "condition": "-5,000 to +10,000",
+     "reading": "no conclusion"
+    },
+    {
+     "condition": "< -5,000 EGLD/day",
+     "reading": "reopening artifact"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 30,
+   "measured_value": "window 2.7 days: deposits 106,259, customer withdrawals 52,072 (excluding the 161,137 internal hot -> custody send), net +54,188 = +19,776 EGLD/day; per day 10-09 +5,843, 10-10 +22,592, 10-11 +14,200, 10-12 -144,902 (raw, Oct 12 includes the custody send)",
+   "resolution": "Deposits exceeded customer withdrawals on every full day since the reopening, by more than the +10,000/day line over the window. The raw hot-wallet figure (Oct 12: -145K) is the internal custody top-up, which the test's 'customer flow' reading must exclude. Caveat: the largest single deposit (15,179) was an arbitrage leg from Gate.io, so part of the inflow is cross-venue churn rather than holders selling."
+  },
+  {
+   "id": "exit-route-cex",
+   "registered_in_run": 29,
+   "claim": "With a CEX deposit rail open, unstaking exits go to the exchange, not through the DEX and bridge.",
+   "threshold": "At run #30, among withdraw calls > 3,000 EGLD in the window whose proceeds can be traced: > 50% of EGLD to a CEX deposit = CEX route dominant; < 25% = the DEX/bridge route persists despite the open rail; USDC burn in the window > 50,000 = bridge route active",
+   "branches": [
+    {
+     "condition": "> 50% traced to CEX deposits",
+     "reading": "CEX route dominant"
+    },
+    {
+     "condition": "< 25% to CEX",
+     "reading": "DEX/bridge persists"
+    },
+    {
+     "condition": "25-50%",
+     "reading": "mixed"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "inconclusive",
+   "resolved_in_run": 30,
+   "measured_value": "3 withdraw calls > 3,000 EGLD: internal 3,027 (Crypto.com sweep), re-delegated 3,833, held 4,892, to CEX 0, to DEX/bridge 0; USDC burn 46,302 (< 50,000)",
+   "resolution": "Neither branch is met in substance: 0% went to a CEX, but nothing went through the DEX or bridge either. The population of large exits was near zero this window, so the claim was not tested. Binance's 320,002 EGLD unDelegate is an exchange's own stake, not a delegator exit, and is tested separately."
+  },
+  {
+   "id": "unknown-whale-i-is-exchange",
+   "registered_in_run": 26,
+   "claim": "Unknown Whale I (erd1vd76pwhl...q53m3z0) is an exchange hot wallet, not an OTC operator's inventory.",
+   "threshold": "by run #28: its inbound shows > 500 distinct senders in a 7-day window OR an exchange publicly identifies it = exchange hot wallet (relabel and re-attribute the hub history); < 50 distinct senders = operator inventory stands; 50-500 = no conclusion, re-measure",
+   "branches": [
+    {
+     "condition": "> 500 distinct senders in 7 days, or public identification",
+     "reading": "exchange hot wallet"
+    },
+    {
+     "condition": "< 50 distinct senders in 7 days",
+     "reading": "operator inventory"
+    },
+    {
+     "condition": "50-500 distinct senders",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "against",
+   "resolved_in_run": 30,
+   "measured_value": "run #30: 0 inbound txs and 0 distinct senders in the window, with Binance.com, Coinbase, Bybit and Gate.io all moving EGLD both ways",
+   "resolution": "Past its run #28 deadline, which was extended only because exchange rails were closed. With four major venues open it received nothing: < 50 distinct senders, so the operator-inventory reading stands and the hub history is not re-attributed."
+  },
+  {
+   "id": "otc-pipeline-resumption",
+   "registered_in_run": 28,
+   "claim": "The OTC programme resumes once its feeder and delivery venues reopen, rather than having ended with the halt.",
+   "threshold": "desk gross outbound in any single weekly window through run #31: > 100,000 EGLD = resumed; 20,000-100,000 = partial, no conclusion; < 20,000 in every week through run #31 with UPbit deposits open for at least two of those weeks = programme ended; UPbit still closed at run #31 = not evaluable",
+   "branches": [
+    {
+     "condition": "> 100,000 EGLD gross desk outbound in a week by run #31",
+     "reading": "resumed"
+    },
+    {
+     "condition": "20,000-100,000",
+     "reading": "partial, no conclusion"
+    },
+    {
+     "condition": "< 20,000 every week, UPbit open >= 2 weeks",
+     "reading": "programme ended"
+    },
+    {
+     "condition": "UPbit closed through run #31",
+     "reading": "not evaluable"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "inconclusive",
+   "resolved_in_run": 31,
+   "measured_value": "runs #28-#31: desk gross 0 / 5,745 / 1,604 / 0 EGLD (all < 20,000); UPbit withdrawals never reopened (its hot wallet had no EGLD flow this window, 1 send since restart, to its own OTC desk)",
+   "resolution": "Not evaluable by the test's own branch: UPbit was still closed at run #31. Every window stayed under the 20,000 partial line, but the programme's feed (UPbit -> desk) cannot run while UPbit's rail is shut, so 'programme ended' cannot be separated from 'programme blocked'. Re-register only if UPbit reopens."
+  },
+  {
+   "id": "reopening-supply-overhang",
+   "registered_in_run": 31,
+   "claim": "The post-reopening decline is pent-up supply from the halt weeks reaching exchanges, not a market-wide move.",
+   "threshold": "Over the next full 7-day window (run #32): tracked exchanges net inflow > +25,000 EGLD (ex cross-venue wallets) AND EGLD - BTC < -3pp = overhang persists; net outflow AND EGLD - BTC > 0 = overhang cleared; otherwise no conclusion",
+   "branches": [
+    {
+     "condition": "net inflow > 25K and EGLD-BTC < -3pp",
+     "reading": "overhang persists"
+    },
+    {
+     "condition": "net outflow and EGLD-BTC > 0",
+     "reading": "overhang cleared"
+    },
+    {
+     "condition": "otherwise",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 32,
+   "measured_value": "7-day rails Oct 12 15:05 -> Oct 19 (7.0 days): net +54,201 EGLD raw, +34,049 ex cross-venue wallets; EGLD -5.77% vs BTC -0.63% (-5.1pp). Balance basis ex cross-venue about +20,061.",
+   "resolution": "Branch 'persists': both conditions met on the rail measure the test was written for. Caveat stated up front: on the balance basis the inflow is about +20,061, under the 25,000 line, so the margin is thin; and in the last 4.2 days of the week the price impact faded (EGLD +0.4pp vs BTC) although the inflow pace did not. The halt-weeks overhang reached exchanges during the first week after reopening; whether it is finished is a separate test (overhang-absorbed)."
+  },
+  {
+   "id": "mega-whale-coinbase-leg",
+   "registered_in_run": 30,
+   "claim": "The Mega Whale's +120,172 EGLD is a Coinbase-intermediated transfer from Unknown Whale B, not a new buyer.",
+   "threshold": "By run #32: Whale B's balance falls by >= 50,000 more while the Mega Whale rises by a similar amount through the Coinbase routing wallet = bilateral OTC pattern confirmed; the Mega Whale receives >= 50,000 via Coinbase with no matching Whale B deposit = independent buying; neither = no conclusion",
+   "branches": [
+    {
+     "condition": "matched Whale B -> Coinbase -> Mega Whale legs",
+     "reading": "bilateral OTC"
+    },
+    {
+     "condition": "Mega Whale inflow without a Whale B leg",
+     "reading": "independent buying"
+    },
+    {
+     "condition": "neither",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "inconclusive",
+   "resolved_in_run": 32,
+   "measured_value": "by run #32: Whale B 181,822 (+8,628, a Coinbase withdrawal, not a deposit); Mega Whale 1,219,231 (unchanged); routing wallet idle",
+   "resolution": "Neither branch: Whale B did not fall further and the Mega Whale received nothing. Whale B instead pulled 8,628 back from Coinbase. The run #30 leg stays a single observation; no bilateral pattern and no independent buying."
+  },
+  {
+   "id": "binance-undelegation-destination",
+   "registered_in_run": 30,
+   "claim": "Binance's 320,002 EGLD unDelegate (Oct 12) is a re-allocation into its staking custody, not supply for sale.",
+   "threshold": "At the first run after the unbond matures (~Oct 21; run #31 or #32): of the EGLD withdrawn by erd1r3w62vq..., > 70% reaching Binance Staking custody or re-delegated = re-allocation; > 30% reaching the Binance.com hot wallet and custody not up by at least that much = supply; otherwise no conclusion. Not withdrawn by run #32 = not evaluable",
+   "branches": [
+    {
+     "condition": "> 70% to custody or re-delegated",
+     "reading": "re-allocation"
+    },
+    {
+     "condition": "> 30% to hot wallet, custody not up",
+     "reading": "supply"
+    },
+    {
+     "condition": "otherwise",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 33,
+   "measured_value": "run #33: withdraw Oct 22 09:15 UTC by erd1r3w62vq...; 320,000 of 320,000 EGLD (100%) sent to Binance Staking custody erd1rf4hv70... at Oct 22 09:17; 0 to the Binance.com hot wallet; custody balance 3,974,671 at the trace.",
+   "resolution": "Branch 're-allocation': > 70% reached Binance Staking custody. The unbond was a move from delegation into custody, not supply for sale. It is not (yet) re-delegated, so the staked ratio will show a ~1pp step down at the next read; that step is a custody choice, not an exit to market. Follow-up test registered: binance-custody-hold."
+  },
+  {
+   "id": "overhang-absorbed",
+   "registered_in_run": 32,
+   "claim": "The halt-weeks supply overhang has been absorbed: the post-reopening inflow to exchanges is ending and EGLD stops underperforming BTC.",
+   "threshold": "Over the next 7-day rail window (run #33, start after this run's rail pass): tracked exchanges net < +10,000 EGLD ex cross-venue wallets AND EGLD - BTC >= -1pp = absorbed; net > +25,000 AND EGLD - BTC < -3pp = still being distributed; otherwise no conclusion",
+   "branches": [
+    {
+     "condition": "net < +10K ex cross-venue and EGLD-BTC >= -1pp",
+     "reading": "absorbed"
+    },
+    {
+     "condition": "net > +25K and EGLD-BTC < -3pp",
+     "reading": "still distributing"
+    },
+    {
+     "condition": "otherwise",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "inconclusive",
+   "resolved_in_run": 34,
+   "measured_value": "run #34 fixed window 2026-10-19 14:40 UTC -> 2026-10-26 14:40 UTC: rails net -16,335 EGLD raw, -15,453 ex cross-venue wallets (deposits 243,235, withdrawals 259,570); EGLD -10.2% vs BTC -2.4% = -7.9pp.",
+   "resolution": "Branch 'otherwise / no conclusion': the flow leg passed (net -15,453 < +10,000) but the price leg failed (-7.9pp < -1pp); 'still distributing' also fails (net not > +25,000). The halt-weeks inflow did end, but EGLD fell anyway: the selling came from EGLD already on exchanges (and from Korea-closed liquidity elsewhere), not from new deposits. Follow-up registered: outflow-bottom."
+  },
+  {
+   "id": "ninjastaking-exit-destination",
+   "registered_in_run": 31,
+   "claim": "The 26,699 EGLD ninjastaking unDelegate (erd1me5hmqt5qg...) is a sale, not a provider rotation.",
+   "threshold": "Within 3 days of the withdraw (unbonds ~Oct 23): > 50% reaching a labelled exchange (one hop allowed) = sale; > 50% re-delegated = rotation; otherwise no conclusion",
+   "branches": [
+    {
+     "condition": "> 50% to exchange",
+     "reading": "sale"
+    },
+    {
+     "condition": "> 50% re-delegated",
+     "reading": "rotation"
+    },
+    {
+     "condition": "otherwise",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "against",
+   "resolved_in_run": 34,
+   "measured_value": "run #34: withdraw 2026-10-23 19:54 UTC (26,699 EGLD); 15,000 (56%) delegated back to ninjastaking at 2026-10-24 05:23 UTC; 0 to a labelled exchange; the rest swapped via xExchange/XOXNO into USDC/USDT supplied on Hatom (with EGLD borrowed against it).",
+   "resolution": "Branch 'rotation' (> 50% re-delegated): the claim that the unDelegate was a sale is contradicted. The wallet re-delegated to the same provider, so the 'exit' was a partial de-risking into stablecoins, executed on-chain through Hatom rather than on an exchange."
+  },
+  {
+   "id": "korea-premium-arbitrage",
+   "registered_in_run": 27,
+   "claim": "The Upbit premium is blocked arbitrage, not Korean demand: it closes once EGLD deposits reopen.",
+   "threshold": "first run in which UPbit's hot wallet receives EGLD deposits from >= 20 distinct senders in the window: Upbit-Binance premium < 5% = blocked arbitrage; 5-15% = no conclusion, re-measure next run; > 15% = premium is demand, not blocked arbitrage; deposits still closed at run #29 = not evaluable, retire",
+   "branches": [
+    {
+     "condition": "deposits open and premium < 5%",
+     "reading": "blocked arbitrage"
+    },
+    {
+     "condition": "deposits open and premium 5-15%",
+     "reading": "no conclusion, re-measure"
+    },
+    {
+     "condition": "deposits open and premium > 15%",
+     "reading": "Korean demand, not arbitrage"
+    },
+    {
+     "condition": "deposits still closed at run #29",
+     "reading": "not evaluable, retire"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "inconclusive",
+   "resolved_in_run": 34,
+   "measured_value": "run #34: UPbit received 0 EGLD deposits in the window (0 since run #27 above dust in the window); premium 20.6%. Upbit extended its caution review to Nov 16-20.",
+   "resolution": "Branch 'deposits still closed at run #29 = not evaluable, retire': UPbit deposits never reopened. Retired and replaced by upbit-premium-on-decision, which is tied to Upbit's announced decision date."
+  },
+  {
+   "id": "delivery-price-relevance-2",
+   "registered_in_run": 26,
+   "claim": "Once transfers reopen, OTC delivery is large enough to move EGLD relative to BTC.",
+   "threshold": "in the first full week after exchange EGLD transfers reopen, with net one-way delivery > 300,000: EGLD - BTC < -5pp = price-relevant; >= -5pp = absorbed; delivery <= 300,000 = not evaluable",
+   "branches": [
+    {
+     "condition": "delivery > 300,000 and EGLD - BTC < -5pp",
+     "reading": "price-relevant supply"
+    },
+    {
+     "condition": "delivery > 300,000 and EGLD - BTC >= -5pp",
+     "reading": "absorbed by turnover"
+    },
+    {
+     "condition": "delivery <= 300,000",
+     "reading": "not evaluable"
+    }
+   ],
+   "status": "open",
+   "outcome": null,
+   "resolved_in_run": null,
+   "measured_value": "run #41: desks returned 53,373 to Upbit rather than delivering; not evaluable.",
+   "resolution": null
+  },
+  {
+   "id": "binance-custody-hold",
+   "registered_in_run": 33,
+   "claim": "The 320,000 EGLD Binance returned to its staking custody stays off the market.",
+   "threshold": "By run #35, measured on Binance Staking custody erd1rf4hv70...: > 70% of the 320,000 re-delegated = re-stake; < 50,000 sent to the Binance.com hot wallet and the rest held = held; > 100,000 sent to the hot wallet = supply; otherwise no conclusion",
+   "branches": [
+    {
+     "condition": "> 70% re-delegated",
+     "reading": "re-stake"
+    },
+    {
+     "condition": "< 50K to hot wallet, rest held",
+     "reading": "held"
+    },
+    {
+     "condition": "> 100K to hot wallet",
+     "reading": "supply"
+    },
+    {
+     "condition": "otherwise",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 35,
+   "measured_value": "custody 4,284,611; 0 outbound txs, 0 to the hot wallet, 0 re-delegated since Oct 22",
+   "resolution": "'Held' branch fired. The custody also received 309,906 from the hot wallet on Oct 29, which is outside the test but raises the idle balance."
+  },
+  {
+   "id": "upbit-premium-on-decision",
+   "registered_in_run": 34,
+   "claim": "The Upbit premium is a closed-venue premium: it collapses once Upbit decides (delisting or reopened deposits).",
+   "threshold": "At the first run after Upbit's announced decision (Nov 16-20): if Upbit delists EGLD or reopens deposits, Upbit-Binance premium < 5% = closed-venue premium; > 10% = Korean demand premium; 5-10% = no conclusion; caution extended again with deposits closed = re-date the test once RE-DATED ONCE (run #38): Upbit extended the caution to Dec 14-18; evaluate at the first run after that decision. A further extension withdraws the test.",
+   "branches": [
+    {
+     "condition": "decision taken and premium < 5%",
+     "reading": "closed-venue premium"
+    },
+    {
+     "condition": "decision taken and premium > 10%",
+     "reading": "Korean demand"
+    },
+    {
+     "condition": "decision taken and premium 5-10%",
+     "reading": "no conclusion"
+    },
+    {
+     "condition": "caution extended again, deposits closed",
+     "reading": "re-date once"
+    }
+   ],
+   "status": "open",
+   "outcome": null,
+   "resolved_in_run": null,
+   "measured_value": "run #41: review window Dec 14-18 open at collection, no decision published; premium 56%.",
+   "resolution": null
+  },
+  {
+   "id": "outflow-bottom",
+   "registered_in_run": 34,
+   "claim": "With exchange inflow over, EGLD stops underperforming BTC.",
+   "threshold": "Over run #35's window (balance basis ex internal moves, cross-venue wallets out): tracked exchanges net <= 0 AND EGLD - BTC >= 0pp = bottoming; net > +10,000 AND EGLD - BTC < -2pp = renewed distribution; otherwise no conclusion",
+   "branches": [
+    {
+     "condition": "net <= 0 and EGLD-BTC >= 0pp",
+     "reading": "bottoming"
+    },
+    {
+     "condition": "net > +10K and EGLD-BTC < -2pp",
+     "reading": "renewed distribution"
+    },
+    {
+     "condition": "otherwise",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 35,
+   "measured_value": "net -205,817 EGLD; EGLD +3.66% vs BTC -3.55% = +7.2pp",
+   "resolution": "Bottoming branch fired: exchanges net <= 0 and EGLD ahead of BTC. Caveats: 99% of the outflow is KuCoin and MEXC (one-off backlogs, not a trend), and the Binance internal move was inside the tracked set so it nets out. One window."
+  },
+  {
+   "id": "kucoin-backlog-decay",
+   "registered_in_run": 35,
+   "claim": "KuCoin's outflow is a backlog release that decays.",
+   "threshold": "KuCoin wallet net flow over run #36's window (balance basis): net outflow < 20,000 = decayed; > 50,000 = continuing; otherwise no conclusion",
+   "branches": [
+    {
+     "condition": "outflow < 20K",
+     "reading": "backlog exhausted"
+    },
+    {
+     "condition": "outflow > 50K",
+     "reading": "open rail with ongoing sellers"
+    },
+    {
+     "condition": "otherwise",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "inconclusive",
+   "resolved_in_run": 36,
+   "measured_value": "KuCoin balance -40,396 (55,768 -> 15,372); one 32,000 withdrawal to erd15ku2r2j6, ex that -8,396",
+   "resolution": "Middle branch (20K-50K): no conclusion on the registered rule. The trace explains why: the 'backlog' was one wallet's 168K round trip, not many sellers; ex that wallet the daily outflow fell under 400 EGLD. The premise of the test was wrong, not just the size."
+  },
+  {
+   "id": "bottom-confirms",
+   "registered_in_run": 35,
+   "claim": "The bottoming read holds in the next window.",
+   "threshold": "Over run #36's window: tracked exchanges net <= +10,000 ex internal moves AND EGLD - BTC >= -2pp = confirms; net > +10,000 AND EGLD - BTC < -2pp = failed; otherwise no conclusion",
+   "branches": [
+    {
+     "condition": "net <= +10K and EGLD-BTC >= -2pp",
+     "reading": "confirms"
+    },
+    {
+     "condition": "net > +10K and EGLD-BTC < -2pp",
+     "reading": "failed"
+    },
+    {
+     "condition": "otherwise",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "inconclusive",
+   "resolved_in_run": 36,
+   "measured_value": "net -86,702 EGLD; EGLD -11.47% vs BTC -3.35% = -8.1pp",
+   "resolution": "Neither branch: exchanges kept losing EGLD (bottom side) but EGLD lagged BTC by 8.1pp (failed side). Exchange outflow did not predict price this window, with Binance's rail shut."
+  },
+  {
+   "id": "binance-rail-reopens",
+   "registered_in_run": 36,
+   "claim": "Binance's dark native EGLD rail is a temporary pause, not a withdrawal of support.",
+   "threshold": "Over run #37's window: any Binance-labelled wallet (or a newly identified Binance deposit address) receives >= 5,000 EGLD in value-bearing customer deposits = reopened; 0 = still dark; otherwise no conclusion",
+   "branches": [
+    {
+     "condition": "deposits >= 5,000",
+     "reading": "reopened"
+    },
+    {
+     "condition": "deposits == 0",
+     "reading": "still dark"
+    },
+    {
+     "condition": "otherwise",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 37,
+   "measured_value": "174,725 EGLD of customer deposits (396 sweeps, 283 addresses) at a newly identified Binance hot wallet; old wallet still 0",
+   "resolution": "Reopened (deposits >= 5,000). The rail came back on a new wallet, erd1ts0g6r0h, first active Nov 9 18:29 UTC; it was dark for 10.8 days. The clause about a newly identified address is what caught it: every wallet tracked last week still shows zero customer flow."
+  },
+  {
+   "id": "kucoin-whale-holds",
+   "registered_in_run": 36,
+   "claim": "erd15ku2r2j6 withdrew to hold, not to sell elsewhere.",
+   "threshold": "At run #37: balance >= 150,000 and no transfer >= 10,000 to any exchange-labelled wallet = holder; >= 50,000 sent to exchanges = seller; otherwise no conclusion",
+   "branches": [
+    {
+     "condition": "balance >= 150K, no CEX send >= 10K",
+     "reading": "holder"
+    },
+    {
+     "condition": ">= 50K to exchanges",
+     "reading": "seller"
+    },
+    {
+     "condition": "otherwise",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 37,
+   "measured_value": "balance 168,358; outbound 0; to exchanges 0",
+   "resolution": "Holder (balance >= 150,000, no exchange send). No outbound transaction of any kind through a week in which EGLD fell 14%."
+  },
+  {
+   "id": "binance-backlog-fades",
+   "registered_in_run": 37,
+   "claim": "The first week's net withdrawal at Binance's new hot wallet was a backlog from the 10.8-day pause, not a standing exit.",
+   "threshold": "Over run #38's window, customer flow at erd1ts0g6r0h (plus any further Binance hot wallet): withdrawals < 120,000 EGLD AND net withdrawal < 15,000 = backlog faded; withdrawals > 180,000 OR net withdrawal > 40,000 = standing exit; otherwise no conclusion. Run #37: 204,493 out, 29,768 net.",
+   "branches": [
+    {
+     "condition": "withdrawals < 120K and net < 15K",
+     "reading": "backlog faded"
+    },
+    {
+     "condition": "withdrawals > 180K or net > 40K",
+     "reading": "standing exit"
+    },
+    {
+     "condition": "otherwise",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "against",
+   "resolved_in_run": 38,
+   "measured_value": "205,572 withdrawn, 101,013 deposited, net 104,559 (hot wallet 2, internal Binance legs excluded)",
+   "resolution": "Standing exit (withdrawals > 180,000 and net > 40,000). Withdrawals held at last week's size while deposits fell; net outflow rose from 29,768 to 104,559. A two-day withdrawal pause (Nov 18-19) made part of it another backlog, but the threshold reads the week as a whole."
+  },
+  {
+   "id": "binance-reserve-stays",
+   "registered_in_run": 37,
+   "claim": "The 2,264,611 EGLD moved from staking custody to erd1ylwusw is exchange reserve, not EGLD on its way out or back into stake.",
+   "threshold": "At run #38: erd1ylwusw balance >= 2,000,000 = reserve; >= 300,000 sent to delegation contracts or back to custody = re-staked; >= 300,000 sent anywhere outside Binance's wallets = distribution; otherwise (it only tops up the hot wallet, total under 300,000) = reserve drawn for withdrawals, no conclusion",
+   "branches": [
+    {
+     "condition": "balance >= 2.0M",
+     "reading": "reserve"
+    },
+    {
+     "condition": ">= 300K delegated or returned to custody",
+     "reading": "re-staked"
+    },
+    {
+     "condition": ">= 300K outside Binance",
+     "reading": "distribution"
+    },
+    {
+     "condition": "otherwise",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 38,
+   "measured_value": "erd1ylwusw 2,134,313; sent 50,000, all to hot wallet 2; nothing delegated or sent outside Binance",
+   "resolution": "Reserve (balance >= 2,000,000). The wallet is drawn down only to refill the hot wallet."
+  },
+  {
+   "id": "binance-outflow-persists",
+   "registered_in_run": 38,
+   "claim": "Binance's net EGLD outflow is a standing exit, not a one-off after the pause.",
+   "threshold": "Over run #39's window at Binance's hot wallet(s), internal legs excluded: net withdrawal > 40,000 = persists; net withdrawal < 10,000 or a net deposit = faded; otherwise no conclusion. Run #38: net 104,559.",
+   "branches": [
+    {
+     "condition": "net > 40K",
+     "reading": "persists"
+    },
+    {
+     "condition": "net < 10K or net deposit",
+     "reading": "faded"
+    },
+    {
+     "condition": "otherwise",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 39,
+   "measured_value": "148,328 withdrawn, 79,459 deposited, net 68,869 (hot wallet 2, internal Binance legs excluded)",
+   "resolution": "Persists (net withdrawal > 40,000). Withdrawals were paid every day with no pause, deposits fell again, and the reserve drew 80,000 to fund it."
+  },
+  {
+   "id": "hatom-loops-unwind-without-liquidation",
+   "registered_in_run": 38,
+   "claim": "Hatom's EGLD leverage loops are managed positions: if EGLD keeps falling they are repaid, not liquidated.",
+   "threshold": "At run #39, on Hatom's EGLD money market: any liquidation call = not managed; repayments >= borrows with zero liquidations = managed unwind; otherwise (loops continue, no liquidations) = no conclusion.",
+   "branches": [
+    {
+     "condition": "any liquidation",
+     "reading": "not managed"
+    },
+    {
+     "condition": "repay >= borrow, no liquidation",
+     "reading": "managed unwind"
+    },
+    {
+     "condition": "otherwise",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 39,
+   "measured_value": "0 borrows (last Nov 21 5:47 UTC), 16 repayments of 145 EGLD, 0 liquidations; price -5.6%",
+   "resolution": "Managed by the letter of the threshold (repayments 145 >= borrows 0, no liquidation). The substance is thinner: the loops were frozen, not unwound; only 145 of last window's 45,645 looped EGLD came back. The real test is a deeper drop."
+  },
+  {
+   "id": "upbit-squeeze-deflates",
+   "registered_in_run": 39,
+   "claim": "The Upbit premium is a closed-deposit squeeze and fades without any change in global demand.",
+   "threshold": "At run #40, CoinGecko Upbit vs Binance premium: < 30% = deflating; > 50% = sustained; otherwise no conclusion. If Upbit reopens deposits before run #40, the premium must fall below 15% within the window or the squeeze reading fails. Run #39: 60%.",
+   "branches": [
+    {
+     "condition": "premium < 30%",
+     "reading": "deflating"
+    },
+    {
+     "condition": "premium > 50%",
+     "reading": "sustained"
+    },
+    {
+     "condition": "otherwise",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "against",
+   "resolved_in_run": 40,
+   "measured_value": "CoinGecko Upbit vs Binance 62% at collection; daily close premium 11-30 46%, 12-01 36%, 12-02 24%, 12-03 83%, 12-04 128%, 12-05 84%, 12-06 73%, 12-07 57%",
+   "resolution": "Sustained (> 50%). The premium did fall to 24% on Dec 2, which would have read as deflating, but a second squeeze on Dec 3-4 ($40M and $36M of volume, peak 136%) put it back. The closed-deposit reading holds; the prediction that it simply fades does not."
+  },
+  {
+   "id": "binance-reserve-draw-continues",
+   "registered_in_run": 39,
+   "claim": "Binance keeps funding the EGLD net outflow from the erd1ylwusw reserve rather than from new deposits.",
+   "threshold": "Over run #40's window: reserve sends >= 40,000 to Binance hot wallets = continues; reserve unchanged and hot wallet net flow >= 0 = outflow ended; otherwise no conclusion. Run #39: 80,000 drawn.",
+   "branches": [
+    {
+     "condition": "draw >= 40K",
+     "reading": "continues"
+    },
+    {
+     "condition": "no draw, hot net >= 0",
+     "reading": "outflow ended"
+    },
+    {
+     "condition": "otherwise",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "as_predicted",
+   "resolved_in_run": 40,
+   "measured_value": "reserve sent 100,000 to hot wallet 2 (Dec 5); hot wallet net -39,930; reserve 1,954,313",
+   "resolution": "Continues (draw >= 40,000). The single 100,000 top-up came the day withdrawals peaked; nothing else left the reserve."
+  },
+  {
+   "id": "gate-fresh-wallet-identity",
+   "registered_in_run": 39,
+   "claim": "erd1nl5fcr6 (81,747 EGLD from Gate.io since Nov 26) is a Gate.io operating wallet, not a customer.",
+   "threshold": "Over run #40's window: two-way flows with Gate.io and >= 20 distinct small counterparties = operating wallet; >= 50% of its balance sent to another exchange or a single wallet = customer; otherwise no conclusion.",
+   "branches": [
+    {
+     "condition": "two-way with Gate.io, >= 20 counterparties",
+     "reading": "operating wallet"
+    },
+    {
+     "condition": ">= 50% out to one destination",
+     "reading": "customer"
+    },
+    {
+     "condition": "otherwise",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "inconclusive",
+   "resolved_in_run": 40,
+   "measured_value": "0 EGLD to or from the old Gate.io wallet (idle at 1.4); 52 inbound and 34 outbound counterparties; largest send 31,882 = 53% of the Nov 30 balance",
+   "resolution": "Neither branch fits. The 'two-way with Gate.io' branch cannot fire because Gate.io's old wallet stopped moving value, and the 'customer' branch fired only because one withdrawal (31,882, 53% of the starting balance) went to a single trading wallet. The behaviour (dozens of depositors and receivers, old wallet idle) is an exchange hot wallet; the test was written before we knew the old wallet would go dormant. Counted as Gate.io from this run."
+  },
+  {
+   "id": "upbit-squeeze-repeats",
+   "registered_in_run": 40,
+   "claim": "While Upbit deposits stay closed, its EGLD market keeps producing squeezes unrelated to global demand.",
+   "threshold": "Over run #41's window (Upbit daily candles, KRW-USDT converted, vs CoinGecko global): any day with Upbit volume > $20M and an intraday premium > 100% = repeats; no day with volume > $5M and premium never above 50% = quiet; otherwise no conclusion. If Upbit reopens deposits, the test closes and upbit-premium-on-decision applies. Run #40: two qualifying days (Dec 3-4).",
+   "branches": [
+    {
+     "condition": "a day with volume > $20M and premium > 100%",
+     "reading": "repeats"
+    },
+    {
+     "condition": "no day > $5M volume, premium <= 50%",
+     "reading": "quiet"
+    },
+    {
+     "condition": "otherwise",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "inconclusive",
+   "resolved_in_run": 41,
+   "measured_value": "Upbit daily volume (USD) 12-07 $12.7M, 12-08 $4.6M, 12-09 $1.1M, 12-10 $1.4M, 12-11 $0.7M, 12-12 $0.9M, 12-13 $0.4M, 12-14 $4.7M; daily-close premium 12-07 78%, 12-08 68%, 12-09 58%, 12-10 67%, 12-11 52%, 12-12 53%, 12-13 49%, 12-14 54%; intraday peak 97% (12-07 11:00 UTC)",
+   "resolution": "No conclusion by the threshold: no day reached $20M of volume (the largest, Dec 7, was $12.7M with an intraday premium near 100%), and the quiet branch fails because Dec 7 traded over $5M and the premium stayed above 50% on most days. In substance the squeezes stopped: from Dec 9 volume never passed $1.4M a day."
+  },
+  {
+   "id": "hatom-deleveraging-continues",
+   "registered_in_run": 40,
+   "claim": "Hatom's EGLD loopers keep repaying rather than re-borrowing while EGLD makes new lows.",
+   "threshold": "Over run #41's window on Hatom's EGLD money market: repayments >= 10,000 EGLD and borrows < repayments = continues; borrows >= repayments = re-levering; repayments < 10,000 and no borrows = paused. Liquidations reported alongside. Run #40: 23,545 repaid, 0 borrowed, 1 liquidation.",
+   "branches": [
+    {
+     "condition": "repay >= 10K and borrow < repay",
+     "reading": "continues"
+    },
+    {
+     "condition": "borrow >= repay",
+     "reading": "re-levering"
+    },
+    {
+     "condition": "repay < 10K, no borrows",
+     "reading": "paused"
+    }
+   ],
+   "status": "resolved",
+   "outcome": "against",
+   "resolved_in_run": 41,
+   "measured_value": "repaid 1,695 EGLD in 16 calls; 0 borrows; 1 liquidation (722)",
+   "resolution": "Paused (repayments < 10,000, no borrows). Repayments fell from 23,545 to 1,695 as EGLD bounced. Nobody re-levered, but most of the Nov loop debt is still open: the largest looper has repaid nothing."
+  },
+  {
+   "id": "binance-outflow-ends",
+   "registered_in_run": 41,
+   "claim": "Binance's post-reopening EGLD outflow has run its course.",
+   "threshold": "Over run #42's window at hot wallet 2 (customer withdrawals minus customer deposits, internal Binance legs excluded): net < 10,000 or a net inflow = ended; 10,000-40,000 = slow leak; > 40,000 = resumed. A reserve draw >= 40,000 counts as resumed regardless.",
+   "branches": [
+    {
+     "condition": "net < 10,000 or inflow",
+     "reading": "ended"
+    },
+    {
+     "condition": "10,000-40,000",
+     "reading": "slow leak"
+    },
+    {
+     "condition": "> 40,000 or reserve draw >= 40,000",
+     "reading": "resumed"
+    }
+   ],
+   "status": "open",
+   "outcome": null,
+   "resolved_in_run": null,
+   "measured_value": "run #41: net 14,804, reserve draw 0",
+   "resolution": null
+  },
+  {
+   "id": "upbit-premium-decays",
+   "registered_in_run": 41,
+   "claim": "With deposits closed and volume thin, Upbit's EGLD premium drifts down rather than holding.",
+   "threshold": "At run #42's collection (CoinGecko Upbit vs Binance): premium < 40% = decaying; > 60% = sticky; 40-60% = no conclusion. If Upbit publishes its decision first, this test is withdrawn and upbit-premium-on-decision applies.",
+   "branches": [
+    {
+     "condition": "< 40%",
+     "reading": "decaying"
+    },
+    {
+     "condition": "> 60%",
+     "reading": "sticky"
+    },
+    {
+     "condition": "40-60%",
+     "reading": "no conclusion"
+    }
+   ],
+   "status": "open",
+   "outcome": null,
+   "resolved_in_run": null,
+   "measured_value": "run #41: 56% at collection",
+   "resolution": null
+  },
+  {
+   "id": "hatom-big-looper-unwinds",
+   "registered_in_run": 41,
+   "claim": "The largest Nov 16-23 Hatom looper (erd18p6c2gyd, 43,412 EGLD looped) starts closing its loop.",
+   "threshold": "Over run #42's window on Hatom's EGLD money market: erd18p6c2gyd repays >= 10,000 EGLD = unwinding; it is liquidated for any amount = forced; neither = holding.",
+   "branches": [
+    {
+     "condition": "repays >= 10,000",
+     "reading": "unwinding"
+    },
+    {
+     "condition": "liquidated",
+     "reading": "forced"
+    },
+    {
+     "condition": "neither",
+     "reading": "holding"
+    }
+   ],
+   "status": "open",
+   "outcome": null,
+   "resolved_in_run": null,
+   "measured_value": "run #41: 0 repaid in runs #40-41",
+   "resolution": null
+  }
+ ],
+ "watch_list_graduated": []
+}
