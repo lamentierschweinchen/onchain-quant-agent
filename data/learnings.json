@@ -16202,6 +16202,1055 @@
     "Add a standing pass for the Upbit reservoir wallet's inbound legs so a closed-venue balance change is attributed automatically.",
     "Follow the equinoxecapital 18,000 unbond (erd1zj7vzv6f); still no withdraw."
    ]
+  },
+  {
+   "date": "2026-12-21",
+   "run_number": 42,
+   "data_quality": {
+    "endpoints_that_worked": [
+     "/economics",
+     "/stats",
+     "/accounts?sort=balance",
+     "/tokens?sort=accounts",
+     "/tokens?sort=transactions",
+     "/tokens?sort=marketCap",
+     "/providers?size=200",
+     "/identities",
+     "/mex/economics",
+     "/mex/pairs",
+     "/mex/pairs?size=50",
+     "/mex/tokens",
+     "/mex/farms",
+     "coingecko/simple/price",
+     "/accounts/{addr} + /transactions x47",
+     "paginated desk in/outbound (7d)",
+     "two-hop both-legs hub netting, 7d window",
+     "historical hub-trace windows (carried forward)",
+     "229,865 EGLD unbond resolution (rec #3)",
+     "all-provider unDelegate scan x108 (rec #5)",
+     "unbonding pool /accounts/{addr}/delegation x45",
+     "p2p_org_ stranded-delegator caller enumeration (rec #4)",
+     "100%-fee provider follow-through",
+     "Binance hot outbound >10K vs desk inbound (rec #11)",
+     "dynamic absorber discovery from desk terminals (rec #8)",
+     "withdrawal-breadth scan (paginated exchange outbound, raised hot-wallet cap)",
+     "/accounts/{addr}/transfers/count x12",
+     "JEXchange router 7d transfer counts (run #24 rec #6)",
+     "unattributed feeder two-hop back-trace (run #24 rec #5)",
+     "coingecko tickers depth=true (exchange-side depth, run #24 rec #2)",
+     "coingecko market_chart 14d (aggregate spot volume)",
+     "/tokens/{id} x19 (dataApi re-fetch + list recovery)",
+     "/accounts/{ESDT_SYS}/transactions?function=issue (newly_issued workaround)",
+     "deregistered-provider delegator series (rec #9)",
+     "JEXchange aggregator re-derivation (rec #11)",
+     "pre-flight re-query of last run's failed sources (rec #3)",
+     "halt-recovery-clean balances (run #26 rec #2)",
+     "distinct-inbound-sender census UWI + erd1a6lte0 (run #26 rec #3)",
+     "post-restart window netting (Sep 24 - Dec 21)",
+     "full paging of the five busiest wallets",
+     "Upbit wallet pass by counterparty",
+     "cross-venue daily withdrawals Dec 14 - Dec 21"
+    ],
+    "endpoints_that_failed": [
+     "Collector: 1 DNS error on the UPbit OTC Desk 7-day inbound query; 720 transactions restored from the long-window query.",
+     "Rails pass: Binance hot wallet 2 hit the 8,000-row cap; replaced with uncapped paging that matches the balance change exactly."
+    ],
+    "api_quirks_discovered": [
+     "The rails pass pages from Sep 24 in ascending order and stops at 8,000 rows, so for a busy wallet the rows it loses are the newest ones.",
+     "followup's recovery step counts recovered transactions but does not write them back; anything derived from the failed query stays wrong.",
+     "accounts[].txs keeps only the newest page, so large transfers on busy wallets drop out of the large-transaction table. bigtx_run42.py pages them in full.",
+     "/economics staked barely moves on an unDelegate; use the sum of provider locked stake to see exits.",
+     "api.upbit.com/v1/market/all?isDetails=true returns the warning flag per market: a primary source for Upbit's caution status."
+    ]
+   },
+   "analysis_insights": {
+    "what_worked": [
+     "Following Figment's stake drop to one wallet produced a dated 469,213 EGLD unlock",
+     "Hourly Upbit and global prices next to wallet inflows separated the reopening (Dec 17) from the ruling (Dec 18)",
+     "Reconciling paged flows with balances exposed the rails row cap"
+    ],
+    "what_needs_improvement": [
+     "Balances were read around 09:30-11:30 UTC and flows run to about 14:45 UTC on Dec 21, so balance changes and flow totals differ slightly for active wallets.",
+     "Upbit's exact reopening and ruling times come from chain activity and press reports; we did not find the official notices.",
+     "The owner of erd1s0p8hjnh is unknown.",
+     "XOXNO liquid staking's dollar change (+37%) is a price effect: supply fell 3.2%. The token price and the EGLD price were read at different times on a volatile day, so the EGLD-terms changes for all protocols are approximate.",
+     "The stored hub-trace figure for this window (524,319 net one-way) is invalid: it was computed without the UPbit OTC Desk's inbound leg. It is not used in the report.",
+     "Main collector took almost five hours; passes after it ran 5 hours after the balance snapshot."
+    ],
+    "surprising_findings": [
+     "Upbit's premium closed within two hours of deposits reopening, a day before the warning was lifted.",
+     "Binance moved 1.33M EGLD out of its reserve in seven hours on Dec 17.",
+     "Upbit's wallet took in 3.1% of all EGLD in four days."
+    ]
+   },
+   "methodology_changes": [
+    "Page the week's busiest wallets in full for the large-transaction table, and check paged flows against the balance change.",
+    "Standing Upbit wallet pass by counterparty.",
+    "Upbit returns to the demand readings now that deposits are open."
+   ],
+   "new_addresses_discovered": [
+    {
+     "address": "erd1s0p8hjnhhen9hfeer0gzm6ggjk73pgzjwshs0n6eglzu9u4st2jqkxyyjg",
+     "suggested_label": "Figment 469K unstaker (erd1s0p8hjnh)",
+     "confidence": "high",
+     "notes": "Unstaked 469,212.76 EGLD from Figment on Dec 16 2026. Owner unknown."
+    },
+    {
+     "address": "erd188vv89pyt8ke2lh8lqs2mjn3hg5664a2347ua8qxfs3sap348dxql24ufn",
+     "suggested_label": "Cross-venue route into Upbit (erd188vv89py)",
+     "confidence": "medium",
+     "notes": "Received 218,179 from Binance hot wallet 2 and sent 96,925 to Upbit this window; empty after use."
+    },
+    {
+     "address": "erd1r97t9e4fusc5hs7pq75kuwk9ae0sad2tnxmy8e7zf4zp8evsx9wspse4l0",
+     "suggested_label": "Cross-venue route into Upbit (erd1r97t9e4f)",
+     "confidence": "medium",
+     "notes": "Received 214,007 from Binance hot wallet 2 and sent 190,226 to Upbit this window; empty after use."
+    },
+    {
+     "address": "erd13265qscmg66rhll4aeylqftgjvp25wwg5a07a90vant5hk95t4yqqc4fsw",
+     "suggested_label": "Cross-venue route into Upbit (erd13265qscm)",
+     "confidence": "medium",
+     "notes": "Received 107,946 from Binance hot wallet 2 and sent 143,062 to Upbit this window; empty after use."
+    },
+    {
+     "address": "erd1pmthe2xjpghjlk9kxfmf9df37vrth25xju8lk992hj5842w66y0qru75hj",
+     "suggested_label": "Cross-venue route into Upbit (erd1pmthe2xj)",
+     "confidence": "medium",
+     "notes": "Received 45,771 from Binance hot wallet 2 and sent 45,771 to Upbit this window; empty after use."
+    }
+   ],
+   "action_items_completed": [
+    "Upbit decision published: upbit-premium-on-decision resolved (as predicted), upbit-premium-decays withdrawn.",
+    "binance-outflow-ends (against: resumed) and hatom-big-looper-unwinds (against: holding) resolved.",
+    "Upbit reservoir and OTC desks followed: the returned 53,373 stayed until Dec 21, when Upbit sent the UPbit OTC Desk 73,000; desk flow was balanced.",
+    "erd10z8mfc3 traced over 30 days: one funder (Binance hot wallet 2), three receivers (both desks and Upbit).",
+    "Standing Upbit wallet pass added (inbound and outbound by counterparty, one hop back for unlabeled senders).",
+    "equinoxecapital 18,000 unbond: withdrawn Dec 19 and traced one hop."
+   ],
+   "running_baselines": {
+    "egld_price_usd": [
+     4.48,
+     4.6,
+     3.95,
+     3.81,
+     3.54,
+     3.59,
+     3.68,
+     3.28,
+     3.4,
+     3.01,
+     2.58,
+     2.32,
+     2.19,
+     1.87,
+     1.9,
+     2.54
+    ],
+    "dex_volume_24h_usd": [
+     116293.67605035269,
+     158811.3336340517,
+     139035.8597490462,
+     257343.4101385467,
+     208879.42326705594,
+     108106.65759598026,
+     136264.0785120089,
+     129917.01209378718,
+     66892.01710431871,
+     122074.54272431647,
+     90656.71485519524,
+     60141.53842131548,
+     75765.96569728939,
+     85174.20010669877,
+     31683.14375344708,
+     171626.99839352272
+    ],
+    "dex_volume_24h_egld": [
+     25958,
+     34524,
+     35199,
+     67544,
+     59005,
+     30113,
+     37028,
+     39609,
+     19674.122677740797,
+     40556,
+     35138,
+     25923,
+     34596,
+     45548,
+     16675,
+     67570
+    ],
+    "staked_egld": [
+     14335164,
+     14292379,
+     14249639,
+     14256920,
+     14267409,
+     14267119,
+     14272297,
+     13887131,
+     13906738,
+     13922386,
+     14008713,
+     14011020,
+     13993442,
+     14002560,
+     14012321,
+     13947203
+    ],
+    "mex_price_usd": [
+     6.358740982775643e-07,
+     5.933589012287548e-07,
+     5.967333265507123e-07,
+     5.635510588236461e-07,
+     5.035376041392097e-07,
+     4.975297409781195e-07,
+     5.21752930949611e-07,
+     5.051785749380924e-07,
+     4.982849539533815e-07,
+     4.5829369100143964e-07,
+     3.9765763848397783e-07,
+     2.999053135273255e-07,
+     2.8756293586696604e-07,
+     2.3833421856312052e-07,
+     2.45649065054367e-07,
+     3.0336521616476697e-07
+    ],
+    "total_delegators": [
+     172498,
+     172335,
+     172232,
+     172195,
+     172194,
+     172146,
+     172104,
+     172025,
+     171641,
+     171611,
+     171304,
+     171255,
+     171188,
+     171153,
+     171111,
+     171044
+    ],
+    "staked_ratio": [
+     0.46479484397808346,
+     0.4626677162414884,
+     0.4607598857001988,
+     0.46078606788683496,
+     0.46081056861851455,
+     0.460380902564278,
+     0.46023212216638415,
+     0.44740576852564423,
+     0.4473199507298687,
+     0.4470038090269791,
+     0.4491586207197279,
+     0.44853989284614626,
+     0.44725945812966433,
+     0.4468417304382049,
+     0.4464386421707075,
+     0.4436538964679499
+    ],
+    "exchange_net_flow_egld": [
+     -20386.061375999823,
+     22659.113199120387,
+     3619.7093724994993,
+     -71449.20183447469,
+     -191939.71816979814,
+     31862.435230013914,
+     117969.59074411914,
+     53956.536047511734,
+     -205816.9544668598,
+     -86701.561833933,
+     36357.8062676359,
+     -37011.072106352076,
+     -122909.07294605207,
+     -41548.993014907464,
+     11722.063042971306,
+     424575.2025190545
+    ],
+    "otc_pipeline_throughput_egld_7d": [
+     301498,
+     604086,
+     222532,
+     767206,
+     709850,
+     1563936,
+     893299,
+     314290
+    ],
+    "otc_net_one_way_egld_7d": [
+     61435,
+     188658,
+     138265,
+     252109,
+     272396,
+     536459,
+     401353,
+     64665
+    ],
+    "otc_desk_inventory_egld": [
+     46637,
+     46637,
+     54893,
+     53578,
+     53578,
+     53497,
+     53459,
+     53441
+    ],
+    "otc_net_one_way_measured_windows": {
+     "2026-07-06..2026-07-13 (run #16, backfilled run #21)": 309197,
+     "2026-07-13..2026-07-20 (run #17 peak, re-netted run #20)": 409680,
+     "2026-07-20..2026-07-27 (run #18, backfilled run #21)": 114877,
+     "2026-07-27..2026-08-03 (run #19)": 61435,
+     "2026-08-03..2026-08-10 (run #20)": 188658,
+     "2026-08-10..2026-08-17 (run #21)": 138265,
+     "2026-08-03..2026-08-24 (WAVE #2 netted feed-to-drain, run #21 - the correct measure)": 392029,
+     "2026-08-24..2026-08-31 (run #23, weekly frame - UPPER BOUND, the wave straddles)": 272396,
+     "2026-08-17..2026-08-31 (WAVE #3 netted feed-to-drain, run #23 - the correct measure)": 371179,
+     "2026-08-31..2026-09-07 (run #24, weekly frame - a RECORD, and inside the wave)": 536459,
+     "2026-08-17..2026-09-07 (WAVE #3 netted feed-to-drain, three frames - the correct measure)": 878809,
+     "2026-09-07..2026-09-14 (run #25, weekly frame, wave #4)": 401353,
+     "2026-08-17..2026-09-14 (waves #3+#4 netted as one window, four frames)": 1336721,
+     "2026-09-14..2026-09-19 halt (run #26, 5.3-day frame, wave #4)": 64665,
+     "2026-09-07..2026-09-19 halt (WAVE #4 netted feed-to-drain, two frames)": 467107,
+     "2026-09-07..2026-09-19 halt (WAVE #4 FINAL, run #26 labels; run #27 found no further desk activity)": 467107
+    },
+    "otc_circularity_pct": {
+     "run16": 71.9,
+     "run17_peak": 68.1,
+     "run18": 63.3,
+     "run19": 80.0,
+     "run20": 68.8,
+     "run21": 37.9,
+     "run22": 67.1,
+     "run23": 61.6,
+     "run24": 65.7,
+     "run25": 55.1,
+     "run26": 79.4
+    },
+    "dex_turnover_ratio_pct": [
+     4.609,
+     6.456,
+     5.828,
+     11.11,
+     9.822,
+     5.061,
+     6.044,
+     6.093,
+     5.985,
+     4.833,
+     3.479,
+     4.615,
+     5.716,
+     2.098,
+     9.644
+    ],
+    "identifiable_bid_absorbed_egld_7d": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "binance_staking_custody_egld": [
+     3493534.6849337723,
+     3493534.6849337723,
+     3493534.6849337723,
+     3654671.4569337727,
+     3654671.4569337727,
+     3654671.4569337727,
+     3974671.4569337727,
+     3974671.4569337727,
+     4284611.453933773,
+     4284611.453933773,
+     2000000.0051000002,
+     2000000.0051000002,
+     2000000.0051000002,
+     2000000.0051000002,
+     2000000.0051000002,
+     2000000.0051000002
+    ],
+    "reward_compound_pct": [
+     52.4,
+     58.28,
+     60.85,
+     59.38,
+     59.4,
+     60.93,
+     62.03,
+     62.29,
+     57.26,
+     61.74,
+     56.52,
+     65.62,
+     59.86,
+     62.66,
+     60.18,
+     55.26
+    ],
+    "delegation_total_locked_egld": [
+     10892686,
+     10905437,
+     10908949,
+     10599432,
+     10574168,
+     10556389,
+     10577151,
+     10601694,
+     10648583,
+     10715014,
+     10723724,
+     10680640,
+     10671625,
+     10678061,
+     10186303
+    ],
+    "usdt_supply": [
+     433045,
+     396061,
+     389984,
+     398684,
+     397988,
+     403987,
+     407750,
+     425495,
+     413975,
+     381086,
+     374292,
+     390995,
+     367312,
+     329717,
+     337231,
+     327304
+    ],
+    "usdc_supply": [
+     7511843,
+     7343990,
+     7324069,
+     7277767,
+     7197966,
+     7226350,
+     7319999,
+     7208177,
+     7176244,
+     7119153,
+     7004331,
+     6798063,
+     6757791,
+     6549605,
+     6557969,
+     6671465
+    ],
+    "unbonding_queue_undelegated_egld_7d": [
+     151443,
+     208125,
+     73351,
+     84169,
+     59094,
+     56486,
+     61257,
+     57080,
+     92016,
+     69227,
+     36769,
+     553657
+    ],
+    "unbonding_short_window_readings": {
+     "run27 (3.71 live days)": {
+      "undelegated_egld": 62093,
+      "weekly_pace_egld": 117307,
+      "withdraw_egld_returned": 40069
+     },
+     "run29_4day": {
+      "undelegated_egld": 39287,
+      "withdraw_egld_returned": 84929,
+      "days": 4
+     },
+     "run30_short": {
+      "undelegated_egld": 340941,
+      "withdraw_egld_returned": 31538,
+      "days": 2.74
+     },
+     "run31_short": {
+      "undelegated_egld": 60687,
+      "withdraw_egld_returned": 23044,
+      "days": 2.76
+     },
+     "run32_short": {
+      "undelegated_egld": 51891,
+      "withdraw_egld_returned": 27404,
+      "days": 4.22
+     },
+     "run33_short": {
+      "undelegated_egld": 7887,
+      "withdraw_egld_returned": 14196,
+      "days": 2.71
+     },
+     "run34_short": {
+      "undelegated_egld": 34734,
+      "withdraw_egld_returned": 410946,
+      "days": 4.36
+     }
+    },
+    "withdraw_egld_returned_7d": [
+     108941,
+     83604,
+     72314,
+     46000,
+     64853,
+     53986,
+     64195,
+     44792,
+     81218
+    ],
+    "withdrawal_breadth_ex_pipeline_egld": [
+     400113,
+     497647,
+     397124,
+     285984
+    ],
+    "cex_spot_volume_7d_egld": [
+     17696479
+    ],
+    "otc_delivery_share_of_spot_pct": [
+     2.27
+    ],
+    "binance_bybit_bid_depth_2pct_usd": [
+     124993
+    ],
+    "closed_book_readings_run26": {
+     "cex_spot_volume_7d_egld": 11126531,
+     "binance_bybit_bid_depth_2pct_usd": 84268
+    },
+    "closed_book_readings_run27": {
+     "cex_spot_volume_7d_egld": 13016608,
+     "binance_bybit_bid_depth_2pct_usd": 38621,
+     "korea_premium_pct": 32.4,
+     "exchange_net_flow_egld": 0.0,
+     "otc_gross_egld": 179
+    },
+    "partial_rail_readings_run28": {
+     "cex_spot_volume_7d_egld": 4793577,
+     "binance_bybit_bid_depth_2pct_usd": 47454,
+     "korea_premium_pct": 11.7,
+     "upbit_share_of_volume_pct": 19.6,
+     "exchange_net_flow_egld": 19442,
+     "otc_gross_egld": 0,
+     "otc_router_tail_to_gate_egld": 12184,
+     "venues_open": [
+      "Bitget",
+      "Crypto.com",
+      "Gate.io",
+      "Tokero"
+     ]
+    },
+    "partial_rail_readings_run29": {
+     "window_days": 4,
+     "cex_spot_volume_7d_egld": 5173068,
+     "binance_bybit_bid_depth_2pct_usd": 43478,
+     "korea_premium_pct": 15.4,
+     "upbit_share_of_volume_pct": 7.5,
+     "exchange_net_flow_egld": 93778,
+     "otc_gross_egld": 5745,
+     "binance_com_deposits_egld": 124524,
+     "venues_open": [
+      "Binance.com",
+      "Gate.io"
+     ]
+    },
+    "partial_rail_readings_run30": {
+     "window_days": 2.74,
+     "cex_spot_volume_7d_egld": 5787541,
+     "binance_bybit_bid_depth_2pct_usd": 55628,
+     "korea_premium_pct": 18.8,
+     "upbit_share_of_volume_pct": 17.7,
+     "exchange_net_flow_egld": 9029,
+     "otc_gross_egld": 1604,
+     "binance_com_deposits_egld": 106259,
+     "venues_open": [
+      "Binance.com",
+      "Bybit",
+      "Coinbase",
+      "Crypto.com",
+      "Gate.io"
+     ]
+    },
+    "partial_rail_readings_run31": {
+     "window_days": 2.76,
+     "cex_spot_volume_7d_egld": 6135181,
+     "binance_bybit_bid_depth_2pct_usd": 47342,
+     "korea_premium_pct": 13.6,
+     "upbit_share_of_volume_pct": 10.7,
+     "exchange_net_flow_egld": 42939,
+     "otc_gross_egld": 0,
+     "binance_com_deposits_egld": 51333,
+     "venues_open": [
+      "Binance.com",
+      "Bybit",
+      "Coinbase",
+      "Crypto.com",
+      "Gate.io"
+     ]
+    },
+    "partial_rail_readings_run32": {
+     "window_days": 4.22,
+     "cex_spot_volume_7d_egld": 5869785,
+     "binance_bybit_bid_depth_2pct_usd": 46253,
+     "korea_premium_pct": 10.6,
+     "upbit_share_of_volume_pct": 7.9,
+     "exchange_net_flow_egld": 12843,
+     "otc_gross_egld": 81,
+     "binance_com_deposits_egld": 79400,
+     "venues_open": [
+      "Binance.com",
+      "Bybit",
+      "Coinbase",
+      "Crypto.com",
+      "Gate.io"
+     ]
+    },
+    "partial_rail_readings_run33": {
+     "window_days": 2.71,
+     "cex_spot_volume_7d_egld": 5201111,
+     "binance_bybit_bid_depth_2pct_usd": 45287,
+     "korea_premium_pct": 12.2,
+     "upbit_share_of_volume_pct": 47.2,
+     "exchange_net_flow_egld": 16237,
+     "otc_gross_egld": 5340,
+     "binance_com_deposits_egld": 49453,
+     "venues_open": [
+      "Binance.com",
+      "Bybit",
+      "Coinbase",
+      "Crypto.com",
+      "Gate.io"
+     ]
+    },
+    "rail_7d_readings": {
+     "run32": {
+      "start_utc": "2026-10-12 15:05 UTC",
+      "days": 6.97,
+      "deposits_egld": 276712.45,
+      "withdrawals_egld": 222511.09,
+      "net_egld": 54201.36,
+      "cross_venue_deposits_egld": 64546.57,
+      "cross_venue_withdrawals_egld": 44394.58,
+      "net_ex_cross_venue_egld": 34049.37,
+      "egld_change_pct": -5.77,
+      "btc_change_pct": -0.63,
+      "egld_minus_btc_pp": -5.14,
+      "balance_basis_net_ex_cross_venue_egld": 20061.32
+     },
+     "run33_trailing": {
+      "start_utc": "2026-10-15 13:41 UTC",
+      "days": 6.74,
+      "deposits_egld": 211585.91,
+      "withdrawals_egld": 179209.84,
+      "net_egld": 32376.07,
+      "cross_venue_deposits_egld": 38439.58,
+      "cross_venue_withdrawals_egld": 38171.68,
+      "net_ex_cross_venue_egld": 32108.17,
+      "egld_change_pct": 3.95,
+      "btc_change_pct": 1.17,
+      "egld_minus_btc_pp": 2.78,
+      "balance_basis_net_ex_cross_venue_egld": 29080.28
+     },
+     "run34_trailing": {
+      "start_utc": "2026-10-19 16:11 UTC",
+      "days": 7.0,
+      "deposits_egld": 242897.24,
+      "withdrawals_egld": 257852.45,
+      "net_egld": -14955.21,
+      "cross_venue_deposits_egld": 6857.56,
+      "cross_venue_withdrawals_egld": 7738.93,
+      "net_ex_cross_venue_egld": -14073.85,
+      "egld_change_pct": -10.25,
+      "btc_change_pct": -2.35,
+      "egld_minus_btc_pp": -7.89,
+      "balance_basis_net_ex_cross_venue_egld": -16773.53
+     },
+     "run34_overhang_fixed_oct19_26": {
+      "start_utc": "2026-10-19 14:40 UTC",
+      "end_utc": "2026-10-26 14:40 UTC",
+      "deposits_egld": 243235.37,
+      "withdrawals_egld": 259570.03,
+      "net_egld": -16334.66,
+      "cross_venue_deposits_egld": 6857.56,
+      "cross_venue_withdrawals_egld": 7738.93,
+      "net_ex_cross_venue_egld": -15453.29,
+      "egld_change_pct": -10.25,
+      "btc_change_pct": -2.35,
+      "egld_minus_btc_pp": -7.89,
+      "outcome": "no conclusion"
+     }
+    },
+    "partial_rail_readings_run34": {
+     "window_days": 4.36,
+     "cex_spot_volume_7d_egld": 5171582,
+     "binance_bybit_bid_depth_2pct_usd": 28373,
+     "korea_premium_pct": 20.6,
+     "upbit_share_of_volume_pct": 90.4,
+     "exchange_net_flow_egld": -32129,
+     "exchange_net_flow_egld_raw": 287871,
+     "otc_gross_egld": 920,
+     "binance_com_deposits_egld": 71983,
+     "venues_open": [
+      "Binance.com",
+      "Bybit",
+      "Coinbase",
+      "Crypto.com",
+      "Gate.io",
+      "KuCoin"
+     ]
+    },
+    "dex_exit_discount_pct": [
+     -9.3
+    ],
+    "korea_premium_pct": [
+     32.4,
+     11.7,
+     15.4,
+     18.8,
+     13.6,
+     10.6,
+     12.2,
+     20.6,
+     14.2,
+     17.1,
+     19.8,
+     18.1,
+     60.3,
+     62.4,
+     55.6,
+     1.7
+    ],
+    "hmex_supply": [
+     24959314779646.0,
+     11012904178288.0
+    ],
+    "pre_committed_tests_resolved": [
+     3,
+     1,
+     1,
+     3,
+     1,
+     2,
+     1,
+     3,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2,
+     3
+    ],
+    "pre_committed_test_hit_rate_pct": [
+     0.0,
+     0.0,
+     0.0,
+     33.3,
+     0.0,
+     50.0,
+     100.0,
+     0.0,
+     0.0,
+     100.0,
+     50.0,
+     100.0,
+     33.3,
+     0.0,
+     33.3
+    ],
+    "pre_committed_tests_open": [
+     4,
+     5,
+     6,
+     5,
+     6,
+     5,
+     5,
+     4,
+     4,
+     4,
+     4,
+     5,
+     4,
+     5,
+     4
+    ],
+    "binance_native_rail_egld_7d": [
+     0.0,
+     379217.3239506785,
+     306585.2296259778,
+     227786.49614459695,
+     372858.68608772766,
+     256760.59356563608,
+     3406444.948142962
+    ],
+    "binance_entity_egld": [
+     4584625,
+     4554857,
+     4453471,
+     4384345,
+     4345897,
+     4331094,
+     3927382
+    ],
+    "hatom_borrow_loops": {
+     "run37": {
+      "resupply_only": 5,
+      "none_in_30m": 13,
+      "loop": 15,
+      "swap_only": 15,
+      "stake_only": 3
+     },
+     "run38": {
+      "loop": 70,
+      "swap_only": 8,
+      "none_in_30m": 11,
+      "resupply_only": 4,
+      "stake_only": 1
+     },
+     "run39": {},
+     "run40": {},
+     "run41": {},
+     "run42": {}
+    },
+    "usdc_bridge_net_unwrap": [
+     59091,
+     284435,
+     242835,
+     84316,
+     564686,
+     103441,
+     -13496
+    ],
+    "hatom_borrowed_egld_by_pattern": {
+     "run38": {
+      "loop": 45645,
+      "swap_only": 1877,
+      "none_in_30m": 2272,
+      "resupply_only": 2700,
+      "stake_only": 6
+     },
+     "run39": {},
+     "run40": {},
+     "run41": {},
+     "run42": {}
+    },
+    "hatom_egld_mm_idle_egld": [
+     55973,
+     15477,
+     5712,
+     7135,
+     10379,
+     17176
+    ],
+    "binance_reserve_egld": [
+     2184313,
+     2134313,
+     2054313,
+     1954313,
+     1954313,
+     624313
+    ],
+    "hatom_repaid_egld": {
+     "run39": 145,
+     "run40": 23545,
+     "run41": 1695,
+     "run42": 1188
+    },
+    "upbit_peak_premium_pct": {
+     "run39": 232,
+     "run40": 136,
+     "run41": 97
+    },
+    "hatom_liquidated_egld": {
+     "run40": 5860,
+     "run41": 722,
+     "run42": 0
+    },
+    "upbit_daily_close_premium_pct": {
+     "2026-11-30": 46.1,
+     "2026-12-01": 36.4,
+     "2026-12-02": 24.0,
+     "2026-12-03": 83.4,
+     "2026-12-04": 127.5,
+     "2026-12-05": 84.1,
+     "2026-12-06": 73.4,
+     "2026-12-07": 78.4,
+     "2026-12-08": 68.1,
+     "2026-12-09": 58.2,
+     "2026-12-10": 67.2,
+     "2026-12-11": 51.6,
+     "2026-12-12": 53.2,
+     "2026-12-13": 48.9,
+     "2026-12-14": 75.8,
+     "2026-12-15": 61.1,
+     "2026-12-16": 52.2,
+     "2026-12-17": 1.0,
+     "2026-12-18": -0.2,
+     "2026-12-19": 0.2,
+     "2026-12-20": 1.4,
+     "2026-12-21": -0.4
+    },
+    "upbit_daily_volume_usd_m": {
+     "2026-12-07": 12.67,
+     "2026-12-08": 4.62,
+     "2026-12-09": 1.06,
+     "2026-12-10": 1.38,
+     "2026-12-11": 0.72,
+     "2026-12-12": 0.87,
+     "2026-12-13": 0.43,
+     "2026-12-14": 12.93,
+     "2026-12-15": 1.83,
+     "2026-12-16": 0.86,
+     "2026-12-17": 10.11,
+     "2026-12-18": 20.59,
+     "2026-12-19": 5.55,
+     "2026-12-20": 37.24,
+     "2026-12-21": 5.86
+    },
+    "usdc_bridge_daily": {
+     "2026-12-07": {
+      "unwrap_usdc": 21375,
+      "wrap_usdc": 5000
+     },
+     "2026-12-08": {
+      "unwrap_usdc": 87567,
+      "wrap_usdc": 80545
+     },
+     "2026-12-09": {
+      "unwrap_usdc": 134336,
+      "wrap_usdc": 50033
+     },
+     "2026-12-10": {
+      "unwrap_usdc": 48426,
+      "wrap_usdc": 39890
+     },
+     "2026-12-11": {
+      "unwrap_usdc": 15241,
+      "wrap_usdc": 10794
+     },
+     "2026-12-12": {
+      "unwrap_usdc": 400,
+      "wrap_usdc": 3873
+     },
+     "2026-12-13": {
+      "unwrap_usdc": 0,
+      "wrap_usdc": 9990
+     },
+     "2026-12-14": {
+      "unwrap_usdc": 53291,
+      "wrap_usdc": 3428
+     },
+     "2026-12-15": {
+      "unwrap_usdc": 14229,
+      "wrap_usdc": 0
+     },
+     "2026-12-16": {
+      "unwrap_usdc": 16677,
+      "wrap_usdc": 9646
+     },
+     "2026-12-17": {
+      "unwrap_usdc": 196319,
+      "wrap_usdc": 263344
+     },
+     "2026-12-18": {
+      "unwrap_usdc": 90425,
+      "wrap_usdc": 102131
+     },
+     "2026-12-19": {
+      "unwrap_usdc": 35084,
+      "wrap_usdc": 24540
+     },
+     "2026-12-20": {
+      "unwrap_usdc": 81641,
+      "wrap_usdc": 173463
+     },
+     "2026-12-21": {
+      "unwrap_usdc": 75429,
+      "wrap_usdc": 39
+     }
+    },
+    "binance_hot_wallet_net_outflow_egld": [
+     104559,
+     68869,
+     39930,
+     14804,
+     335900
+    ],
+    "otc_desk_return_to_upbit_egld": {
+     "run41": 53373
+    },
+    "otc_desk_in_out_egld": {
+     "run42": [
+      1015201,
+      1029693
+     ]
+    },
+    "upbit_wallet_egld": {
+     "run42": 2027359
+    }
+   },
+   "dashboard_feature_suggestions": [
+    {
+     "title": "Unlock calendar",
+     "motivation": "A 469,213 EGLD unlock around Dec 26 is this week's main forward-looking risk, and the dashboard can only mention it in text.",
+     "suggested_visualization": "timeline of unbonding EGLD by unlock date, with single positions above 10,000 EGLD labeled",
+     "data_already_available": false,
+     "data_source": "userUndelegatedList (amount, seconds) from /accounts/{address}/delegation for this window's unDelegate callers",
+     "priority": "high"
+    },
+    {
+     "title": "Upbit reopening event view",
+     "motivation": "The premium went from 49% to 1% in two hours while 492,818 EGLD left Binance; a weekly snapshot cannot show that order of events.",
+     "suggested_visualization": "hourly dual-line chart (Upbit vs global price) with Upbit deposits as bars and event markers",
+     "data_already_available": true,
+     "data_source": "upbit_krw.hourly, cg_egld_hourly_8d, run42_extra.upbit_reservoir_legs in data/collected/2026-12-21",
+     "priority": "high"
+    }
+   ],
+   "dashboard_suggestions_followup": [
+    {
+     "title": "OTC desk and Upbit reservoir flow graph",
+     "status": "pending",
+     "reason": "Not built. Still useful: the Binance to Upbit routes this week are the same kind of graph."
+    },
+    {
+     "title": "Korea premium daily timeline",
+     "status": "deprioritized",
+     "reason": "The premium is gone; the event view above replaces the standing chart."
+    },
+    {
+     "title": "Lending loop ledger per wallet",
+     "status": "pending",
+     "reason": "Not built. The big looper has been still for three windows, so it is not urgent."
+    }
+   ],
+   "self_assessment": {
+    "most_valuable_insight": "The premium closed when deposits reopened, a day before the ruling, and 17 hours before that one wallet had started unlocking 469,213 EGLD due around Dec 26.",
+    "recommendations_completed": "6 of 6",
+    "next_week_2x_better": "An unlock calendar built from every large unbonding position, and rails that never truncate."
+   },
+   "recommendations_for_next_run": [
+    "Resolve figment-unlock-sells: trace erd1s0p8hjnh two hops after its Dec 26 unlock.",
+    "Resolve upbit-inventory-stays and repricing-holds, and evaluate delivery-price-relevance-2 on Dec 17-24.",
+    "Fix the rails pass: start paging at the window start (or page newest first) so busy wallets do not hit the row cap.",
+    "Fix the follow-up pass: write recovered transactions back and recompute the hub trace, instead of only counting them.",
+    "Fold bigtx_run42.py into the collector as the standing source for large transactions.",
+    "Follow the 73,000 EGLD Upbit sent to the UPbit OTC Desk on Dec 21, and look for the first Upbit customer withdrawal."
+   ]
   }
  ]
 }

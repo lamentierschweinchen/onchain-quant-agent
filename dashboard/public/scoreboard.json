@@ -1,14 +1,14 @@
 {
-  "generated_from": 41,
+  "generated_from": 42,
   "totals": {
-    "tests": 70,
-    "resolved": 65,
-    "open": 5,
-    "as_predicted": 36,
-    "against": 13,
+    "tests": 73,
+    "resolved": 69,
+    "open": 4,
+    "as_predicted": 37,
+    "against": 15,
     "inconclusive": 14,
-    "withdrawn": 2,
-    "hit_rate_pct": 55.38461538461539
+    "withdrawn": 3,
+    "hit_rate_pct": 53.6231884057971
   },
   "runs": [
     {
@@ -262,9 +262,102 @@
       "withdrawn": 0,
       "hit_rate_pct": 0,
       "open_after": 5
+    },
+    {
+      "run": 42,
+      "date": "2026-12-21",
+      "registered": 3,
+      "resolved": 4,
+      "as_predicted": 1,
+      "against": 2,
+      "inconclusive": 0,
+      "withdrawn": 1,
+      "hit_rate_pct": 25,
+      "open_after": 4
     }
   ],
   "tests": [
+    {
+      "id": "figment-unlock-sells",
+      "registered_in_run": 42,
+      "claim": "The wallet that unstaked 469,213 EGLD on Dec 16 is heading for an exchange.",
+      "threshold": "At run #43's collection, following erd1s0p8hjnh and up to two hops: >= 100,000 EGLD reaches an exchange or OTC desk wallet = selling; withdrawn but < 100,000 reaches one = holding or moving; not withdrawn = re-date once to run #44.",
+      "branches": [
+        {
+          "condition": ">= 100,000 to an exchange or OTC desk",
+          "reading": "selling"
+        },
+        {
+          "condition": "withdrawn, < 100,000 to one",
+          "reading": "holding or moving"
+        },
+        {
+          "condition": "not withdrawn",
+          "reading": "re-date once"
+        }
+      ],
+      "status": "open",
+      "outcome": null,
+      "resolved_in_run": null,
+      "measured_value": "run #42: unbonding, unlock around Dec 26 16:35 UTC",
+      "resolution": null,
+      "seen_in_run": 42,
+      "seen_in_date": "2026-12-21"
+    },
+    {
+      "id": "upbit-inventory-stays",
+      "registered_in_run": 42,
+      "claim": "EGLD delivered to Upbit stays there once arbitrage ends.",
+      "threshold": "Upbit wallet balance at run #43, adding back net transfers to the two OTC desks after Dec 21 14:44 UTC: < 1,800,000 = draining; > 2,250,000 = still filling; between = staying.",
+      "branches": [
+        {
+          "condition": "< 1,800,000",
+          "reading": "draining"
+        },
+        {
+          "condition": "1,800,000-2,250,000",
+          "reading": "staying"
+        },
+        {
+          "condition": "> 2,250,000",
+          "reading": "still filling"
+        }
+      ],
+      "status": "open",
+      "outcome": null,
+      "resolved_in_run": null,
+      "measured_value": "run #42: 2,027,359",
+      "resolution": null,
+      "seen_in_run": 42,
+      "seen_in_date": "2026-12-21"
+    },
+    {
+      "id": "repricing-holds",
+      "registered_in_run": 42,
+      "claim": "EGLD keeps most of the gain it made when Upbit reopened.",
+      "threshold": "EGLD price at run #43's collection: >= $2.42 = holds; <= $2.13 (half the move from $1.84 given back) = fades; between = no conclusion.",
+      "branches": [
+        {
+          "condition": ">= $2.42",
+          "reading": "holds"
+        },
+        {
+          "condition": "<= $2.13",
+          "reading": "fades"
+        },
+        {
+          "condition": "$2.13-$2.42",
+          "reading": "no conclusion"
+        }
+      ],
+      "status": "open",
+      "outcome": null,
+      "resolved_in_run": null,
+      "measured_value": "run #42: $2.42 at Dec 21 14:21 UTC",
+      "resolution": null,
+      "seen_in_run": 42,
+      "seen_in_date": "2026-12-21"
+    },
     {
       "id": "binance-outflow-ends",
       "registered_in_run": 41,
@@ -284,13 +377,13 @@
           "reading": "resumed"
         }
       ],
-      "status": "open",
-      "outcome": null,
-      "resolved_in_run": null,
-      "measured_value": "run #41: net 14,804, reserve draw 0",
-      "resolution": null,
-      "seen_in_run": 41,
-      "seen_in_date": "2026-12-14"
+      "status": "resolved",
+      "outcome": "against",
+      "resolved_in_run": 42,
+      "measured_value": "net 335,900; reserve draw 1,330,000",
+      "resolution": "Resumed on both conditions (net above 40,000, reserve draw above 40,000). The cause was specific: 492,818 net left on the day Upbit reopened, and part of it came back by Dec 21.",
+      "seen_in_run": 42,
+      "seen_in_date": "2026-12-21"
     },
     {
       "id": "upbit-premium-decays",
@@ -311,13 +404,13 @@
           "reading": "no conclusion"
         }
       ],
-      "status": "open",
-      "outcome": null,
-      "resolved_in_run": null,
-      "measured_value": "run #41: 56% at collection",
-      "resolution": null,
-      "seen_in_run": 41,
-      "seen_in_date": "2026-12-14"
+      "status": "resolved",
+      "outcome": "withdrawn",
+      "resolved_in_run": 42,
+      "measured_value": "daily-close premium 12-14 76%, 12-15 61%, 12-16 52%, 12-17 1%, 12-18 -0%, 12-19 0%, 12-20 1%, 12-21 -0%",
+      "resolution": "Withdrawn as pre-registered: Upbit decided first, so upbit-premium-on-decision applies.",
+      "seen_in_run": 42,
+      "seen_in_date": "2026-12-21"
     },
     {
       "id": "hatom-big-looper-unwinds",
@@ -338,13 +431,13 @@
           "reading": "holding"
         }
       ],
-      "status": "open",
-      "outcome": null,
-      "resolved_in_run": null,
-      "measured_value": "run #41: 0 repaid in runs #40-41",
-      "resolution": null,
-      "seen_in_run": 41,
-      "seen_in_date": "2026-12-14"
+      "status": "resolved",
+      "outcome": "against",
+      "resolved_in_run": 42,
+      "measured_value": "0 repaid, 0 liquidated",
+      "resolution": "Holding. erd18p6c2gyd neither repaid nor was liquidated while EGLD rose 34%.",
+      "seen_in_run": 42,
+      "seen_in_date": "2026-12-21"
     },
     {
       "id": "upbit-squeeze-repeats",
@@ -705,7 +798,7 @@
       "id": "upbit-premium-on-decision",
       "registered_in_run": 34,
       "claim": "The Upbit premium is a closed-venue premium: it collapses once Upbit decides (delisting or reopened deposits).",
-      "threshold": "At the first run after Upbit's announced decision (Nov 16-20): if Upbit delists EGLD or reopens deposits, Upbit-Binance premium < 5% = closed-venue premium; > 10% = Korean demand premium; 5-10% = no conclusion; caution extended again with deposits closed = re-date the test once",
+      "threshold": "At the first run after Upbit's announced decision (Nov 16-20): if Upbit delists EGLD or reopens deposits, Upbit-Binance premium < 5% = closed-venue premium; > 10% = Korean demand premium; 5-10% = no conclusion; caution extended again with deposits closed = re-date the test once RE-DATED ONCE (run #38): Upbit extended the caution to Dec 14-18; evaluate at the first run after that decision. A further extension withdraws the test.",
       "branches": [
         {
           "condition": "decision taken and premium < 5%",
@@ -724,13 +817,13 @@
           "reading": "re-date once"
         }
       ],
-      "status": "open",
-      "outcome": null,
-      "resolved_in_run": null,
-      "measured_value": "run #34: premium 20.6%, Upbit 90% of global volume, UPbit wallet idle.",
-      "resolution": null,
-      "seen_in_run": 34,
-      "seen_in_date": "2026-10-26"
+      "status": "resolved",
+      "outcome": "as_predicted",
+      "resolved_in_run": 42,
+      "measured_value": "premium 1.7% at collection; 49% before deposits reopened, 1% two hours after",
+      "resolution": "Closed-venue premium. Deposits reopened on Dec 17 and the gap closed within two hours, a day before the warning was lifted. 1.7% is well under the 5% threshold.",
+      "seen_in_run": 42,
+      "seen_in_date": "2026-12-21"
     },
     {
       "id": "outflow-bottom",
