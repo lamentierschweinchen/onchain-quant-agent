@@ -224,6 +224,31 @@ def audit_report(report_path: Path, collected_path: Path | None, previous_path: 
             errors.append("liveness: chain_halt_incident.last_blocks is present in the snapshot but the report has no "
                           "whale_intelligence.chain_halt_incident section.")
 
+    # ---------- Check: truncated or unrepaired collection (run #42) ----------
+    # Both faults passed every gate in run #42. A gap corrected another way is declared in the snapshot under
+    # _accepted_gaps ({"<key>": "reason"}) and downgraded to a warning.
+    if collected:
+        accepted = collected.get("_accepted_gaps") or {}
+        def gap(key: str, msg: str, blocking: bool = True) -> None:
+            if key in accepted:
+                warnings.append(f"{msg} ACCEPTED: {accepted[key]}")
+            else:
+                (errors if blocking else warnings).append(msg)
+        for addr, v in (collected.get("exchange_rails") or {}).items():
+            for side in ("in", "out"):
+                e = (v.get(side) or {}).get("error")
+                if e:
+                    gap(f"rails:{addr}:{side}", f"rails: {v.get('label')} {side} is incomplete ({e}); its totals are not usable.")
+        for side, e in zip(("out", "in"), ((collected.get(next((k for k in collected if k.endswith("_adhoc")), "")) or {}).get("hot2") or {}).get("errors") or []):
+            if e:
+                gap(f"hot2:{side}", f"ad-hoc: Binance hot wallet 2 {side} is incomplete ({e}); this is the published Binance figure.")
+        rec = {(x["address"], x["direction"], x["tag"]): x for x in collected.get("followup_recovered_errors") or []}
+        for x in collected.get("_paged_errors") or []:
+            if not rec.get((x["address"], x["direction"], x["tag"]), {}).get("written_back"):
+                gap(f"paged:{x['tag']}:{x['address']}:{x['direction']}",
+                    f"collection: {x['tag']} {x['direction']} query for {x['address'][:14]} failed and was not repaired in the snapshot.",
+                    blocking=x["tag"] in ("desk7d", "wave4"))
+
     return errors, warnings
 
 

@@ -17246,8 +17246,8 @@
    "recommendations_for_next_run": [
     "Resolve figment-unlock-sells: trace erd1s0p8hjnh two hops after its Dec 26 unlock.",
     "Resolve upbit-inventory-stays and repricing-holds, and evaluate delivery-price-relevance-2 on Dec 17-24.",
-    "Fix the rails pass: start paging at the window start (or page newest first) so busy wallets do not hit the row cap.",
-    "Fix the follow-up pass: write recovered transactions back and recompute the hub trace, instead of only counting them.",
+    "DONE 2026-12-22: rails pass fixed (scripts/txpager.py). Confirm it logs no RAIL-ERROR in run #43.",
+    "DONE 2026-12-22: follow-up pass writes desk rows back and recomputes the netting (scripts/otc_hub.py). Clone run #43 from the run #42 scripts to keep both fixes.",
     "Fold bigtx_run42.py into the collector as the standing source for large transactions.",
     "Follow the 73,000 EGLD Upbit sent to the UPbit OTC Desk on Dec 21, and look for the first Upbit customer withdrawal."
    ]

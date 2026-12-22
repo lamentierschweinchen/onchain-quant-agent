@@ -52,7 +52,10 @@ CUST = "erd1rf4hv70arudgzus0ymnnsnc4pml0jkywg2xjvzslg0mz4nn2tg7q7k0t6p"
 BINSET = {HOT2, YLW, OLD, CUST, "erd1v4ms58e22zjcp08suzqgm9ajmumwxcy4hfkdc23gvynnegjdflmsj6gmaq"}
 
 # (A) hot wallet 2 in the window
-o, e1 = pall(HOT2, "sender", WIN, cap=8000); i, e2 = pall(HOT2, "receiver", WIN, cap=8000)
+import sys; sys.path.insert(0, f"{REPO}/scripts")
+from txpager import fetch_all
+H_END = int(time.time()); _g = lambda p, q: get(p, **q)
+o, e1 = fetch_all(_g, HOT2, "sender", WIN, H_END); i, e2 = fetch_all(_g, HOT2, "receiver", WIN, H_END)
 days = {}
 def drow(d): return days.setdefault(d, {"wd_n": 0, "wd_egld": 0.0, "wd_receivers": set(), "dep_n": 0, "dep_egld": 0.0, "dep_senders": set(), "fund_egld": 0.0, "to_binance_egld": 0.0})
 for t in o:

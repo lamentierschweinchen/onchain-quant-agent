@@ -28,16 +28,12 @@ def get(path,params):
         except Exception as e:
             if a==6: return {"__error__":str(e)}
             time.sleep(d); d=min(d*2,30)
-def paged(addr,side):
-    out,frm=[],0
-    while frm<8000:
-        b=get(f"/accounts/{addr}/transactions",{"size":50,"from":frm,"after":RESTART2,"order":"asc","status":"success",side:addr})
-        time.sleep(0.4)
-        if not isinstance(b,list): return out,b.get("__error__")
-        out+=b
-        if len(b)<50: return out,None
-        frm+=50
-    return out,"cap"
+import sys; sys.path.insert(0,f"{REPO}/scripts")
+from txpager import fetch_all
+# run #42 fix: page only the windows this pass reports. It used to start at restart 2 (Sep 24) and stop at 8,000 rows,
+# which dropped the newest rows of busy wallets; nothing read the since-restart totals, so they are gone.
+RAIL_END=int(time.time()); PAGE_START=min(WIN,RAIL7_START,OV_START)
+def paged(addr,side): return fetch_all(get,addr,side,PAGE_START,RAIL_END)
 # Exchange-operated wallets whose flows are internal, not customer deposits/withdrawals.
 # Crypto.com's daily 02:00 sweep to erd1uskf6 (which stakes with Figment) and the
 # 0-value 02:00 bot erd1usslt0 ran before the halt too; counting them dated Crypto.com's
@@ -59,18 +55,18 @@ for a,v in D["exchange_reopen"].items():
         win=[t for t in val if t["timestamp"]>=WIN]
         w7=[t for t in val if t["timestamp"]>=RAIL7_START]
         wov=[t for t in val if OV_START<=t["timestamp"]<OV_END]
-        rec[key]={"egld_txs_since_restart":len(val),"egld_since_restart":sum(int(t["value"]) for t in val)/1e18,
-                  "egld_txs_in_window":len(win),"egld_in_window":sum(int(t["value"]) for t in win)/1e18,
+        if err: print("  [RAIL-ERROR]",v["label"],key,err)
+        rec[key]={"egld_txs_in_window":len(win),"egld_in_window":sum(int(t["value"]) for t in win)/1e18,
                   "distinct_counterparties_in_window":len({t[cp] for t in win}),
                   "egld_txs_7d":len(w7),"egld_7d":sum(int(t["value"]) for t in w7)/1e18,"distinct_counterparties_7d":len({t[cp] for t in w7}),
                   "by_cp_7d":dict(sorted(((c,sum(int(t["value"]) for t in w7 if t[cp]==c)/1e18) for c in {t[cp] for t in w7}),key=lambda kv:-kv[1])[:15]),
                   "egld_txs_ov":len(wov),"egld_ov":sum(int(t["value"]) for t in wov)/1e18,
                   "by_cp_ov":dict(sorted(((c,sum(int(t["value"]) for t in wov if t[cp]==c)/1e18) for c in {t[cp] for t in wov}),key=lambda kv:-kv[1])[:25]),
-                  "first_egld_ts":val[0]["timestamp"] if val else None,"error":err,
+                  "error":err,
                   "internal_excluded_txs":len(internal),"internal_excluded_egld":sum(int(t["value"]) for t in internal)/1e18,
                   "top":sorted(({"cp":t[cp],"egld":int(t["value"])/1e18,"ts":t["timestamp"]} for t in win),key=lambda x:-x["egld"])[:5]}
     rails[a]=rec
     print(v["label"],{k:(rec[k]["egld_txs_in_window"],round(rec[k]["egld_in_window"]),rec[k]["distinct_counterparties_in_window"]) for k in ("out","in")})
-D["exchange_rails"]=rails; D["_period"]["rail_window_start_ts"]=WIN; D["_period"]["rail_7d_start_ts"]=RAIL7_START; D["_period"]["rail_window_end_ts"]=int(time.time())
+D["exchange_rails"]=rails; D["_period"]["rail_window_start_ts"]=WIN; D["_period"]["rail_7d_start_ts"]=RAIL7_START; D["_period"]["rail_window_end_ts"]=RAIL_END
 D["_period"]["rail_7d_basis"]="trailing 7d ending at rail_window_end_ts"; D["_period"]["rail_ov_start_ts"]=OV_START; D["_period"]["rail_ov_end_ts"]=OV_END
 json.dump(D,open(SNAP,"w")); print("written")

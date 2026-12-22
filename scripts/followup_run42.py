@@ -86,13 +86,44 @@ for k in list(D.keys()):
         print("  top-level error field:",k)
 
 # (1) recover main-pass paged errors ------------------------------------------
-recovered = []
+# run #42 fix: recovered rows used to be counted and thrown away, so the desk netting kept a missing leg.
+# Desk rows are now written back and the netting that depends on them is recomputed.
+import sys
+sys.path.insert(0, f"{REPO}/scripts")
+from txpager import fetch_all
+from otc_hub import make_hub
+def getp(path, params=None): return get(path + ("?" + urllib.parse.urlencode(params) if params else ""))
+RESTART2 = 1790263800
+W_START = D["_period"]["window_start_ts"]; W_END = D["_period"].get("window_end_ts") or int(D["liveness"]["0"]["timestamp"])
+DESK_TAGS = {"desk7d": ("desk_outbound_paged", "desk_inbound_paged", W_START, "otc_hub_trace"),
+             "wave4": ("desk_outbound_wave4", "desk_inbound_wave4", RESTART2, "otc_hub_trace_wave4")}
+recovered, stale = [], set()
 for e in D.get("_paged_errors") or []:
-    per = D["_period"]
-    txs, err = paged(e["address"], per["window_start_ts"], direction=e["direction"])
-    recovered.append({**e, "recovered_txs": len(txs), "recovery_error": err})
-    print(f"[recover] {e['address'][:14]} {e['direction']} {e['tag']}: {len(txs)} txs err={err}")
+    spec = DESK_TAGS.get(e["tag"])
+    if spec:
+        txs, err = fetch_all(getp, e["address"], e["direction"], spec[2], W_END)
+        if err is None:
+            D[spec[0] if e["direction"] == "sender" else spec[1]][e["address"]]["txs"] = txs
+            stale.add(e["tag"])
+    else:   # no known destination: report it, the audit gate surfaces it
+        txs, err = paged(e["address"], W_START, before=W_END, direction=e["direction"])
+    recovered.append({**e, "recovered_txs": len(txs), "recovery_error": err, "written_back": bool(spec) and err is None})
+    print(f"[recover] {e['address'][:14]} {e['direction']} {e['tag']}: {len(txs)} txs err={err} written_back={recovered[-1]['written_back']}")
 D["followup_recovered_errors"] = recovered
+if stale:
+    _kn = json.load(open(f"{REPO}/data/known-addresses.json"))
+    _lm, _cm = {}, {}
+    for _s in _kn.values():
+        if isinstance(_s, dict):
+            for _a, _m in _s.items():
+                if isinstance(_m, dict): _lm[_a] = _m.get("name", "Unknown"); _cm[_a] = _m.get("category", "unknown")
+    hub_trace, _ = make_hub(getp, _lm, _cm, {a: v["label"] for a, v in D["desk_outbound_paged"].items()},
+                            {"erd1vd76pwhl4dyeyd8gylv6mkkvy7g4dnfezjuyp4j4x3wwnauga57q53m3z0": "OTC operator (Unknown Whale I)"})
+    for tag in sorted(stale):
+        ok_, ik_, st_, hk_ = DESK_TAGS[tag]
+        D[hk_] = {**hub_trace(D[ok_], D[ik_], st_, before=W_END), "_recomputed": "follow-up pass, after recovering a desk query",
+                  **({"_window": D[hk_]["_window"]} if "_window" in D[hk_] else {})}
+        vn = D[hk_]["venue_netting"]; print(f"[recover] {hk_} recomputed: out {vn['gross_out']:,.0f} in {vn['gross_in']:,.0f} one-way {vn['net_one_way']:,.0f}")
 
 # (2) withdraw amounts ----------------------------------------------------------
 legs = D.get("withdraw_legs") or []

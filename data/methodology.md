@@ -1431,11 +1431,11 @@ Hatom repayments fell from 23,545 to 1,695 EGLD as EGLD bounced, with no new bor
 <!-- run42:begin -->
 ### CHECK PAGED FLOWS AGAINST THE BALANCE CHANGE (run #42, 2026-12-21)
 
-The rails pass pages from Sep 24 in ascending order and stops at 8,000 rows. Binance hot wallet 2 hit that cap, which dropped the newest rows: deposits printed as 552,684 instead of 1,535,273. Rule: for every busy wallet, start balance + internal funding + deposits - withdrawals must equal the end balance; if it does not, the paging is truncated. Check the pass's "error" field for "cap".
+The rails pass pages from Sep 24 in ascending order and stops at 8,000 rows. Binance hot wallet 2 hit that cap, which dropped the newest rows: deposits printed as 552,684 instead of 1,535,273. Rule: for every busy wallet, start balance + internal funding + deposits - withdrawals must equal the end balance; if it does not, the paging is truncated. Fixed 2026-12-22: scripts/txpager.py (fetch_all) pages only the reported window, never stops at a row cap, and compares its result with the /transactions/count endpoint. Use it for any total. The audit gate fails when a rails or hot-wallet side carries an error.
 
 ### A RECOVERED QUERY IS NOT A REPAIRED DATASET (run #42, 2026-12-21)
 
-The UPbit OTC Desk inbound query failed on DNS. The follow-up pass re-ran it and counted 766 transactions but did not write them back, so the stored hub trace showed 524,319 EGLD of net one-way delivery that did not exist (true desk flow: 1,015,201 in, 1,029,693 out). Rule: write recovered rows back and recompute everything derived from them, or mark the derived figure invalid.
+The UPbit OTC Desk inbound query failed on DNS. The follow-up pass re-ran it and counted 766 transactions but did not write them back, so the stored hub trace showed 524,319 EGLD of net one-way delivery that did not exist (true desk flow: 1,015,201 in, 1,029,693 out). Rule: write recovered rows back and recompute everything derived from them, or mark the derived figure invalid. Fixed 2026-12-22: the follow-up pass writes recovered desk rows back and recomputes the netting through scripts/otc_hub.py (this window: 182,847 net one-way, not 524,319). The audit gate fails on an unrepaired desk query. A gap corrected another way is declared in the snapshot under _accepted_gaps with a reason.
 
 ### A SINGLE PROVIDER'S STAKE DROP CAN BE A DATED SUPPLY EVENT (run #42, 2026-12-21)
 
