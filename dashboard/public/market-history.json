@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T05:57:22Z",
+ "updated": "2026-12-28T16:15:35Z",
  "note": "Hourly readings for the EGLD pump tracker. funding is the mean across perp venues; negative means short sellers pay longs. oiShare is open interest as a percent of market cap.",
  "points": [
   {
@@ -7216,6 +7216,21 @@
    "fundingVenues": 0,
    "desks": 190936,
    "staked": 13948248
+  },
+  {
+   "t": "2026-12-28T16:15:35Z",
+   "price": 2.4,
+   "change24h": -2.18,
+   "mcap": 75615248,
+   "spotVol": 11405435,
+   "oi": 0,
+   "oiShare": 0.0,
+   "perpVol": 0,
+   "funding": null,
+   "fundingNeg": 0,
+   "fundingVenues": 0,
+   "desks": 88846,
+   "staked": 13467406
   }
  ]
 }
