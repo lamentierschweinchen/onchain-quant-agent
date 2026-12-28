@@ -1,14 +1,14 @@
 {
-  "generated_from": 42,
+  "generated_from": 43,
   "totals": {
-    "tests": 73,
-    "resolved": 69,
+    "tests": 76,
+    "resolved": 72,
     "open": 4,
     "as_predicted": 37,
     "against": 15,
-    "inconclusive": 14,
+    "inconclusive": 17,
     "withdrawn": 3,
-    "hit_rate_pct": 53.6231884057971
+    "hit_rate_pct": 51.388888888888886
   },
   "runs": [
     {
@@ -274,9 +274,102 @@
       "withdrawn": 1,
       "hit_rate_pct": 25,
       "open_after": 4
+    },
+    {
+      "run": 43,
+      "date": "2026-12-28",
+      "registered": 3,
+      "resolved": 3,
+      "as_predicted": 0,
+      "against": 0,
+      "inconclusive": 3,
+      "withdrawn": 0,
+      "hit_rate_pct": 0,
+      "open_after": 4
     }
   ],
   "tests": [
+    {
+      "id": "upbit-feeds-desks",
+      "registered_in_run": 43,
+      "claim": "Upbit keeps supplying the OTC desks.",
+      "threshold": "EGLD sent from Upbit's wallet to the two OTC desks in run #44's window: >= 150,000 = standing supply; < 50,000 = it was a one-off; between = no conclusion.",
+      "branches": [
+        {
+          "condition": ">= 150,000",
+          "reading": "standing supply"
+        },
+        {
+          "condition": "< 50,000",
+          "reading": "one-off"
+        },
+        {
+          "condition": "50,000-150,000",
+          "reading": "no conclusion"
+        }
+      ],
+      "status": "open",
+      "outcome": null,
+      "resolved_in_run": null,
+      "measured_value": "run #43: 350,000",
+      "resolution": null,
+      "seen_in_run": 43,
+      "seen_in_date": "2026-12-28"
+    },
+    {
+      "id": "binance-inflow-continues",
+      "registered_in_run": 43,
+      "claim": "Binance stays a net receiver of EGLD.",
+      "threshold": "Deposits minus withdrawals at Binance hot wallet 2 in run #44's window, Binance's own wallets excluded: >= +20,000 = inflow continues; <= -20,000 = back to outflow; between = balanced, no conclusion.",
+      "branches": [
+        {
+          "condition": ">= +20,000",
+          "reading": "inflow continues"
+        },
+        {
+          "condition": "<= -20,000",
+          "reading": "back to outflow"
+        },
+        {
+          "condition": "between",
+          "reading": "no conclusion"
+        }
+      ],
+      "status": "open",
+      "outcome": null,
+      "resolved_in_run": null,
+      "measured_value": "run #43: +57,181",
+      "resolution": null,
+      "seen_in_run": 43,
+      "seen_in_date": "2026-12-28"
+    },
+    {
+      "id": "whale-b-keeps-selling",
+      "registered_in_run": 43,
+      "claim": "Unknown Whale B is selling down its position.",
+      "threshold": "EGLD from erd1at3jm3xv to an exchange, directly or one hop away, in run #44's window: >= 25,000 = selling down; none = paused; between = no conclusion.",
+      "branches": [
+        {
+          "condition": ">= 25,000",
+          "reading": "selling down"
+        },
+        {
+          "condition": "none",
+          "reading": "paused"
+        },
+        {
+          "condition": "0-25,000",
+          "reading": "no conclusion"
+        }
+      ],
+      "status": "open",
+      "outcome": null,
+      "resolved_in_run": null,
+      "measured_value": "run #43: 52,876 to Coinbase on Dec 26",
+      "resolution": null,
+      "seen_in_run": 43,
+      "seen_in_date": "2026-12-28"
+    },
     {
       "id": "figment-unlock-sells",
       "registered_in_run": 42,
@@ -323,13 +416,13 @@
           "reading": "still filling"
         }
       ],
-      "status": "open",
-      "outcome": null,
-      "resolved_in_run": null,
-      "measured_value": "run #42: 2,027,359",
-      "resolution": null,
-      "seen_in_run": 42,
-      "seen_in_date": "2026-12-21"
+      "status": "resolved",
+      "outcome": "inconclusive",
+      "resolved_in_run": 43,
+      "measured_value": "2,016,134 in the wallet; 2,293,134 after adding back 277,000 sent to the UPbit OTC Desk",
+      "resolution": "The registered figure (2,293,134) lands in the 'still filling' branch, but the rule was badly built. It adds back EGLD that went to the desks, and part of that EGLD returned to Upbit through Binance and Bybit, so it is counted twice. The wallet itself fell by 84,225. We draw no conclusion and replace the test with one on the flow to the desks.",
+      "seen_in_run": 43,
+      "seen_in_date": "2026-12-28"
     },
     {
       "id": "repricing-holds",
@@ -350,13 +443,13 @@
           "reading": "no conclusion"
         }
       ],
-      "status": "open",
-      "outcome": null,
-      "resolved_in_run": null,
-      "measured_value": "run #42: $2.42 at Dec 21 14:21 UTC",
-      "resolution": null,
-      "seen_in_run": 42,
-      "seen_in_date": "2026-12-21"
+      "status": "resolved",
+      "outcome": "inconclusive",
+      "resolved_in_run": 43,
+      "measured_value": "$2.37 at the snapshot, $2.37 at Dec 28 10:05 UTC",
+      "resolution": "$2.37 is between the two marks ($2.13 and $2.42). EGLD kept more than half of the reopening gain but not the level it had when the test was set.",
+      "seen_in_run": 43,
+      "seen_in_date": "2026-12-28"
     },
     {
       "id": "binance-outflow-ends",
@@ -1269,13 +1362,13 @@
           "reading": "not evaluable"
         }
       ],
-      "status": "open",
-      "outcome": null,
-      "resolved_in_run": null,
-      "measured_value": "re-registered: run #26 delivery 64,665 (not evaluable)",
-      "resolution": null,
-      "seen_in_run": 26,
-      "seen_in_date": "2026-09-21"
+      "status": "resolved",
+      "outcome": "inconclusive",
+      "resolved_in_run": 43,
+      "measured_value": "Dec 17 09:32 to Dec 24 09:32 UTC: 253,678 net one-way (1,411,311 gross out); EGLD +9.7%, BTC +7.3%",
+      "resolution": "Not evaluable, as pre-registered: delivery of 253,678 is below the 300,000 the test needs. EGLD beat BTC by 2.4 points in that week.",
+      "seen_in_run": 43,
+      "seen_in_date": "2026-12-28"
     },
     {
       "id": "mex-incident-recovery",
